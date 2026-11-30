@@ -36,7 +36,7 @@
 <script type="application/ld+json" id="ld-faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Se suben mis datos?","acceptedAnswer":{"@type":"Answer","text":"No. La comprobación se hace por completo en su navegador. Solo si pulsa la verificación de deforestación se envían las parcelas a nuestro servidor para el análisis satelital."}},{"@type":"Question","name":"¿Qué archivos puedo comprobar?","acceptedAnswer":{"@type":"Answer","text":"GeoJSON o JSON, KML de Google Earth y CSV con columnas de latitud y longitud. KML y CSV se convierten al formato GeoJSON de TRACES."}},{"@type":"Question","name":"Si el archivo es válido, ¿mi café cumple el EUDR?","acceptedAnswer":{"@type":"Answer","text":"No. El validador solo comprueba el formato que acepta TRACES. Deforestación, legalidad y evaluación del riesgo son pasos separados de la diligencia debida."}},{"@type":"Question","name":"¿Qué corrige automáticamente?","acceptedAnswer":{"@type":"Answer","text":"Solo correcciones seguras: cierre de polígonos abiertos, redondeo a 6 decimales, puntos repetidos, nombres de propiedades y tipos numéricos, códigos ISO3 o nombres de países a códigos ISO2, latitud/longitud invertidas."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GroveProof EUDR GeoJSON validator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://groveproof.com/geojson-validator.html", "description": "Check and fix your geolocation file before uploading it to the EU information system (TRACES). Free, no account, and your file never leaves your browser."}</script>
 <style>
-.drop{border:2px dashed var(--line,#d8d0c2);border-radius:12px;padding:1.6rem;text-align:center;cursor:pointer;transition:background .15s}
+.drop{display:block;border:2px dashed var(--line,#d8d0c2);border-radius:12px;padding:1.6rem;text-align:center;cursor:pointer;transition:background .15s}
 .drop.on{background:rgba(46,125,82,.08);border-color:#2E7D52}
 .drop input{display:none}
 .iss{list-style:none;padding:0;margin:.4rem 0 0}
@@ -48,6 +48,7 @@
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1rem 0}
 .kpis div{background:rgba(0,0,0,.03);border-radius:10px;padding:.7rem}.kpis b{display:block;font-size:1.5rem}
 @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+#gmap .gp-legend{display:none}
 #gmap{height:360px;border-radius:12px;margin-top:1rem}
 textarea.i{width:100%;font-family:var(--mono,monospace);font-size:.8rem}
 </style>
