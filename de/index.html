@@ -179,6 +179,14 @@
   .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
   .method .m{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-size:.88rem;color:var(--ink-soft);}
   .method .m b{display:block;color:var(--ink);margin-bottom:.25rem;font-size:.95rem;}
+.go{padding-top:clamp(28px,5vw,48px);padding-bottom:clamp(8px,2vw,16px);}
+.go-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.go-card{display:flex;flex-direction:column;gap:.45rem;padding:18px 18px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s;}
+.go-card:hover{border-color:var(--accent);transform:translateY(-1px);}
+.go-card b{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.25;}
+.go-card span{color:var(--ink-soft);font-size:.92rem;line-height:1.5;}
+.go-card em{font-style:normal;color:var(--accent-ink);font-weight:600;font-size:.9rem;margin-top:auto;}
+@media(max-width:760px){.go-grid{grid-template-columns:1fr;}}
 </style>
 <meta content="de_DE" property="og:locale"></head>
 <body>
@@ -212,7 +220,7 @@
       <span class="note" data-i18n="hero_note">Kein Konto nötig · Ergebnis in Sekunden</span>
     </div>
     <div class="trust">
-      <span>Sentinel-2</span><span>JRC GFC2020</span><span>Hansen GFC</span><span>JRC TMF</span><span data-i18n="trust_base">Stichtag 31. Dez 2020</span>
+      <span>JRC GFC2020</span><span>Hansen/UMD</span><span>WRI drivers</span><span>Sentinel-2</span><span data-i18n="trust_base">Stichtag 31. Dez 2020</span>
     </div>
     </div>
     <div class="hero-ex" aria-label="example result">
@@ -222,6 +230,15 @@
       <a class="try" id="heroTry" data-i18n="hero_try">Prüfung mit diesen Beispiel-Grundstücken testen →</a>
     </div>
   </header>
+
+  <section id="start" class="go">
+    <div class="eyebrow" data-i18n="go_eye">Start here</div>
+    <div class="go-grid">
+      <a class="go-card" id="clLink" href="/eudr-checkliste.html" data-href-de="/eudr-checkliste.html"><b data-i18n="go1_h">EUDR checklist for roasters</b><span data-i18n="go1_p">9 steps, filtered by your role. Tick them off online or print them.</span><em data-i18n="go1_a">Open the checklist →</em></a>
+      <a class="go-card" href="/de/geojson-validator.html"><b data-i18n="go2_h">GeoJSON validator for TRACES</b><span data-i18n="go2_p">Check your suppliers' files before the EU upload. Nothing leaves your browser.</span><em data-i18n="go2_a">Check a file →</em></a>
+      <a class="go-card" href="/de/method.html"><b data-i18n="go3_h">How the check works</b><span data-i18n="go3_p">Data sources, thresholds, limits — and who is behind GroveProof.</span><em data-i18n="go3_a">Read the methodology →</em></a>
+    </div>
+  </section>
 
   <section id="tool">
     <div class="eyebrow" data-i18n="tool_eyebrow">Kostenloser Vorab-Check</div>
@@ -334,7 +351,7 @@
 
   <footer>
     <p data-i18n="foot">GroveProof liefert ein satellitenbasiertes Screening zur Unterstützung der EUDR-Sorgfaltspflicht. Die Ergebnisse beruhen auf öffentlichen Daten (Global Forest Watch); als Risiko markierte Grundstücke brauchen eine menschliche Prüfung. Die rechtliche Verantwortung für die Sorgfaltspflicht bleibt beim Unternehmen. Dies ist keine Rechtsberatung.</p>
-    <p class="flinks"><a href="/de/geojson-validator.html" data-i18n="nav_geo">GeoJSON check</a> · <a href="/de/pricing.html" data-i18n="nav_pricing">Kostenlos &amp; Kontakt</a> · <a href="/de/importers.html" data-i18n="nav_imp">Für Importeure</a> · <a href="/eudr-kaffee-roesterei.html" hreflang="de">EUDR-Leitfaden</a> · <a href="/eudr-coffee-roasters.html" hreflang="en">EUDR guide</a> · <a href="/impressum.html" data-i18n="l_imp">Impressum</a> · <a href="/privacy.html" data-i18n="l_priv">Datenschutz</a> · <a href="/terms.html" data-i18n="l_terms">AGB</a> · <a href="mailto:info@groveproof.com">info@groveproof.com</a></p>
+    <p class="flinks"><a href="/de/geojson-validator.html" data-i18n="nav_geo">GeoJSON check</a> · <a href="/de/method.html" data-i18n="go3_h">How the check works</a> · <a href="/de/pricing.html" data-i18n="nav_pricing">Kostenlos &amp; Kontakt</a> · <a href="/de/importers.html" data-i18n="nav_imp">Für Importeure</a> · <a href="/eudr-kaffee-roesterei.html" hreflang="de">EUDR-Leitfaden</a> · <a href="/eudr-coffee-roasters.html" hreflang="en">EUDR guide</a> · <a href="/impressum.html" data-i18n="l_imp">Impressum</a> · <a href="/privacy.html" data-i18n="l_priv">Datenschutz</a> · <a href="/terms.html" data-i18n="l_terms">AGB</a> · <a href="mailto:info@groveproof.com">info@groveproof.com</a></p>
   </footer>
 </div>
 
@@ -569,11 +586,11 @@
   };
   var LABELS = {
     en:{miss:"Data needed",high:"Elevated risk",low:"Clear (pending check)",ok:"No forest loss detected",risk:"At risk — review",nofor:"No forest (clear)",pending:"Satellite check pending",std:"Standard-risk origin · check pending",lowc:"Low-risk origin · check pending",highc:"High-risk origin",conf:{alta:"high confidence",media:"medium confidence",bassa:"low confidence"},crisk:{alto:"high-risk country",standard:"standard-risk country",basso:"low-risk country"}},
-    de:{nav_geo:"GeoJSON-Prüfung",miss:"Daten fehlen",high:"Erhöhtes Risiko",low:"Unbedenklich (Prüfung folgt)",ok:"Kein Waldverlust erkannt",risk:"Risiko — prüfen",nofor:"Kein Wald (unbedenklich)",pending:"Satellitenprüfung folgt",std:"Herkunft Standardrisiko · Prüfung folgt",lowc:"Herkunft geringes Risiko · Prüfung folgt",highc:"Herkunft hohes Risiko",conf:{alta:"hohe Sicherheit",media:"mittlere Sicherheit",bassa:"geringe Sicherheit"},crisk:{alto:"Land mit hohem Risiko",standard:"Land mit Standardrisiko",basso:"Land mit geringem Risiko"}},
-    it:{nav_geo:"Verifica GeoJSON",miss:"Dati mancanti",high:"Rischio elevato",low:"Senza problemi (verifica in corso)",ok:"Nessuna perdita forestale rilevata",risk:"A rischio — da rivedere",nofor:"Nessuna foresta (a posto)",pending:"Verifica satellitare in attesa",std:"Origine a rischio standard · verifica in attesa",lowc:"Origine a basso rischio · verifica in attesa",highc:"Origine ad alto rischio",conf:{alta:"confidenza alta",media:"confidenza media",bassa:"confidenza bassa"},crisk:{alto:"paese ad alto rischio",standard:"paese a rischio standard",basso:"paese a basso rischio"}},
-    fr:{nav_geo:"Vérification GeoJSON",miss:"Données manquantes",high:"Risque élevé",low:"Sans problème (vérification à venir)",ok:"Aucune perte forestière détectée",risk:"À risque — à examiner",nofor:"Pas de forêt (sans problème)",pending:"Vérification satellitaire à venir",std:"Origine à risque standard · vérification à venir",lowc:"Origine à faible risque · vérification à venir",highc:"Origine à risque élevé",conf:{alta:"confiance élevée",media:"confiance moyenne",bassa:"confiance faible"},crisk:{alto:"pays à risque élevé",standard:"pays à risque standard",basso:"pays à faible risque"}},
-    es:{nav_geo:"Validador GeoJSON",miss:"Faltan datos",high:"Riesgo elevado",low:"Sin problemas (verificación pendiente)",ok:"Sin pérdida forestal detectada",risk:"En riesgo — revisar",nofor:"Sin bosque (sin problemas)",pending:"Verificación satelital pendiente",std:"Origen de riesgo estándar · verificación pendiente",lowc:"Origen de bajo riesgo · verificación pendiente",highc:"Origen de alto riesgo",conf:{alta:"confianza alta",media:"confianza media",bassa:"confianza baja"},crisk:{alto:"país de alto riesgo",standard:"país de riesgo estándar",basso:"país de bajo riesgo"}},
-    pl:{nav_geo:"Walidator GeoJSON",miss:"Brak danych",high:"Podwyższone ryzyko",low:"Bez zastrzeżeń (weryfikacja w toku)",ok:"Nie wykryto utraty lasu",risk:"Ryzyko — do weryfikacji",nofor:"Brak lasu (bez zastrzeżeń)",pending:"Weryfikacja satelitarna w toku",std:"Pochodzenie o standardowym ryzyku · weryfikacja w toku",lowc:"Pochodzenie o niskim ryzyku · weryfikacja w toku",highc:"Pochodzenie o wysokim ryzyku",conf:{alta:"wysoka pewność",media:"średnia pewność",bassa:"niska pewność"},crisk:{alto:"kraj wysokiego ryzyka",standard:"kraj standardowego ryzyka",basso:"kraj niskiego ryzyka"}}
+    de:{go_eye:"Hier starten",go1_h:"EUDR-Checkliste für Röstereien",go1_p:"9 Schritte, gefiltert nach Ihrer Rolle. Online abhaken oder ausdrucken.",go1_a:"Checkliste öffnen →",go2_h:"GeoJSON-Prüfung für TRACES",go2_p:"Prüfen Sie die Dateien Ihrer Lieferanten vor dem EU-Upload. Nichts verlässt Ihren Browser.",go2_a:"Datei prüfen →",go3_h:"So funktioniert die Prüfung",go3_p:"Datenquellen, Schwellen, Grenzen – und wer hinter GroveProof steht.",go3_a:"Methodik lesen →",nav_geo:"GeoJSON-Prüfung",miss:"Daten fehlen",high:"Erhöhtes Risiko",low:"Unbedenklich (Prüfung folgt)",ok:"Kein Waldverlust erkannt",risk:"Risiko — prüfen",nofor:"Kein Wald (unbedenklich)",pending:"Satellitenprüfung folgt",std:"Herkunft Standardrisiko · Prüfung folgt",lowc:"Herkunft geringes Risiko · Prüfung folgt",highc:"Herkunft hohes Risiko",conf:{alta:"hohe Sicherheit",media:"mittlere Sicherheit",bassa:"geringe Sicherheit"},crisk:{alto:"Land mit hohem Risiko",standard:"Land mit Standardrisiko",basso:"Land mit geringem Risiko"}},
+    it:{go_eye:"Inizia da qui",go1_h:"Checklist EUDR per torrefazioni",go1_p:"9 passi, filtrati per il tuo ruolo. Spuntali online o stampali.",go1_a:"Apri la checklist →",go2_h:"Validatore GeoJSON per TRACES",go2_p:"Controlla i file dei fornitori prima del caricamento UE. Nulla lascia il tuo browser.",go2_a:"Controlla un file →",go3_h:"Come funziona la verifica",go3_p:"Fonti dei dati, soglie, limiti — e chi c'è dietro GroveProof.",go3_a:"Leggi il metodo →",nav_geo:"Verifica GeoJSON",miss:"Dati mancanti",high:"Rischio elevato",low:"Senza problemi (verifica in corso)",ok:"Nessuna perdita forestale rilevata",risk:"A rischio — da rivedere",nofor:"Nessuna foresta (a posto)",pending:"Verifica satellitare in attesa",std:"Origine a rischio standard · verifica in attesa",lowc:"Origine a basso rischio · verifica in attesa",highc:"Origine ad alto rischio",conf:{alta:"confidenza alta",media:"confidenza media",bassa:"confidenza bassa"},crisk:{alto:"paese ad alto rischio",standard:"paese a rischio standard",basso:"paese a basso rischio"}},
+    fr:{go_eye:"Commencer ici",go1_h:"Checklist EUDR pour torréfacteurs",go1_p:"9 étapes, filtrées selon votre rôle. À cocher en ligne ou à imprimer.",go1_a:"Ouvrir la checklist →",go2_h:"Validateur GeoJSON pour TRACES",go2_p:"Vérifiez les fichiers de vos fournisseurs avant le téléversement UE. Rien ne quitte votre navigateur.",go2_a:"Vérifier un fichier →",go3_h:"Comment fonctionne la vérification",go3_p:"Sources de données, seuils, limites — et qui est derrière GroveProof.",go3_a:"Lire la méthodologie →",nav_geo:"Vérification GeoJSON",miss:"Données manquantes",high:"Risque élevé",low:"Sans problème (vérification à venir)",ok:"Aucune perte forestière détectée",risk:"À risque — à examiner",nofor:"Pas de forêt (sans problème)",pending:"Vérification satellitaire à venir",std:"Origine à risque standard · vérification à venir",lowc:"Origine à faible risque · vérification à venir",highc:"Origine à risque élevé",conf:{alta:"confiance élevée",media:"confiance moyenne",bassa:"confiance faible"},crisk:{alto:"pays à risque élevé",standard:"pays à risque standard",basso:"pays à faible risque"}},
+    es:{go_eye:"Empiece aquí",go1_h:"Lista de control EUDR para tostadores",go1_p:"9 pasos, filtrados según su función. Márquelos en línea o imprímalos.",go1_a:"Abrir la lista →",go2_h:"Validador GeoJSON para TRACES",go2_p:"Compruebe los archivos de sus proveedores antes de subirlos a la UE. Nada sale de su navegador.",go2_a:"Comprobar un archivo →",go3_h:"Cómo funciona la verificación",go3_p:"Fuentes de datos, umbrales, límites — y quién está detrás de GroveProof.",go3_a:"Leer la metodología →",nav_geo:"Validador GeoJSON",miss:"Faltan datos",high:"Riesgo elevado",low:"Sin problemas (verificación pendiente)",ok:"Sin pérdida forestal detectada",risk:"En riesgo — revisar",nofor:"Sin bosque (sin problemas)",pending:"Verificación satelital pendiente",std:"Origen de riesgo estándar · verificación pendiente",lowc:"Origen de bajo riesgo · verificación pendiente",highc:"Origen de alto riesgo",conf:{alta:"confianza alta",media:"confianza media",bassa:"confianza baja"},crisk:{alto:"país de alto riesgo",standard:"país de riesgo estándar",basso:"país de bajo riesgo"}},
+    pl:{go_eye:"Zacznij tutaj",go1_h:"Lista kontrolna EUDR dla palarni",go1_p:"9 kroków, przefiltrowanych według Twojej roli. Odhaczaj online lub wydrukuj.",go1_a:"Otwórz listę →",go2_h:"Walidator GeoJSON dla TRACES",go2_p:"Sprawdź pliki dostawców przed przesłaniem do UE. Nic nie opuszcza Twojej przeglądarki.",go2_a:"Sprawdź plik →",go3_h:"Jak działa weryfikacja",go3_p:"Źródła danych, progi, ograniczenia — i kto stoi za GroveProof.",go3_a:"Przeczytaj metodologię →",nav_geo:"Walidator GeoJSON",miss:"Brak danych",high:"Podwyższone ryzyko",low:"Bez zastrzeżeń (weryfikacja w toku)",ok:"Nie wykryto utraty lasu",risk:"Ryzyko — do weryfikacji",nofor:"Brak lasu (bez zastrzeżeń)",pending:"Weryfikacja satelitarna w toku",std:"Pochodzenie o standardowym ryzyku · weryfikacja w toku",lowc:"Pochodzenie o niskim ryzyku · weryfikacja w toku",highc:"Pochodzenie o wysokim ryzyku",conf:{alta:"wysoka pewność",media:"średnia pewność",bassa:"niska pewność"},crisk:{alto:"kraj wysokiego ryzyka",standard:"kraj standardowego ryzyka",basso:"kraj niskiego ryzyka"}}
   };
   var lang="en";
   var PH_C={en:"Country",de:"Land",fr:"Pays",it:"Paese",es:"País",pl:"Kraj"};
@@ -603,6 +620,7 @@
     document.getElementById('langSel').value=lang;
     applyLang();
     if(typeof drawHeroChips==='function') drawHeroChips();
+    var cl=document.getElementById('clLink'); if(cl) cl.href=lang==='de'?'/eudr-checkliste.html':'/eudr-checklist.html';
   }
   (function initLang(){
     if(window.GP_FIXED_LANG){ setLang(window.GP_FIXED_LANG); return; }

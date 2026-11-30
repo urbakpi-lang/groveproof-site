@@ -12,7 +12,7 @@ const BASE = "https://groveproof.com";
 const LANGS = ["de", "fr", "it", "es", "pl"];
 const ALL = ["en", ...LANGS];
 const LOCALE = { en: "en_GB", de: "de_DE", fr: "fr_FR", it: "it_IT", es: "es_ES", pl: "pl_PL" };
-const PAGES = ["index.html", "pricing.html", "importers.html", "geojson-validator.html"];
+const PAGES = ["index.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html"];
 
 const META = {
   "index.html": {
@@ -42,6 +42,13 @@ const META = {
     fr: ["Validateur GeoJSON EUDR pour TRACES — gratuit dans le navigateur | GroveProof", "Vérifiez et corrigez vos fichiers de géolocalisation pour TRACES : polygones, 6 décimales, codes pays ISO2, règle des 4 ha, limite de 25 Mo. GeoJSON, KML, CSV. Gratuit, rien n'est téléversé."],
     es: ["Validador GeoJSON EUDR para TRACES — gratis en el navegador | GroveProof", "Compruebe y corrija archivos de geolocalización para TRACES: polígonos, 6 decimales, códigos de país ISO2, regla de 4 ha, límite de 25 MB. GeoJSON, KML, CSV. Gratis, no se sube nada."],
     pl: ["Walidator GeoJSON EUDR dla TRACES — bezpłatnie w przeglądarce | GroveProof", "Sprawdź i popraw pliki geolokalizacji dla TRACES: wielokąty, 6 miejsc po przecinku, kody krajów ISO2, zasada 4 ha, limit 25 MB. GeoJSON, KML, CSV. Bezpłatnie, nic nie jest przesyłane."],
+  },
+  "method.html": {
+    de: ["Über GroveProof und Methodik der EUDR-Prüfung | GroveProof", "Wer GroveProof betreibt, welche Satellitendaten genutzt werden (JRC GFC2020, UMD/Hansen, WRI-Ursachen), wie Ergebnisse und Schwellen funktionieren und wo die Grenzen eines EUDR-Screenings liegen."],
+    it: ["Chi siamo e metodo della verifica EUDR | GroveProof", "Chi gestisce GroveProof, quali dati satellitari usa (JRC GFC2020, UMD/Hansen, cause WRI), come funzionano esiti e soglie e quali sono i limiti di uno screening EUDR."],
+    fr: ["À propos de GroveProof et méthodologie de la vérification EUDR | GroveProof", "Qui gère GroveProof, quelles données satellitaires sont utilisées (JRC GFC2020, UMD/Hansen, causes WRI), comment fonctionnent résultats et seuils, et les limites d'une analyse EUDR."],
+    es: ["Quiénes somos y metodología de la verificación EUDR | GroveProof", "Quién gestiona GroveProof, qué datos satelitales usa (JRC GFC2020, UMD/Hansen, causas WRI), cómo funcionan resultados y umbrales y cuáles son los límites de un análisis EUDR."],
+    pl: ["O GroveProof i metodologia weryfikacji EUDR | GroveProof", "Kto prowadzi GroveProof, jakich danych satelitarnych używa (JRC GFC2020, UMD/Hansen, przyczyny WRI), jak działają wyniki i progi oraz jakie są ograniczenia analizy EUDR."],
   },
 };
 
@@ -116,6 +123,7 @@ for (const page of PAGES) {
       const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const inc = document.getElementById("inc"); if (inc && Array.isArray(T("inc"))) inc.innerHTML = T("inc").map(x => `<li>${esc(x)}</li>`).join("");
       const faq = document.getElementById("faq"); if (faq && Array.isArray(T("faq"))) faq.innerHTML = T("faq").map(q => `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`).join("");
+      document.querySelectorAll("[data-tlh]").forEach(el => { const v = T(el.getAttribute("data-tlh")); if (Array.isArray(v)) el.innerHTML = v.map(x => `<li>${x}</li>`).join(""); });
       document.querySelectorAll("[data-tl]").forEach(el => { const v = T(el.getAttribute("data-tl")); if (Array.isArray(v)) el.innerHTML = v.map(x => `<li>${esc(x)}</li>`).join(""); });
       const ld = document.getElementById("ld-faq");
       if (ld && Array.isArray(T("faq"))) ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: T("faq").map(q => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) });
@@ -132,6 +140,8 @@ for (const page of PAGES) {
     if (document.querySelector('meta[property="og:locale"]')) setMeta(document, 'meta[property="og:locale"]', LOCALE[l]);
     else { const m = document.createElement("meta"); m.setAttribute("property", "og:locale"); m.setAttribute("content", LOCALE[l]); document.head.appendChild(m); }
     headLinks(document, page, l);
+    // link specifici per lingua (es. data-href-de)
+    document.querySelectorAll(`[data-href-${l}]`).forEach(el => el.setAttribute("href", el.getAttribute(`data-href-${l}`)));
     // indirizzi relativi → assoluti (la pagina sta in /xx/)
     document.querySelectorAll("[href]").forEach(el => el.setAttribute("href", rewriteUrl(el.getAttribute("href"), l)));
     document.querySelectorAll("[src]").forEach(el => el.setAttribute("src", rewriteUrl(el.getAttribute("src"), l)));
