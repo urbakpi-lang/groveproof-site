@@ -795,7 +795,7 @@
   function pick(o,keys){ for(var i=0;i<keys.length;i++){ if(o[keys[i]]!=null&&o[keys[i]]!=='') return o[keys[i]]; } return ''; }
   function featureToRow(f,n){
     var pr=f.properties||{}, g=f.geometry; if(!g) return null;
-    var id=String(pick(pr,['plot_id','id','ID','name','Name','plot','ProducerName'])||('PLOT-'+(n+1)));
+    var id=String(pick(pr,['plot_id','id','ID','ProductionPlace','name','Name','plot','ProducerName'])||('PLOT-'+(n+1)));
     var c=String(pick(pr,['country','origine','origin','Country','ProducerCountry'])||'');
     var a=pick(pr,['area_ha','area','Area','ha']);
     if(g.type==='Point') return {id:id,c:c,lat:g.coordinates[1],lng:g.coordinates[0],a:a};
@@ -847,7 +847,7 @@
     var raw=null; try{ raw=sessionStorage.getItem('gp_import'); sessionStorage.removeItem('gp_import'); }catch(e){}
     if(!raw) return;
     try{ var j=JSON.parse(raw); var rows=(j.features||[]).map(featureToRow).filter(Boolean).slice(0,200);
-      if(rows.length){ rowsEl.innerHTML=''; rows.forEach(addRow); setTimeout(function(){ var t=document.getElementById('tool'); if(t) t.scrollIntoView(); },300); } }catch(e){}
+      if(rows.length){ setTimeout(function(){ rowsEl.innerHTML=''; rows.forEach(addRow); },0); setTimeout(function(){ var t=document.getElementById('tool'); if(t) t.scrollIntoView(); },300); } }catch(e){}
   })();
 
   // ============ quiz "What must I do?" ============
