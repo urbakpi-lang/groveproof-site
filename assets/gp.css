@@ -75,3 +75,4 @@ footer.ft a{color:var(--ink-soft);margin-right:1rem}
 .logo .tg{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.74rem;letter-spacing:0;white-space:nowrap;font-weight:500;text-transform:none;color:var(--accent-ink);margin-top:.15rem}
 @media(max-width:760px){nav.top a.l{display:none}nav.top .in{flex-wrap:nowrap}}
 @media(max-width:560px){nav.top .btn.sm{display:none}nav.top .langsel{max-width:8.5rem}}
+.grid>.card+.card{margin-top:0}
