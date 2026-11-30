@@ -7,9 +7,23 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   GP.store = store;
   var q = new URLSearchParams(location.search);
-  GP.lang = q.get("lang") || store("gp_lang") || ((navigator.language || "en").slice(0, 2));
   GP.LANGS = ["en", "de", "fr", "it", "es", "pl"];
+  // pagine con una versione fissa per lingua (/de/, /it/, …): la lingua viene dall'indirizzo
+  GP.LOCAL = ["index.html", "pricing.html", "importers.html"];
+  GP.page = function () { var f = location.pathname.split("/").pop(); return f || "index.html"; };
+  GP.url = function (page, l) {
+    l = l || GP.lang; var h = "", i = page.indexOf("#"); if (i >= 0) { h = page.slice(i); page = page.slice(0, i); }
+    if (GP.LOCAL.indexOf(page) >= 0) return (l === "en" ? "/" : "/" + l + "/") + (page === "index.html" ? "" : page) + h;
+    return "/" + page + h;
+  };
+  GP.lang = window.GP_FIXED_LANG || q.get("lang") || store("gp_lang") || ((navigator.language || "en").slice(0, 2));
   if (GP.LANGS.indexOf(GP.lang) < 0) GP.lang = "en";
+  if (window.GP_FIXED_LANG) store("gp_lang", GP.lang);
+  // pagina inglese di una pagina tradotta: chi ha scelto un'altra lingua va alla sua versione
+  else if (GP.LOCAL.indexOf(GP.page()) >= 0 && GP.lang !== "en") {
+    var sp = new URLSearchParams(location.search); sp.delete("lang"); var qs = sp.toString();
+    location.replace(GP.url(GP.page(), GP.lang) + (qs ? "?" + qs : "") + location.hash);
+  }
   GP.strings = {};
   GP.t = function (k) { var d = GP.strings[GP.lang] || {}; var e = GP.strings.en || {}; return d[k] != null ? d[k] : (e[k] != null ? e[k] : k); };
   GP.applyI18n = function () {
@@ -20,7 +34,11 @@
     document.querySelectorAll(".gp-disc").forEach(function (x) { x.textContent = GP.disclaimer(); });
     document.querySelectorAll(".langsel").forEach(function (x) { x.value = GP.lang; });
   };
-  GP.setLang = function (l) { GP.lang = l; store("gp_lang", l); GP.applyI18n(); if (GP.onLang) GP.onLang(l); };
+  GP.setLang = function (l) {
+    store("gp_lang", l);
+    if (GP.LOCAL.indexOf(GP.page()) >= 0) { location.href = GP.url(GP.page(), l) + location.hash; return; }
+    GP.lang = l; GP.applyI18n(); if (GP.onLang) GP.onLang(l);
+  };
 
   GP.esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 
@@ -99,24 +117,24 @@
   GP.disclaimer = function () { return DISC[GP.lang] || DISC.en; };
   GP.nav = function () {
     var n = NAV[GP.lang] || NAV.en, el = document.getElementById("gpnav"), ft = document.getElementById("gpfoot");
-    if (el) el.innerHTML = '<div class="in"><a class="logo" href="index.html">' + LEAF + '<span class="nm">GroveProof<small class="tg">' + GP.tagline() + '</small></span></a>' +
-      '<a class="l" href="index.html#tool">' + n.check + '</a><a class="l" href="pricing.html">' + n.pricing + '</a>' +
-      '<a class="l" href="importers.html">' + n.importers + '</a><a class="btn sm" href="app.html">' + n.app + '</a>' +
+    if (el) el.innerHTML = '<div class="in"><a class="logo" href="' + GP.url("index.html") + '">' + LEAF + '<span class="nm">GroveProof<small class="tg">' + GP.tagline() + '</small></span></a>' +
+      '<a class="l" href="' + GP.url("index.html#tool") + '">' + n.check + '</a><a class="l" href="' + GP.url("pricing.html") + '">' + n.pricing + '</a>' +
+      '<a class="l" href="' + GP.url("importers.html") + '">' + n.importers + '</a><a class="btn sm" href="/app.html">' + n.app + '</a>' +
       '<select class="langsel" aria-label="Language">' + GP.LANGS.map(function (l) { return '<option value="' + l + '">' + LANGNAME[l] + '</option>'; }).join("") + '</select></div>';
-    if (ft) ft.innerHTML = '<div class="wrap">© GroveProof · <a href="impressum.html">' + n.impressum + '</a><a href="privacy.html">' + n.privacy +
-      '</a><a href="terms.html">' + n.terms + '</a><a href="index.html#method">' + n.method + '</a>' +
-      (GP.lang === "de" ? '<a href="eudr-kaffee-roesterei.html">EUDR-Leitfaden</a>' : '<a href="eudr-coffee-roasters.html">' + ({ it: "Guida EUDR", fr: "Guide EUDR", es: "Guía EUDR", pl: "Przewodnik EUDR" }[GP.lang] || "EUDR guide") + '</a>') + '<div style="margin-top:.4rem">GroveProof — ' + GP.tagline() + ' · <a href="mailto:info@groveproof.com">info@groveproof.com</a></div></div>';
+    if (ft) ft.innerHTML = '<div class="wrap">© GroveProof · <a href="/impressum.html">' + n.impressum + '</a><a href="/privacy.html">' + n.privacy +
+      '</a><a href="/terms.html">' + n.terms + '</a><a href="' + GP.url("index.html#method") + '">' + n.method + '</a>' +
+      (GP.lang === "de" ? '<a href="/eudr-kaffee-roesterei.html">EUDR-Leitfaden</a>' : '<a href="/eudr-coffee-roasters.html">' + ({ it: "Guida EUDR", fr: "Guide EUDR", es: "Guía EUDR", pl: "Przewodnik EUDR" }[GP.lang] || "EUDR guide") + '</a>') + '<div style="margin-top:.4rem">GroveProof — ' + GP.tagline() + ' · <a href="mailto:info@groveproof.com">info@groveproof.com</a></div></div>';
     document.querySelectorAll(".langsel").forEach(function (x) { x.value = GP.lang; x.onchange = function () { GP.setLang(x.value); GP.nav(); }; });
   };
 
   // ---------- esiti ----------
   var V = {
-    en: { OK: "Deforestation-free", OK_NO_FOREST_2020: "No forest in 2020", A_RISCHIO: "At risk — review", DATI_MANCANTI: "Data needed", none: "Not checked", alta: "high confidence", media: "medium confidence", bassa: "low confidence" },
-    de: { OK: "Entwaldungsfrei", OK_NO_FOREST_2020: "Kein Wald 2020", A_RISCHIO: "Risiko — prüfen", DATI_MANCANTI: "Daten fehlen", none: "Nicht geprüft", alta: "hohe Sicherheit", media: "mittlere Sicherheit", bassa: "geringe Sicherheit" },
-    it: { OK: "Senza deforestazione", OK_NO_FOREST_2020: "Nessuna foresta nel 2020", A_RISCHIO: "A rischio — da rivedere", DATI_MANCANTI: "Dati mancanti", none: "Non verificato", alta: "confidenza alta", media: "confidenza media", bassa: "confidenza bassa" },
-    fr: { OK: "Sans déforestation", OK_NO_FOREST_2020: "Pas de forêt en 2020", A_RISCHIO: "À risque — à examiner", DATI_MANCANTI: "Données manquantes", none: "Non vérifiée", alta: "confiance élevée", media: "confiance moyenne", bassa: "confiance faible" },
-    es: { OK: "Libre de deforestación", OK_NO_FOREST_2020: "Sin bosque en 2020", A_RISCHIO: "En riesgo — revisar", DATI_MANCANTI: "Faltan datos", none: "No verificada", alta: "confianza alta", media: "confianza media", bassa: "confianza baja" },
-    pl: { OK: "Bez wylesiania", OK_NO_FOREST_2020: "Brak lasu w 2020 r.", A_RISCHIO: "Ryzyko — do weryfikacji", DATI_MANCANTI: "Brak danych", none: "Niezweryfikowana", alta: "wysoka pewność", media: "średnia pewność", bassa: "niska pewność" }
+    en: { OK: "No forest loss detected", OK_NO_FOREST_2020: "No forest in 2020", A_RISCHIO: "At risk — review", DATI_MANCANTI: "Data needed", none: "Not checked", alta: "high confidence", media: "medium confidence", bassa: "low confidence" },
+    de: { OK: "Kein Waldverlust erkannt", OK_NO_FOREST_2020: "Kein Wald 2020", A_RISCHIO: "Risiko — prüfen", DATI_MANCANTI: "Daten fehlen", none: "Nicht geprüft", alta: "hohe Sicherheit", media: "mittlere Sicherheit", bassa: "geringe Sicherheit" },
+    it: { OK: "Nessuna perdita forestale rilevata", OK_NO_FOREST_2020: "Nessuna foresta nel 2020", A_RISCHIO: "A rischio — da rivedere", DATI_MANCANTI: "Dati mancanti", none: "Non verificato", alta: "confidenza alta", media: "confidenza media", bassa: "confidenza bassa" },
+    fr: { OK: "Aucune perte forestière détectée", OK_NO_FOREST_2020: "Pas de forêt en 2020", A_RISCHIO: "À risque — à examiner", DATI_MANCANTI: "Données manquantes", none: "Non vérifiée", alta: "confiance élevée", media: "confiance moyenne", bassa: "confiance faible" },
+    es: { OK: "Sin pérdida forestal detectada", OK_NO_FOREST_2020: "Sin bosque en 2020", A_RISCHIO: "En riesgo — revisar", DATI_MANCANTI: "Faltan datos", none: "No verificada", alta: "confianza alta", media: "confianza media", bassa: "confianza baja" },
+    pl: { OK: "Nie wykryto utraty lasu", OK_NO_FOREST_2020: "Brak lasu w 2020 r.", A_RISCHIO: "Ryzyko — do weryfikacji", DATI_MANCANTI: "Brak danych", none: "Niezweryfikowana", alta: "wysoka pewność", media: "średnia pewność", bassa: "niska pewność" }
   };
   GP.vtext = function (v) { var d = V[GP.lang] || V.en; return d[v || "none"] || v; };
   GP.vclass = function (v) { return v === "OK" || v === "OK_NO_FOREST_2020" ? "ok" : v === "A_RISCHIO" ? "risk" : "miss"; };
