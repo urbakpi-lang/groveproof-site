@@ -14,23 +14,23 @@
 <script src="assets/gp.js"></script>
 <style>
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1rem 0}
-  .kpi .n{font-family:"Fraunces",serif;font-weight:900;font-size:2rem;line-height:1}
+  .kpi .n{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;font-size:2rem;line-height:1}
   .kpi .k{font-size:.82rem;color:var(--ink-soft);margin-top:.35rem}
-  .delta{font:600 .72rem "IBM Plex Mono",monospace;margin-top:.35rem;color:var(--ink-faint)}
+  .delta{font:600 .72rem "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;margin-top:.35rem;color:var(--ink-faint)}
   .delta.up{color:var(--good)} .delta.down{color:var(--bad)}
   .chart{position:relative} .chart svg{display:block;width:100%;height:auto;overflow:visible}
-  .chart .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--ground);font:500 .74rem "Libre Franklin",sans-serif;padding:.3rem .5rem;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+  .chart .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--ground);font:500 .74rem "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.3rem .5rem;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
   .chart rect.bar{transition:opacity .1s} .chart g.col:hover rect.bar{opacity:.75}
-  .axis{font:500 10px "IBM Plex Mono",monospace;fill:var(--ink-faint)}
+  .axis{font:500 10px "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink-faint)}
   .funnel .row{display:grid;grid-template-columns:minmax(150px,230px) 1fr 110px;gap:.7rem;align-items:center;margin:.45rem 0;font-size:.88rem}
   .funnel .track{background:var(--surface-2);border-radius:4px;height:22px;overflow:hidden}
   .funnel .fill{height:100%;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
-  .funnel .num{font:600 .82rem "IBM Plex Mono",monospace;text-align:right}
+  .funnel .num{font:600 .82rem "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:right}
   .funnel .num span{color:var(--ink-faint);font-weight:400}
   .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
   .lists table td:last-child,.lists table th:last-child{text-align:right}
   .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
-  .seg button{border:none;background:var(--surface);padding:.4rem .8rem;cursor:pointer;font:600 .8rem "Libre Franklin",sans-serif;color:var(--ink-soft)}
+  .seg button{border:none;background:var(--surface);padding:.4rem .8rem;cursor:pointer;font:600 .8rem "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink-soft)}
   .seg button.on{background:var(--ink);color:var(--ground)}
   .leads td{font-size:.82rem;vertical-align:top}
 </style>

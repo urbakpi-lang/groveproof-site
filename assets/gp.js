@@ -92,7 +92,7 @@
 
 
   // ---------- menu e piè di pagina ----------
-  var LEAF = '<svg viewBox="0 0 24 24" fill="none"><path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16Z" fill="#2E7D52"/><path d="M4 20 14 10" stroke="#FBF8F2" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var LEAF = '<svg viewBox="0 0 24 24" fill="none"><path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16Z" fill="#2E7D52"/><path d="M4 20 14 10" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/></svg>';
   var NAV = {
     en: { check: "Free check", geo: "GeoJSON check", pricing: "Free & contact", importers: "For importers", app: "My account", impressum: "Legal notice", privacy: "Privacy", terms: "Terms", method: "Methodology" },
     de: { check: "Gratis-Check", geo: "GeoJSON-Prüfung", pricing: "Kostenlos & Kontakt", importers: "Für Importeure", app: "Mein Konto", impressum: "Impressum", privacy: "Datenschutz", terms: "AGB", method: "Methodik" },

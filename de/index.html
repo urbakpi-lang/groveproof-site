@@ -33,49 +33,49 @@
 <script src="/assets/map.js"></script>
 <style>
   :root{
-    --ground:#F4F0E9;--surface:#FBF8F2;--surface-2:#EBE4D6;--panel:#14241B;--ink:#1E1912;--ink-soft:#574C3E;--ink-faint:#8A7D6B;
-    --line:#DED3C0;--line-strong:#C7B9A1;--accent:#2E7D52;--accent-soft:#D4E8DA;--accent-ink:#1C5737;
-    --coffee:#8A5A2B;--coffee-soft:#EAD9C3;--amber:#B5760F;--amber-soft:#F4E6CC;
-    --good:#2F8D5E;--good-soft:#D7E8DE;--warn:#C8891A;--warn-soft:#F6E8CC;--bad:#C0432F;--bad-soft:#F3DBD4;--grey:#9B9284;
-    --shadow:0 1px 2px rgba(30,25,18,.06),0 14px 40px -20px rgba(30,25,18,.3);
+    --ground:#F6F7F4;--surface:#FFFFFF;--surface-2:#EDF0EA;--panel:#13201A;--ink:#15211B;--ink-soft:#4A574F;--ink-faint:#7D887F;
+    --line:#DFE4DD;--line-strong:#C6CEC4;--accent:#1E6A48;--accent-soft:#E2EFE7;--accent-ink:#17583B;
+    --coffee:#7A4A26;--coffee-soft:#EFE6DC;--amber:#A8700E;--amber-soft:#F6EDD9;
+    --good:#1E7A4F;--good-soft:#E0F0E6;--warn:#A8700E;--warn-soft:#F6EDD9;--bad:#A8322A;--bad-soft:#F6E1DE;--grey:#8E968F;
+    --shadow:0 1px 2px rgba(21,33,27,.05),0 8px 24px -16px rgba(21,33,27,.18);
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --ground:#12100A;--surface:#1C1810;--surface-2:#272117;--panel:#0C150F;--ink:#EEE8DC;--ink-soft:#B4A994;--ink-faint:#857A67;
-      --line:#2E2819;--line-strong:#443C29;--accent:#54BE86;--accent-soft:#13301F;--accent-ink:#79Cf9d;
-      --coffee:#C9915A;--coffee-soft:#2C2112;--amber:#E0A64E;--amber-soft:#2E2413;
-      --good:#5BCB90;--good-soft:#152a1e;--warn:#E0A64E;--warn-soft:#2E2413;--bad:#E8745C;--bad-soft:#2E1B18;--grey:#6E6757;
-      --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 44px -22px rgba(0,0,0,.85);
+      --ground:#0E1411;--surface:#151D18;--surface-2:#1C2620;--panel:#0A100D;--ink:#E7ECE8;--ink-soft:#A9B5AD;--ink-faint:#7A867E;
+      --line:#26312A;--line-strong:#38453D;--accent:#5CC28E;--accent-soft:#16301F;--accent-ink:#86D6AC;
+      --coffee:#C9925F;--coffee-soft:#2A2016;--amber:#E0AE52;--amber-soft:#2C2414;
+      --good:#5CC28E;--good-soft:#16301F;--warn:#E0AE52;--warn-soft:#2C2414;--bad:#E8796A;--bad-soft:#311B18;--grey:#6C766F;
+      --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 28px -18px rgba(0,0,0,.8);
     }
   }
   :root[data-theme="dark"]{
-    --ground:#12100A;--surface:#1C1810;--surface-2:#272117;--panel:#0C150F;--ink:#EEE8DC;--ink-soft:#B4A994;--ink-faint:#857A67;
-    --line:#2E2819;--line-strong:#443C29;--accent:#54BE86;--accent-soft:#13301F;--accent-ink:#79Cf9d;
-    --coffee:#C9915A;--coffee-soft:#2C2112;--amber:#E0A64E;--amber-soft:#2E2413;
-    --good:#5BCB90;--good-soft:#152a1e;--warn:#E0A64E;--warn-soft:#2E2413;--bad:#E8745C;--bad-soft:#2E1B18;--grey:#6E6757;
-    --shadow:0 1px 2px rgba(0,0,0,.5),0 16px 44px -22px rgba(0,0,0,.85);
+    --ground:#0E1411;--surface:#151D18;--surface-2:#1C2620;--panel:#0A100D;--ink:#E7ECE8;--ink-soft:#A9B5AD;--ink-faint:#7A867E;
+    --line:#26312A;--line-strong:#38453D;--accent:#5CC28E;--accent-soft:#16301F;--accent-ink:#86D6AC;
+    --coffee:#C9925F;--coffee-soft:#2A2016;--amber:#E0AE52;--amber-soft:#2C2414;
+    --good:#5CC28E;--good-soft:#16301F;--warn:#E0AE52;--warn-soft:#2C2414;--bad:#E8796A;--bad-soft:#311B18;--grey:#6C766F;
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 28px -18px rgba(0,0,0,.8);
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--ground);color:var(--ink);font-family:"Libre Franklin",system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
   .wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,32px);}
-  h1,h2,h3{font-family:"Fraunces",Georgia,serif;letter-spacing:-.02em;text-wrap:balance;}
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.02em;text-wrap:balance;}
   a{color:var(--accent-ink);}
   .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;}
   nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 88%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
   .nav{display:flex;align-items:center;gap:1rem;max-width:1040px;margin:0 auto;padding:.7rem clamp(16px,4vw,32px);}
-  .logo{display:flex;align-items:center;gap:.5rem;font-family:"Fraunces",serif;font-weight:900;font-size:1.15rem;margin-right:auto;}
+  .logo{display:flex;align-items:center;gap:.5rem;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:1.15rem;margin-right:auto;}
   .logo .leaf{width:22px;height:22px;}
   .logo .nm{display:flex;flex-direction:column;line-height:1.05;}
-  .logo .tg{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink);margin-top:.15rem;}
+  .logo .tg{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.6rem;letter-spacing:.04em;text-transform:none;color:var(--accent-ink);margin-top:.15rem;}
   .logo{text-decoration:none;color:var(--ink);}
   .nav a.lnk{font-size:.85rem;color:var(--ink-soft);text-decoration:none;}
   .nav a.lnk:hover{color:var(--ink);}
-  .langsel{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:.38rem .5rem;cursor:pointer;max-width:9.5rem}
+  .langsel{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.74rem;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:.38rem .5rem;cursor:pointer;max-width:9.5rem}
   .nav a.lnk,.nav .btn{white-space:nowrap;}
   @media(max-width:1180px){.nav a.lnk[href^="#"]{display:none;}}
   @media(max-width:760px){.nav a.lnk{display:none;}}
   @media(max-width:560px){.nav .btn.sm{display:none;}.nav .langsel{max-width:9rem;font-size:.8rem;}}
-  .btn{font-family:"Libre Franklin",sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;border:none;border-radius:10px;padding:.7rem 1.15rem;background:var(--accent);color:#fff;box-shadow:var(--shadow);transition:transform .1s, opacity .2s;text-decoration:none;display:inline-block;}
+  .btn{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;border:none;border-radius:10px;padding:.7rem 1.15rem;background:var(--accent);color:#fff;box-shadow:var(--shadow);transition:transform .1s, opacity .2s;text-decoration:none;display:inline-block;}
   .btn:hover{transform:translateY(-1px);}.btn:active{transform:translateY(0);}
   .btn:disabled{opacity:.5;cursor:default;transform:none;}
   .btn.sm{padding:.5rem .8rem;font-size:.82rem;}
@@ -85,33 +85,33 @@
   .hero-ex{background:var(--panel);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;position:relative;}
   .hero-ex #heroMap{height:360px;width:100%;}
   .hero-ex .leaflet-control-attribution{font-size:8.5px;line-height:1.25;max-width:100%;background:rgba(255,255,255,.7);}
-  .hero-ex .cap{position:absolute;top:12px;left:12px;z-index:500;font:600 .66rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:rgba(20,36,27,.85);color:#EEE8DC;border-radius:6px;padding:.3rem .55rem;}
+  .hero-ex .cap{position:absolute;top:12px;left:12px;z-index:500;font:600 .66rem "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;background:rgba(20,36,27,.85);color:#EEE8DC;border-radius:6px;padding:.3rem .55rem;}
   .hero-ex .chips{padding:.7rem;display:flex;flex-direction:column;gap:.45rem;background:var(--panel);}
-  .hero-ex .chip2{display:flex;align-items:center;gap:.6rem;background:rgba(251,248,242,.96);border-radius:10px;padding:.5rem .75rem;font-weight:600;font-size:.88rem;color:#1E1912;}
+  .hero-ex .chip2{display:flex;align-items:center;gap:.6rem;background:rgba(251,248,242,.96);border-radius:10px;padding:.5rem .75rem;font-weight:600;font-size:.88rem;color:#15211B;}
   .hero-ex .chip2 i{width:11px;height:11px;border-radius:50%;flex:none;}
-  .hero-ex .chip2 .id{margin-left:auto;font:600 .74rem "IBM Plex Mono",monospace;color:#574C3E;}
+  .hero-ex .chip2 .id{margin-left:auto;font:600 .74rem "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;color:#4A574F;}
   .hero-ex .try{display:block;text-align:center;color:#C9BFAC;font-size:.8rem;padding:0 0 .7rem;text-decoration:underline;cursor:pointer;background:var(--panel);}
-  .pill-top{display:inline-flex;align-items:center;gap:.4rem;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:.35rem .7rem;margin-bottom:1.2rem;}
-  .hero h1{font-weight:900;font-size:clamp(2.1rem,6.2vw,3.9rem);line-height:1;margin:0 0 1rem;max-width:16ch;}
-  .hero h1 em{font-style:italic;color:var(--accent);}
+  .pill-top{display:inline-flex;align-items:center;gap:.4rem;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:0;text-transform:none;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:.35rem .7rem;margin-bottom:1.2rem;}
+  .hero h1{font-weight:720;font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 1.1rem;max-width:15ch;}
+  .hero h1 em{font-style:normal;color:inherit;}
   .hero p{font-size:clamp(1.05rem,2.3vw,1.3rem);color:var(--ink-soft);max-width:54ch;margin:0 0 1.6rem;}
   .hero .cta{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;}
   .hero .note{font-size:.82rem;color:var(--ink-faint);}
   .trust{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin-top:2rem;}
-  .trust span{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--ink-faint);border:1px solid var(--line);border-radius:6px;padding:.28rem .5rem;}
+  .trust span{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink-faint);border:1px solid var(--line);border-radius:6px;padding:.28rem .5rem;}
   section{padding:clamp(1.8rem,4vw,3rem) 0;}
-  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:.6rem;}
+  .eyebrow{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:0;text-transform:none;color:var(--accent-ink);margin-bottom:.6rem;}
   h2.sh{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:600;margin:0 0 .5rem;}
   .lead{color:var(--ink-soft);max-width:60ch;margin:0 0 1.4rem;}
   .tool{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;}
   .tool .thead{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--line);background:var(--surface-2);}
-  .tool .thead .t{font-family:"Fraunces",serif;font-weight:600;font-size:1.1rem;margin-right:auto;}
+  .tool .thead .t{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;font-size:1.1rem;margin-right:auto;}
   .tool .body{padding:1.1rem 1.2rem;}
   .scroll{overflow-x:auto;}
   table.plots{border-collapse:collapse;width:100%;min-width:620px;}
-  table.plots th{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:.64rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);font-weight:600;padding:.4rem .5rem;}
+  table.plots th{text-align:left;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;text-transform:none;letter-spacing:.05em;color:var(--ink-faint);font-weight:600;padding:.4rem .5rem;}
   table.plots td{padding:.3rem .35rem;}
-  table.plots input{width:100%;background:var(--ground);border:1px solid var(--line);border-radius:7px;padding:.45rem .5rem;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--ink);}
+  table.plots input{width:100%;background:var(--ground);border:1px solid var(--line);border-radius:7px;padding:.45rem .5rem;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--ink);}
   table.plots input:focus{outline:2px solid var(--accent);border-color:var(--accent);}
   .rm{cursor:pointer;color:var(--ink-faint);border:none;background:none;font-size:1.1rem;line-height:1;padding:.2rem .4rem;}
   .rm:hover{color:var(--bad);}
@@ -121,51 +121,51 @@
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-bottom:1rem;}
   @media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr);}}
   .kpi{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;}
-  .kpi .v{font-family:"Fraunces",serif;font-weight:900;font-size:1.5rem;line-height:1;}
-  .kpi .l{font-family:"IBM Plex Mono",monospace;font-size:.56rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-faint);margin-top:.3rem;}
+  .kpi .v{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;font-size:1.5rem;line-height:1;}
+  .kpi .l{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.56rem;text-transform:none;letter-spacing:.04em;color:var(--ink-faint);margin-top:.3rem;}
   .kpi.tot .v{color:var(--coffee);}.kpi.low .v{color:var(--good);}.kpi.high .v{color:var(--bad);}.kpi.miss .v{color:var(--warn);}
   .resgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;align-items:start;}
   @media(max-width:780px){.resgrid{grid-template-columns:1fr;}}
   .mapcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.4rem;}
   #map{height:400px;width:100%;border-radius:9px;z-index:0;}
-  .leaflet-container{font-family:"Libre Franklin",sans-serif;background:var(--surface-2);}
+  .leaflet-container{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface-2);}
   .leaflet-popup-content{font-size:.82rem;line-height:1.4;}
-  .leaflet-tooltip.plot-label{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;color:#1E1912;background:rgba(255,255,255,.92);border:1px solid #C7B9A1;border-radius:4px;padding:1px 5px;box-shadow:none;}
+  .leaflet-tooltip.plot-label{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;font-weight:600;color:#15211B;background:rgba(255,255,255,.92);border:1px solid #C7B9A1;border-radius:4px;padding:1px 5px;box-shadow:none;}
   .leaflet-tooltip.plot-label::before{display:none;}
   .reslist{display:flex;flex-direction:column;gap:.5rem;}
   .resrow{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:center;background:var(--ground);border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;}
   .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--grey);}
   .dot.low{background:var(--good);}.dot.high{background:var(--bad);}.dot.miss{background:var(--warn);}
-  .resrow .id{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.82rem;}
+  .resrow .id{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.82rem;}
   .resrow .or{font-size:.74rem;color:var(--ink-soft);}
-  .tier{font-family:"IBM Plex Mono",monospace;font-size:.6rem;font-weight:600;padding:.2rem .42rem;border-radius:5px;white-space:nowrap;text-transform:uppercase;}
+  .tier{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.6rem;font-weight:600;padding:.2rem .42rem;border-radius:5px;white-space:nowrap;text-transform:none;}
   .tier.low{background:var(--good-soft);color:var(--good);}.tier.high{background:var(--bad-soft);color:var(--bad);}.tier.miss{background:var(--warn-soft);color:var(--warn);}
   .lead-cap{margin-top:1.3rem;background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:1.1rem 1.2rem;}
   .lead-cap h3{margin:0 0 .3rem;font-size:1.1rem;}
   .lead-cap p{margin:0 0 .8rem;font-size:.9rem;color:var(--ink-soft);}
   .lead-form{display:flex;flex-wrap:wrap;gap:.6rem;}
   .lead-form input{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--line-strong);border-radius:9px;padding:.65rem .8rem;font-size:.92rem;color:var(--ink);}
-  .lead-ok{display:none;font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--accent-ink);margin-top:.6rem;}
+  .lead-ok{display:none;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--accent-ink);margin-top:.6rem;}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
   @media(max-width:720px){.steps{grid-template-columns:1fr;}}
   .step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;}
-  .step .n{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--accent);font-weight:600;}
+  .step .n{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--accent);font-weight:600;}
   .step h3{font-size:1.05rem;margin:.4rem 0 .3rem;}
   .step p{font-size:.9rem;color:var(--ink-soft);margin:0;}
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;}
   .fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;}
-  .fact .big{font-family:"Fraunces",serif;font-weight:900;font-size:1.9rem;color:var(--coffee);line-height:1;}
+  .fact .big{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;font-size:1.9rem;color:var(--coffee);line-height:1;}
   .fact p{font-size:.86rem;color:var(--ink-soft);margin:.4rem 0 0;}
   .band{background:var(--panel);border-radius:18px;padding:clamp(1.6rem,4vw,2.6rem);text-align:center;color:#EEE8DC;}
   .band h2{color:#fff;font-size:clamp(1.5rem,3.6vw,2.2rem);margin:0 0 .6rem;}
   .band p{color:#C9BFAC;max-width:50ch;margin:0 auto 1.3rem;}
   .flinks a{color:var(--ink-soft);} footer{padding:2.4rem 0 3rem;color:var(--ink-faint);font-size:.8rem;border-top:1px solid var(--line);margin-top:2rem;}
-  .marker-label{font-family:"IBM Plex Mono",monospace;}
+  .marker-label{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;}
   .resrow .det{grid-column:1/-1;font-size:.76rem;color:var(--ink-soft);border-top:1px dashed var(--line);margin-top:.35rem;padding-top:.35rem;}
   .resrow .det ul{margin:.2rem 0 0;padding-left:1.1rem;}
   .resrow .det li{margin:.1rem 0;}
   .resrow .det li.warn{color:var(--warn);}
-  .chip{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding:.12rem .38rem;border-radius:4px;margin-right:.3rem;background:var(--surface-2);color:var(--ink-soft);}
+  .chip{display:inline-block;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.6rem;font-weight:600;text-transform:none;letter-spacing:.03em;padding:.12rem .38rem;border-radius:4px;margin-right:.3rem;background:var(--surface-2);color:var(--ink-soft);}
   .chip.c-alta{background:var(--good-soft);color:var(--good);} .chip.c-media{background:var(--warn-soft);color:var(--warn);} .chip.c-bassa{background:var(--bad-soft);color:var(--bad);}
   .upl{position:relative;overflow:hidden;cursor:pointer;}
   .upl input{position:absolute;inset:0;opacity:0;cursor:pointer;}
@@ -183,7 +183,7 @@
 .go-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .go-card{display:flex;flex-direction:column;gap:.45rem;padding:18px 18px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s;}
 .go-card:hover{border-color:var(--accent);transform:translateY(-1px);}
-.go-card b{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.25;}
+.go-card b{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;font-size:1.08rem;line-height:1.25;}
 .go-card span{color:var(--ink-soft);font-size:.92rem;line-height:1.5;}
 .go-card em{font-style:normal;color:var(--accent-ink);font-weight:600;font-size:.9rem;margin-top:auto;}
 @media(max-width:760px){.go-grid{grid-template-columns:1fr;}}
@@ -194,7 +194,7 @@
 <nav>
   <div class="nav">
     <div class="logo">
-      <svg class="leaf" viewBox="0 0 24 24" fill="none"><path d="M4 20c0-9 7-16 16-16 0 9-7 16-16 16z" fill="#2E7D52" /><path d="M4 20C8 14 13 10 19 8" stroke="#F4F0E9" stroke-width="1.4" fill="none" /></svg>
+      <svg class="leaf" viewBox="0 0 24 24" fill="none"><path d="M4 20c0-9 7-16 16-16 0 9-7 16-16 16z" fill="#2E7D52" /><path d="M4 20C8 14 13 10 19 8" stroke="#F6F7F4" stroke-width="1.4" fill="none" /></svg>
       <span class="nm">GroveProof<small class="tg" data-i18n="tagline">EUDR-Entwaldungscheck für Kaffee</small></span>
     </div>
     <a class="lnk" href="#how" data-i18n="nav_how">So funktioniert's</a>
@@ -234,9 +234,9 @@
   <section id="start" class="go">
     <div class="eyebrow" data-i18n="go_eye">Start here</div>
     <div class="go-grid">
-      <a class="go-card" id="clLink" href="/eudr-checkliste.html" data-href-de="/eudr-checkliste.html"><b data-i18n="go1_h">EUDR checklist for roasters</b><span data-i18n="go1_p">9 steps, filtered by your role. Tick them off online or print them.</span><em data-i18n="go1_a">Open the checklist →</em></a>
-      <a class="go-card" href="/de/geojson-validator.html"><b data-i18n="go2_h">GeoJSON validator for TRACES</b><span data-i18n="go2_p">Check your suppliers' files before the EU upload. Nothing leaves your browser.</span><em data-i18n="go2_a">Check a file →</em></a>
-      <a class="go-card" href="/de/method.html"><b data-i18n="go3_h">How the check works</b><span data-i18n="go3_p">Data sources, thresholds, limits — and who is behind GroveProof.</span><em data-i18n="go3_a">Read the methodology →</em></a>
+      <a class="go-card" id="clLink" href="/eudr-checkliste.html" data-href-de="/eudr-checkliste.html"><b data-i18n="go1_h">EUDR checklist for roasters</b><span data-i18n="go1_p">9 steps, filtered by your role. Tick them off online or print them.</span><em data-i18n="go1_a">Open the checklist</em></a>
+      <a class="go-card" href="/de/geojson-validator.html"><b data-i18n="go2_h">GeoJSON validator for TRACES</b><span data-i18n="go2_p">Check your suppliers' files before the EU upload. Nothing leaves your browser.</span><em data-i18n="go2_a">Check a file</em></a>
+      <a class="go-card" href="/de/method.html"><b data-i18n="go3_h">How the check works</b><span data-i18n="go3_p">Data sources, thresholds, limits — and who is behind GroveProof.</span><em data-i18n="go3_a">Read the methodology</em></a>
     </div>
   </section>
 
@@ -264,7 +264,7 @@
           </table>
         </div>
         <div class="toolbar">
-          <span class="note mono" data-i18n="tip" style="font-size:.72rem;color:var(--ink-faint)">Tipp: Polygone &gt;4 ha, Punktkoordinaten &lt;4 ha (EUDR-Regel). Dezimalgrad, 6 Nachkommastellen. Laden Sie GeoJSON oder KML hoch, um echte Polygone zu prüfen.</span>
+          <span class="note mono" data-i18n="tip" style="font-size:.8rem;color:var(--ink-faint)">Tipp: Polygone &gt;4 ha, Punktkoordinaten &lt;4 ha (EUDR-Regel). Dezimalgrad, 6 Nachkommastellen. Laden Sie GeoJSON oder KML hoch, um echte Polygone zu prüfen.</span>
         </div>
 
         <div class="results" id="results">
@@ -586,11 +586,11 @@
   };
   var LABELS = {
     en:{miss:"Data needed",high:"Elevated risk",low:"Clear (pending check)",ok:"No forest loss detected",risk:"At risk — review",nofor:"No forest (clear)",pending:"Satellite check pending",std:"Standard-risk origin · check pending",lowc:"Low-risk origin · check pending",highc:"High-risk origin",conf:{alta:"high confidence",media:"medium confidence",bassa:"low confidence"},crisk:{alto:"high-risk country",standard:"standard-risk country",basso:"low-risk country"}},
-    de:{go_eye:"Hier starten",go1_h:"EUDR-Checkliste für Röstereien",go1_p:"9 Schritte, gefiltert nach Ihrer Rolle. Online abhaken oder ausdrucken.",go1_a:"Checkliste öffnen →",go2_h:"GeoJSON-Prüfung für TRACES",go2_p:"Prüfen Sie die Dateien Ihrer Lieferanten vor dem EU-Upload. Nichts verlässt Ihren Browser.",go2_a:"Datei prüfen →",go3_h:"So funktioniert die Prüfung",go3_p:"Datenquellen, Schwellen, Grenzen – und wer hinter GroveProof steht.",go3_a:"Methodik lesen →",nav_geo:"GeoJSON-Prüfung",miss:"Daten fehlen",high:"Erhöhtes Risiko",low:"Unbedenklich (Prüfung folgt)",ok:"Kein Waldverlust erkannt",risk:"Risiko — prüfen",nofor:"Kein Wald (unbedenklich)",pending:"Satellitenprüfung folgt",std:"Herkunft Standardrisiko · Prüfung folgt",lowc:"Herkunft geringes Risiko · Prüfung folgt",highc:"Herkunft hohes Risiko",conf:{alta:"hohe Sicherheit",media:"mittlere Sicherheit",bassa:"geringe Sicherheit"},crisk:{alto:"Land mit hohem Risiko",standard:"Land mit Standardrisiko",basso:"Land mit geringem Risiko"}},
-    it:{go_eye:"Inizia da qui",go1_h:"Checklist EUDR per torrefazioni",go1_p:"9 passi, filtrati per il tuo ruolo. Spuntali online o stampali.",go1_a:"Apri la checklist →",go2_h:"Validatore GeoJSON per TRACES",go2_p:"Controlla i file dei fornitori prima del caricamento UE. Nulla lascia il tuo browser.",go2_a:"Controlla un file →",go3_h:"Come funziona la verifica",go3_p:"Fonti dei dati, soglie, limiti — e chi c'è dietro GroveProof.",go3_a:"Leggi il metodo →",nav_geo:"Verifica GeoJSON",miss:"Dati mancanti",high:"Rischio elevato",low:"Senza problemi (verifica in corso)",ok:"Nessuna perdita forestale rilevata",risk:"A rischio — da rivedere",nofor:"Nessuna foresta (a posto)",pending:"Verifica satellitare in attesa",std:"Origine a rischio standard · verifica in attesa",lowc:"Origine a basso rischio · verifica in attesa",highc:"Origine ad alto rischio",conf:{alta:"confidenza alta",media:"confidenza media",bassa:"confidenza bassa"},crisk:{alto:"paese ad alto rischio",standard:"paese a rischio standard",basso:"paese a basso rischio"}},
-    fr:{go_eye:"Commencer ici",go1_h:"Checklist EUDR pour torréfacteurs",go1_p:"9 étapes, filtrées selon votre rôle. À cocher en ligne ou à imprimer.",go1_a:"Ouvrir la checklist →",go2_h:"Validateur GeoJSON pour TRACES",go2_p:"Vérifiez les fichiers de vos fournisseurs avant le téléversement UE. Rien ne quitte votre navigateur.",go2_a:"Vérifier un fichier →",go3_h:"Comment fonctionne la vérification",go3_p:"Sources de données, seuils, limites — et qui est derrière GroveProof.",go3_a:"Lire la méthodologie →",nav_geo:"Vérification GeoJSON",miss:"Données manquantes",high:"Risque élevé",low:"Sans problème (vérification à venir)",ok:"Aucune perte forestière détectée",risk:"À risque — à examiner",nofor:"Pas de forêt (sans problème)",pending:"Vérification satellitaire à venir",std:"Origine à risque standard · vérification à venir",lowc:"Origine à faible risque · vérification à venir",highc:"Origine à risque élevé",conf:{alta:"confiance élevée",media:"confiance moyenne",bassa:"confiance faible"},crisk:{alto:"pays à risque élevé",standard:"pays à risque standard",basso:"pays à faible risque"}},
-    es:{go_eye:"Empiece aquí",go1_h:"Lista de control EUDR para tostadores",go1_p:"9 pasos, filtrados según su función. Márquelos en línea o imprímalos.",go1_a:"Abrir la lista →",go2_h:"Validador GeoJSON para TRACES",go2_p:"Compruebe los archivos de sus proveedores antes de subirlos a la UE. Nada sale de su navegador.",go2_a:"Comprobar un archivo →",go3_h:"Cómo funciona la verificación",go3_p:"Fuentes de datos, umbrales, límites — y quién está detrás de GroveProof.",go3_a:"Leer la metodología →",nav_geo:"Validador GeoJSON",miss:"Faltan datos",high:"Riesgo elevado",low:"Sin problemas (verificación pendiente)",ok:"Sin pérdida forestal detectada",risk:"En riesgo — revisar",nofor:"Sin bosque (sin problemas)",pending:"Verificación satelital pendiente",std:"Origen de riesgo estándar · verificación pendiente",lowc:"Origen de bajo riesgo · verificación pendiente",highc:"Origen de alto riesgo",conf:{alta:"confianza alta",media:"confianza media",bassa:"confianza baja"},crisk:{alto:"país de alto riesgo",standard:"país de riesgo estándar",basso:"país de bajo riesgo"}},
-    pl:{go_eye:"Zacznij tutaj",go1_h:"Lista kontrolna EUDR dla palarni",go1_p:"9 kroków, przefiltrowanych według Twojej roli. Odhaczaj online lub wydrukuj.",go1_a:"Otwórz listę →",go2_h:"Walidator GeoJSON dla TRACES",go2_p:"Sprawdź pliki dostawców przed przesłaniem do UE. Nic nie opuszcza Twojej przeglądarki.",go2_a:"Sprawdź plik →",go3_h:"Jak działa weryfikacja",go3_p:"Źródła danych, progi, ograniczenia — i kto stoi za GroveProof.",go3_a:"Przeczytaj metodologię →",nav_geo:"Walidator GeoJSON",miss:"Brak danych",high:"Podwyższone ryzyko",low:"Bez zastrzeżeń (weryfikacja w toku)",ok:"Nie wykryto utraty lasu",risk:"Ryzyko — do weryfikacji",nofor:"Brak lasu (bez zastrzeżeń)",pending:"Weryfikacja satelitarna w toku",std:"Pochodzenie o standardowym ryzyku · weryfikacja w toku",lowc:"Pochodzenie o niskim ryzyku · weryfikacja w toku",highc:"Pochodzenie o wysokim ryzyku",conf:{alta:"wysoka pewność",media:"średnia pewność",bassa:"niska pewność"},crisk:{alto:"kraj wysokiego ryzyka",standard:"kraj standardowego ryzyka",basso:"kraj niskiego ryzyka"}}
+    de:{go_eye:"Hier starten",go1_h:"EUDR-Checkliste für Röstereien",go1_p:"9 Schritte, gefiltert nach Ihrer Rolle. Online abhaken oder ausdrucken.",go1_a:"Checkliste öffnen",go2_h:"GeoJSON-Prüfung für TRACES",go2_p:"Prüfen Sie die Dateien Ihrer Lieferanten vor dem EU-Upload. Nichts verlässt Ihren Browser.",go2_a:"Datei prüfen",go3_h:"So funktioniert die Prüfung",go3_p:"Datenquellen, Schwellen, Grenzen – und wer hinter GroveProof steht.",go3_a:"Methodik lesen",nav_geo:"GeoJSON-Prüfung",miss:"Daten fehlen",high:"Erhöhtes Risiko",low:"Unbedenklich (Prüfung folgt)",ok:"Kein Waldverlust erkannt",risk:"Risiko — prüfen",nofor:"Kein Wald (unbedenklich)",pending:"Satellitenprüfung folgt",std:"Herkunft Standardrisiko · Prüfung folgt",lowc:"Herkunft geringes Risiko · Prüfung folgt",highc:"Herkunft hohes Risiko",conf:{alta:"hohe Sicherheit",media:"mittlere Sicherheit",bassa:"geringe Sicherheit"},crisk:{alto:"Land mit hohem Risiko",standard:"Land mit Standardrisiko",basso:"Land mit geringem Risiko"}},
+    it:{go_eye:"Inizia da qui",go1_h:"Checklist EUDR per torrefazioni",go1_p:"9 passi, filtrati per il tuo ruolo. Spuntali online o stampali.",go1_a:"Apri la checklist",go2_h:"Validatore GeoJSON per TRACES",go2_p:"Controlla i file dei fornitori prima del caricamento UE. Nulla lascia il tuo browser.",go2_a:"Controlla un file",go3_h:"Come funziona la verifica",go3_p:"Fonti dei dati, soglie, limiti — e chi c'è dietro GroveProof.",go3_a:"Leggi il metodo",nav_geo:"Verifica GeoJSON",miss:"Dati mancanti",high:"Rischio elevato",low:"Senza problemi (verifica in corso)",ok:"Nessuna perdita forestale rilevata",risk:"A rischio — da rivedere",nofor:"Nessuna foresta (a posto)",pending:"Verifica satellitare in attesa",std:"Origine a rischio standard · verifica in attesa",lowc:"Origine a basso rischio · verifica in attesa",highc:"Origine ad alto rischio",conf:{alta:"confidenza alta",media:"confidenza media",bassa:"confidenza bassa"},crisk:{alto:"paese ad alto rischio",standard:"paese a rischio standard",basso:"paese a basso rischio"}},
+    fr:{go_eye:"Commencer ici",go1_h:"Checklist EUDR pour torréfacteurs",go1_p:"9 étapes, filtrées selon votre rôle. À cocher en ligne ou à imprimer.",go1_a:"Ouvrir la checklist",go2_h:"Validateur GeoJSON pour TRACES",go2_p:"Vérifiez les fichiers de vos fournisseurs avant le téléversement UE. Rien ne quitte votre navigateur.",go2_a:"Vérifier un fichier",go3_h:"Comment fonctionne la vérification",go3_p:"Sources de données, seuils, limites — et qui est derrière GroveProof.",go3_a:"Lire la méthodologie",nav_geo:"Vérification GeoJSON",miss:"Données manquantes",high:"Risque élevé",low:"Sans problème (vérification à venir)",ok:"Aucune perte forestière détectée",risk:"À risque — à examiner",nofor:"Pas de forêt (sans problème)",pending:"Vérification satellitaire à venir",std:"Origine à risque standard · vérification à venir",lowc:"Origine à faible risque · vérification à venir",highc:"Origine à risque élevé",conf:{alta:"confiance élevée",media:"confiance moyenne",bassa:"confiance faible"},crisk:{alto:"pays à risque élevé",standard:"pays à risque standard",basso:"pays à faible risque"}},
+    es:{go_eye:"Empiece aquí",go1_h:"Lista de control EUDR para tostadores",go1_p:"9 pasos, filtrados según su función. Márquelos en línea o imprímalos.",go1_a:"Abrir la lista",go2_h:"Validador GeoJSON para TRACES",go2_p:"Compruebe los archivos de sus proveedores antes de subirlos a la UE. Nada sale de su navegador.",go2_a:"Comprobar un archivo",go3_h:"Cómo funciona la verificación",go3_p:"Fuentes de datos, umbrales, límites — y quién está detrás de GroveProof.",go3_a:"Leer la metodología",nav_geo:"Validador GeoJSON",miss:"Faltan datos",high:"Riesgo elevado",low:"Sin problemas (verificación pendiente)",ok:"Sin pérdida forestal detectada",risk:"En riesgo — revisar",nofor:"Sin bosque (sin problemas)",pending:"Verificación satelital pendiente",std:"Origen de riesgo estándar · verificación pendiente",lowc:"Origen de bajo riesgo · verificación pendiente",highc:"Origen de alto riesgo",conf:{alta:"confianza alta",media:"confianza media",bassa:"confianza baja"},crisk:{alto:"país de alto riesgo",standard:"país de riesgo estándar",basso:"país de bajo riesgo"}},
+    pl:{go_eye:"Zacznij tutaj",go1_h:"Lista kontrolna EUDR dla palarni",go1_p:"9 kroków, przefiltrowanych według Twojej roli. Odhaczaj online lub wydrukuj.",go1_a:"Otwórz listę",go2_h:"Walidator GeoJSON dla TRACES",go2_p:"Sprawdź pliki dostawców przed przesłaniem do UE. Nic nie opuszcza Twojej przeglądarki.",go2_a:"Sprawdź plik",go3_h:"Jak działa weryfikacja",go3_p:"Źródła danych, progi, ograniczenia — i kto stoi za GroveProof.",go3_a:"Przeczytaj metodologię",nav_geo:"Walidator GeoJSON",miss:"Brak danych",high:"Podwyższone ryzyko",low:"Bez zastrzeżeń (weryfikacja w toku)",ok:"Nie wykryto utraty lasu",risk:"Ryzyko — do weryfikacji",nofor:"Brak lasu (bez zastrzeżeń)",pending:"Weryfikacja satelitarna w toku",std:"Pochodzenie o standardowym ryzyku · weryfikacja w toku",lowc:"Pochodzenie o niskim ryzyku · weryfikacja w toku",highc:"Pochodzenie o wysokim ryzyku",conf:{alta:"wysoka pewność",media:"średnia pewność",bassa:"niska pewność"},crisk:{alto:"kraj wysokiego ryzyka",standard:"kraj standardowego ryzyka",basso:"kraj niskiego ryzyka"}}
   };
   var lang="en";
   var PH_C={en:"Country",de:"Land",fr:"Pays",it:"Paese",es:"País",pl:"Kraj"};
