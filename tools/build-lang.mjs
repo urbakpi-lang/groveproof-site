@@ -12,7 +12,7 @@ const BASE = "https://groveproof.com";
 const LANGS = ["de", "fr", "it", "es", "pl"];
 const ALL = ["en", ...LANGS];
 const LOCALE = { en: "en_GB", de: "de_DE", fr: "fr_FR", it: "it_IT", es: "es_ES", pl: "pl_PL" };
-const PAGES = ["index.html", "pricing.html", "importers.html"];
+const PAGES = ["index.html", "pricing.html", "importers.html", "geojson-validator.html"];
 
 const META = {
   "index.html": {
@@ -35,6 +35,13 @@ const META = {
     fr: ["Pour importateurs et exportateurs — GroveProof · Données EUDR pour les torréfacteurs", "Publiez un seul profil d'origine au lieu de répondre à des centaines d'e-mails : numéros DDS et parcelles contrôlées par satellite pour tous vos clients torréfacteurs."],
     es: ["Para importadores y exportadores — GroveProof · Datos EUDR para tostadores", "Publique un único perfil de origen en lugar de responder cientos de correos: números DDS y parcelas revisadas por satélite para todos sus clientes tostadores."],
     pl: ["Dla importerów i eksporterów — GroveProof · Dane EUDR dla palarni", "Opublikuj jeden profil pochodzenia zamiast odpowiadać na setki e-maili: numery DDS i działki sprawdzone satelitarnie dla wszystkich klientów-palarni."],
+  },
+  "geojson-validator.html": {
+    de: ["EUDR-GeoJSON-Prüfung für TRACES — kostenlos im Browser | GroveProof", "Geolokalisierungsdateien für TRACES prüfen und korrigieren: Polygone, 6 Nachkommastellen, ISO2-Ländercodes, 4-ha-Regel, 25-MB-Grenze. GeoJSON, KML, CSV. Kostenlos, nichts wird hochgeladen."],
+    it: ["Validatore GeoJSON EUDR per TRACES — gratis nel browser | GroveProof", "Controlla e correggi i file di geolocalizzazione per TRACES: poligoni, 6 decimali, codici paese ISO2, regola dei 4 ha, limite di 25 MB. GeoJSON, KML, CSV. Gratis, nulla viene caricato."],
+    fr: ["Validateur GeoJSON EUDR pour TRACES — gratuit dans le navigateur | GroveProof", "Vérifiez et corrigez vos fichiers de géolocalisation pour TRACES : polygones, 6 décimales, codes pays ISO2, règle des 4 ha, limite de 25 Mo. GeoJSON, KML, CSV. Gratuit, rien n'est téléversé."],
+    es: ["Validador GeoJSON EUDR para TRACES — gratis en el navegador | GroveProof", "Compruebe y corrija archivos de geolocalización para TRACES: polígonos, 6 decimales, códigos de país ISO2, regla de 4 ha, límite de 25 MB. GeoJSON, KML, CSV. Gratis, no se sube nada."],
+    pl: ["Walidator GeoJSON EUDR dla TRACES — bezpłatnie w przeglądarce | GroveProof", "Sprawdź i popraw pliki geolokalizacji dla TRACES: wielokąty, 6 miejsc po przecinku, kody krajów ISO2, zasada 4 ha, limit 25 MB. GeoJSON, KML, CSV. Bezpłatnie, nic nie jest przesyłane."],
   },
 };
 
@@ -109,6 +116,9 @@ for (const page of PAGES) {
       const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const inc = document.getElementById("inc"); if (inc && Array.isArray(T("inc"))) inc.innerHTML = T("inc").map(x => `<li>${esc(x)}</li>`).join("");
       const faq = document.getElementById("faq"); if (faq && Array.isArray(T("faq"))) faq.innerHTML = T("faq").map(q => `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`).join("");
+      document.querySelectorAll("[data-tl]").forEach(el => { const v = T(el.getAttribute("data-tl")); if (Array.isArray(v)) el.innerHTML = v.map(x => `<li>${esc(x)}</li>`).join(""); });
+      const ld = document.getElementById("ld-faq");
+      if (ld && Array.isArray(T("faq"))) ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: T("faq").map(q => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) });
     }
     // titolo e descrizione
     const [title, desc] = META[page][l];

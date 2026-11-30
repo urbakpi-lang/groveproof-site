@@ -193,6 +193,7 @@
     <a class="lnk" href="#duty" data-i18n="nav_duty">What must I do?</a>
     <a class="lnk" href="#eudr" data-i18n="nav_eudr">EUDR</a>
     <a class="lnk" href="pricing.html" data-i18n="nav_pricing">Free &amp; contact</a>
+    <a class="lnk" href="geojson-validator.html" data-i18n="nav_geo">GeoJSON check</a>
     <a class="lnk" href="importers.html" data-i18n="nav_imp">For importers</a>
     <a class="lnk" href="app.html" data-i18n="nav_login">Sign in</a>
     <select class="langsel" id="langSel" aria-label="Language"><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="fr">FR · Français</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pl">PL · Polski</option></select>
@@ -333,7 +334,7 @@
 
   <footer>
     <p data-i18n="foot">GroveProof provides satellite-based screening to support EUDR due diligence. Results rely on public datasets (Global Forest Watch) and plots flagged at risk need human review. Legal responsibility for due diligence remains with the company. This is not legal advice.</p>
-    <p class="flinks"><a href="pricing.html" data-i18n="nav_pricing">Free &amp; contact</a> · <a href="importers.html" data-i18n="nav_imp">For importers</a> · <a href="eudr-kaffee-roesterei.html" hreflang="de">EUDR-Leitfaden</a> · <a href="eudr-coffee-roasters.html" hreflang="en">EUDR guide</a> · <a href="impressum.html" data-i18n="l_imp">Legal notice</a> · <a href="privacy.html" data-i18n="l_priv">Privacy</a> · <a href="terms.html" data-i18n="l_terms">Terms</a> · <a href="mailto:info@groveproof.com">info@groveproof.com</a></p>
+    <p class="flinks"><a href="geojson-validator.html" data-i18n="nav_geo">GeoJSON check</a> · <a href="pricing.html" data-i18n="nav_pricing">Free &amp; contact</a> · <a href="importers.html" data-i18n="nav_imp">For importers</a> · <a href="eudr-kaffee-roesterei.html" hreflang="de">EUDR-Leitfaden</a> · <a href="eudr-coffee-roasters.html" hreflang="en">EUDR guide</a> · <a href="impressum.html" data-i18n="l_imp">Legal notice</a> · <a href="privacy.html" data-i18n="l_priv">Privacy</a> · <a href="terms.html" data-i18n="l_terms">Terms</a> · <a href="mailto:info@groveproof.com">info@groveproof.com</a></p>
   </footer>
 </div>
 
@@ -568,11 +569,11 @@
   };
   var LABELS = {
     en:{miss:"Data needed",high:"Elevated risk",low:"Clear (pending check)",ok:"No forest loss detected",risk:"At risk — review",nofor:"No forest (clear)",pending:"Satellite check pending",std:"Standard-risk origin · check pending",lowc:"Low-risk origin · check pending",highc:"High-risk origin",conf:{alta:"high confidence",media:"medium confidence",bassa:"low confidence"},crisk:{alto:"high-risk country",standard:"standard-risk country",basso:"low-risk country"}},
-    de:{miss:"Daten fehlen",high:"Erhöhtes Risiko",low:"Unbedenklich (Prüfung folgt)",ok:"Kein Waldverlust erkannt",risk:"Risiko — prüfen",nofor:"Kein Wald (unbedenklich)",pending:"Satellitenprüfung folgt",std:"Herkunft Standardrisiko · Prüfung folgt",lowc:"Herkunft geringes Risiko · Prüfung folgt",highc:"Herkunft hohes Risiko",conf:{alta:"hohe Sicherheit",media:"mittlere Sicherheit",bassa:"geringe Sicherheit"},crisk:{alto:"Land mit hohem Risiko",standard:"Land mit Standardrisiko",basso:"Land mit geringem Risiko"}},
-    it:{miss:"Dati mancanti",high:"Rischio elevato",low:"Senza problemi (verifica in corso)",ok:"Nessuna perdita forestale rilevata",risk:"A rischio — da rivedere",nofor:"Nessuna foresta (a posto)",pending:"Verifica satellitare in attesa",std:"Origine a rischio standard · verifica in attesa",lowc:"Origine a basso rischio · verifica in attesa",highc:"Origine ad alto rischio",conf:{alta:"confidenza alta",media:"confidenza media",bassa:"confidenza bassa"},crisk:{alto:"paese ad alto rischio",standard:"paese a rischio standard",basso:"paese a basso rischio"}},
-    fr:{miss:"Données manquantes",high:"Risque élevé",low:"Sans problème (vérification à venir)",ok:"Aucune perte forestière détectée",risk:"À risque — à examiner",nofor:"Pas de forêt (sans problème)",pending:"Vérification satellitaire à venir",std:"Origine à risque standard · vérification à venir",lowc:"Origine à faible risque · vérification à venir",highc:"Origine à risque élevé",conf:{alta:"confiance élevée",media:"confiance moyenne",bassa:"confiance faible"},crisk:{alto:"pays à risque élevé",standard:"pays à risque standard",basso:"pays à faible risque"}},
-    es:{miss:"Faltan datos",high:"Riesgo elevado",low:"Sin problemas (verificación pendiente)",ok:"Sin pérdida forestal detectada",risk:"En riesgo — revisar",nofor:"Sin bosque (sin problemas)",pending:"Verificación satelital pendiente",std:"Origen de riesgo estándar · verificación pendiente",lowc:"Origen de bajo riesgo · verificación pendiente",highc:"Origen de alto riesgo",conf:{alta:"confianza alta",media:"confianza media",bassa:"confianza baja"},crisk:{alto:"país de alto riesgo",standard:"país de riesgo estándar",basso:"país de bajo riesgo"}},
-    pl:{miss:"Brak danych",high:"Podwyższone ryzyko",low:"Bez zastrzeżeń (weryfikacja w toku)",ok:"Nie wykryto utraty lasu",risk:"Ryzyko — do weryfikacji",nofor:"Brak lasu (bez zastrzeżeń)",pending:"Weryfikacja satelitarna w toku",std:"Pochodzenie o standardowym ryzyku · weryfikacja w toku",lowc:"Pochodzenie o niskim ryzyku · weryfikacja w toku",highc:"Pochodzenie o wysokim ryzyku",conf:{alta:"wysoka pewność",media:"średnia pewność",bassa:"niska pewność"},crisk:{alto:"kraj wysokiego ryzyka",standard:"kraj standardowego ryzyka",basso:"kraj niskiego ryzyka"}}
+    de:{nav_geo:"GeoJSON-Prüfung",miss:"Daten fehlen",high:"Erhöhtes Risiko",low:"Unbedenklich (Prüfung folgt)",ok:"Kein Waldverlust erkannt",risk:"Risiko — prüfen",nofor:"Kein Wald (unbedenklich)",pending:"Satellitenprüfung folgt",std:"Herkunft Standardrisiko · Prüfung folgt",lowc:"Herkunft geringes Risiko · Prüfung folgt",highc:"Herkunft hohes Risiko",conf:{alta:"hohe Sicherheit",media:"mittlere Sicherheit",bassa:"geringe Sicherheit"},crisk:{alto:"Land mit hohem Risiko",standard:"Land mit Standardrisiko",basso:"Land mit geringem Risiko"}},
+    it:{nav_geo:"Verifica GeoJSON",miss:"Dati mancanti",high:"Rischio elevato",low:"Senza problemi (verifica in corso)",ok:"Nessuna perdita forestale rilevata",risk:"A rischio — da rivedere",nofor:"Nessuna foresta (a posto)",pending:"Verifica satellitare in attesa",std:"Origine a rischio standard · verifica in attesa",lowc:"Origine a basso rischio · verifica in attesa",highc:"Origine ad alto rischio",conf:{alta:"confidenza alta",media:"confidenza media",bassa:"confidenza bassa"},crisk:{alto:"paese ad alto rischio",standard:"paese a rischio standard",basso:"paese a basso rischio"}},
+    fr:{nav_geo:"Vérification GeoJSON",miss:"Données manquantes",high:"Risque élevé",low:"Sans problème (vérification à venir)",ok:"Aucune perte forestière détectée",risk:"À risque — à examiner",nofor:"Pas de forêt (sans problème)",pending:"Vérification satellitaire à venir",std:"Origine à risque standard · vérification à venir",lowc:"Origine à faible risque · vérification à venir",highc:"Origine à risque élevé",conf:{alta:"confiance élevée",media:"confiance moyenne",bassa:"confiance faible"},crisk:{alto:"pays à risque élevé",standard:"pays à risque standard",basso:"pays à faible risque"}},
+    es:{nav_geo:"Validador GeoJSON",miss:"Faltan datos",high:"Riesgo elevado",low:"Sin problemas (verificación pendiente)",ok:"Sin pérdida forestal detectada",risk:"En riesgo — revisar",nofor:"Sin bosque (sin problemas)",pending:"Verificación satelital pendiente",std:"Origen de riesgo estándar · verificación pendiente",lowc:"Origen de bajo riesgo · verificación pendiente",highc:"Origen de alto riesgo",conf:{alta:"confianza alta",media:"confianza media",bassa:"confianza baja"},crisk:{alto:"país de alto riesgo",standard:"país de riesgo estándar",basso:"país de bajo riesgo"}},
+    pl:{nav_geo:"Walidator GeoJSON",miss:"Brak danych",high:"Podwyższone ryzyko",low:"Bez zastrzeżeń (weryfikacja w toku)",ok:"Nie wykryto utraty lasu",risk:"Ryzyko — do weryfikacji",nofor:"Brak lasu (bez zastrzeżeń)",pending:"Weryfikacja satelitarna w toku",std:"Pochodzenie o standardowym ryzyku · weryfikacja w toku",lowc:"Pochodzenie o niskim ryzyku · weryfikacja w toku",highc:"Pochodzenie o wysokim ryzyku",conf:{alta:"wysoka pewność",media:"średnia pewność",bassa:"niska pewność"},crisk:{alto:"kraj wysokiego ryzyka",standard:"kraj standardowego ryzyka",basso:"kraj niskiego ryzyka"}}
   };
   var lang="en";
   var PH_C={en:"Country",de:"Land",fr:"Pays",it:"Paese",es:"País",pl:"Kraj"};
@@ -840,6 +841,14 @@
     };
     rd.readAsText(f);
   });
+
+  // appezzamenti passati dal validatore GeoJSON (geojson-validator.html)
+  (function(){
+    var raw=null; try{ raw=sessionStorage.getItem('gp_import'); sessionStorage.removeItem('gp_import'); }catch(e){}
+    if(!raw) return;
+    try{ var j=JSON.parse(raw); var rows=(j.features||[]).map(featureToRow).filter(Boolean).slice(0,200);
+      if(rows.length){ rowsEl.innerHTML=''; rows.forEach(addRow); setTimeout(function(){ var t=document.getElementById('tool'); if(t) t.scrollIntoView(); },300); } }catch(e){}
+  })();
 
   // ============ quiz "What must I do?" ============
   var QA={
