@@ -155,6 +155,18 @@
         <div class="map" id="plotMap"></div>
         <div class="scroll" style="margin-top:.8rem"><table class="t" id="plotTable"></table></div>
       </div>
+      <div class="card" id="drCard">
+        <h3 style="margin:0" data-t="dr_h">Ask suppliers for plot data</h3>
+        <p class="muted" data-t="dr_p"></p>
+        <form id="drForm" class="row" style="gap:.6rem;flex-wrap:wrap;align-items:flex-end" autocomplete="off">
+          <div><label class="f" data-t="dr_sup">Supplier</label><select class="i" name="supplier_id" id="drSup"></select></div>
+          <div style="flex:1;min-width:180px"><label class="f" data-t="dr_new">or new supplier name</label><input class="i" name="supplier_name"></div>
+          <div style="flex:2;min-width:220px"><label class="f" data-t="dr_note">Message (optional)</label><input class="i" name="note" maxlength="1000"></div>
+          <button class="btn sm" data-t="dr_create">Create link</button>
+        </form>
+        <h4 style="margin:1.1rem 0 .3rem" data-t="dr_list">Your links</h4>
+        <div id="drList"></div>
+      </div>
     </div>
 
     <!-- pagina pubblica -->
@@ -198,7 +210,7 @@
 
 <script>
 GP.strings = {
-  en:{login_h:"Sign in to GroveProof",login_p:"No password: we email you a sign-in link. A free account is created automatically.",email:"Email",login_btn:"Send sign-in link",
+  en:{dr_h:"Ask suppliers for plot data",dr_p:"Create a link for your importer, exporter or cooperative. They enter or upload the plot coordinates and the plots arrive here, ready to check.",dr_sup:"Supplier",dr_new:"or new supplier name",dr_note:"Message (optional)",dr_create:"Create link",dr_copy:"Copy",dr_copied:"Copied",dr_mail:"Email",dr_list:"Your links",dr_none:"No links yet.",dr_recv:"%n plots received",dr_last:"last: %d",dr_off:"Deactivate",dr_inactive:"inactive",dr_subj:"EUDR: coordinates of the coffee plots",dr_body:"Hello,\n\nfor the EU Deforestation Regulation (EUDR) we need the geolocation of the plots where our coffee was grown. You can send them here (upload a GeoJSON/KML/CSV file or enter them by hand):\n\n%url\n\nThank you!",login_h:"Sign in to GroveProof",login_p:"No password: we email you a sign-in link. A free account is created automatically.",email:"Email",login_btn:"Send sign-in link",
     login_terms:'By signing in you accept the <a href="terms.html">terms</a> and the <a href="privacy.html">privacy policy</a>.',login_sent:"Check your inbox: the link is valid for 30 minutes.",login_nomail:"The email service is not configured yet. Please contact us.",
     loading:"Loading…",waking:"Waking up the server, this can take up to a minute…",upgrade:"Upgrade",logout:"Sign out",
     tab_overview:"Overview",tab_register:"Register",tab_plots:"Plots",tab_public:"Public origins page",tab_settings:"Settings",
@@ -217,7 +229,7 @@ GP.strings = {
     pub_off:"Choose a public address and tick “Page published” to get your page link and QR code.",pub_link:"Your page",badge:"Badge",qr:"QR code for your bags",embed:"Code for your website",dl_qr:"Download QR (SVG)",
     tab_settings2:"Settings",f_company:"Company name",f_kind:"Company type",k_roaster:"Roastery",f_lang:"Language of results and reports",saved:"Saved.",
     th_date:"Date",th_party:"Supplier/customer",th_product:"Product",th_origin:"Origin",th_dds:"DDS ref.",th_plot:"Plot",th_country:"Country",th_result:"Result",th_checked:"Checked",th_role:"Role",th_name:"Name"},
-  de:{login_h:"Bei GroveProof anmelden",login_p:"Kein Passwort: Wir senden Ihnen einen Anmeldelink per E-Mail. Ein kostenloses Konto wird automatisch erstellt.",email:"E-Mail",login_btn:"Anmeldelink senden",
+  de:{dr_h:"Grundstücksdaten bei Lieferanten anfragen",dr_p:"Erstellen Sie einen Link für Ihren Importeur, Exporteur oder Ihre Kooperative. Dort werden die Koordinaten eingetragen oder hochgeladen, und die Grundstücke landen hier, bereit zur Prüfung.",dr_sup:"Lieferant",dr_new:"oder Name eines neuen Lieferanten",dr_note:"Nachricht (optional)",dr_create:"Link erstellen",dr_copy:"Kopieren",dr_copied:"Kopiert",dr_mail:"E-Mail",dr_list:"Ihre Links",dr_none:"Noch keine Links.",dr_recv:"%n Grundstücke erhalten",dr_last:"zuletzt: %d",dr_off:"Deaktivieren",dr_inactive:"inaktiv",dr_subj:"EUDR: Koordinaten der Kaffee-Grundstücke",dr_body:"Guten Tag,\n\nfür die EU-Entwaldungsverordnung (EUDR) benötigen wir die Geolokalisierung der Grundstücke, auf denen unser Kaffee angebaut wurde. Sie können sie hier senden (GeoJSON-/KML-/CSV-Datei hochladen oder von Hand eintragen):\n\n%url\n\nVielen Dank!",login_h:"Bei GroveProof anmelden",login_p:"Kein Passwort: Wir senden Ihnen einen Anmeldelink per E-Mail. Ein kostenloses Konto wird automatisch erstellt.",email:"E-Mail",login_btn:"Anmeldelink senden",
     login_terms:'Mit der Anmeldung akzeptieren Sie die <a href="terms.html">AGB</a> und die <a href="privacy.html">Datenschutzerklärung</a>.',login_sent:"Prüfen Sie Ihr Postfach: Der Link ist 30 Minuten gültig.",login_nomail:"Der E-Mail-Dienst ist noch nicht eingerichtet. Bitte kontaktieren Sie uns.",
     loading:"Wird geladen…",waking:"Server startet, das kann bis zu einer Minute dauern…",upgrade:"Upgrade",logout:"Abmelden",
     tab_overview:"Übersicht",tab_register:"Register",tab_plots:"Grundstücke",tab_public:"Öffentliche Herkunftsseite",tab_settings:"Einstellungen",
@@ -236,7 +248,7 @@ GP.strings = {
     pub_off:"Wählen Sie eine öffentliche Adresse und aktivieren Sie „Seite veröffentlicht“, um Link und QR-Code zu erhalten.",pub_link:"Ihre Seite",badge:"Siegel",qr:"QR-Code für Ihre Tüten",embed:"Code für Ihre Website",dl_qr:"QR herunterladen (SVG)",
     f_company:"Firmenname",f_kind:"Unternehmensart",k_roaster:"Rösterei",f_lang:"Sprache der Ergebnisse und Berichte",saved:"Gespeichert.",
     th_date:"Datum",th_party:"Lieferant/Kunde",th_product:"Produkt",th_origin:"Herkunft",th_dds:"DDS-Ref.",th_plot:"Grundstück",th_country:"Land",th_result:"Ergebnis",th_checked:"Geprüft",th_role:"Rolle",th_name:"Name"},
-  it:{login_h:"Accedi a GroveProof",login_p:"Nessuna password: ti mandiamo un link di accesso via email. L'account gratuito si crea da solo.",email:"Email",login_btn:"Invia il link di accesso",
+  it:{dr_h:"Chiedi i dati degli appezzamenti ai fornitori",dr_p:"Crea un link per il tuo importatore, esportatore o cooperativa. Inseriscono o caricano le coordinate e gli appezzamenti arrivano qui, pronti da verificare.",dr_sup:"Fornitore",dr_new:"oppure nome di un nuovo fornitore",dr_note:"Messaggio (facoltativo)",dr_create:"Crea link",dr_copy:"Copia",dr_copied:"Copiato",dr_mail:"Email",dr_list:"I tuoi link",dr_none:"Ancora nessun link.",dr_recv:"%n appezzamenti ricevuti",dr_last:"ultimo: %d",dr_off:"Disattiva",dr_inactive:"non attivo",dr_subj:"EUDR: coordinate degli appezzamenti di caffè",dr_body:"Buongiorno,\n\nper il Regolamento UE sulla deforestazione (EUDR) ci serve la geolocalizzazione degli appezzamenti in cui è stato coltivato il nostro caffè. Potete inviarla qui (caricando un file GeoJSON/KML/CSV o inserendola a mano):\n\n%url\n\nGrazie!",login_h:"Accedi a GroveProof",login_p:"Nessuna password: ti mandiamo un link di accesso via email. L'account gratuito si crea da solo.",email:"Email",login_btn:"Invia il link di accesso",
     login_terms:'Accedendo accetti i <a href="terms.html">termini</a> e l\'<a href="privacy.html">informativa privacy</a>.',login_sent:"Controlla la posta: il link vale 30 minuti.",login_nomail:"Il servizio email non è ancora attivo. Contattaci.",
     loading:"Caricamento…",waking:"Il server si sta svegliando, può servire fino a un minuto…",upgrade:"Passa a un piano superiore",logout:"Esci",
     tab_overview:"Panoramica",tab_register:"Registro",tab_plots:"Appezzamenti",tab_public:"Pagina pubblica delle origini",tab_settings:"Impostazioni",
@@ -255,7 +267,7 @@ GP.strings = {
     pub_off:"Scegli un indirizzo pubblico e spunta “Pagina pubblicata” per avere link e QR.",pub_link:"La tua pagina",badge:"Badge",qr:"QR per le confezioni",embed:"Codice per il tuo sito",dl_qr:"Scarica il QR (SVG)",
     f_company:"Nome dell'azienda",f_kind:"Tipo di azienda",k_roaster:"Torrefazione",f_lang:"Lingua di esiti e report",saved:"Salvato.",
     th_date:"Data",th_party:"Fornitore/cliente",th_product:"Prodotto",th_origin:"Origine",th_dds:"Rif. DDS",th_plot:"Appezzamento",th_country:"Paese",th_result:"Esito",th_checked:"Verificato",th_role:"Ruolo",th_name:"Nome"},
-  fr:{login_h:"Se connecter à GroveProof",login_p:"Pas de mot de passe : nous vous envoyons un lien de connexion par e-mail. Un compte gratuit est créé automatiquement.",email:"E-mail",login_btn:"Envoyer le lien de connexion",
+  fr:{dr_h:"Demander les données des parcelles aux fournisseurs",dr_p:"Créez un lien pour votre importateur, exportateur ou coopérative. Il saisit ou téléverse les coordonnées et les parcelles arrivent ici, prêtes à être vérifiées.",dr_sup:"Fournisseur",dr_new:"ou nom d'un nouveau fournisseur",dr_note:"Message (facultatif)",dr_create:"Créer le lien",dr_copy:"Copier",dr_copied:"Copié",dr_mail:"E-mail",dr_list:"Vos liens",dr_none:"Aucun lien pour l'instant.",dr_recv:"%n parcelles reçues",dr_last:"dernier : %d",dr_off:"Désactiver",dr_inactive:"inactif",dr_subj:"EUDR : coordonnées des parcelles de café",dr_body:"Bonjour,\n\npour le règlement européen sur la déforestation (EUDR), nous avons besoin de la géolocalisation des parcelles où notre café a été cultivé. Vous pouvez l'envoyer ici (téléverser un fichier GeoJSON/KML/CSV ou saisir à la main) :\n\n%url\n\nMerci !",login_h:"Se connecter à GroveProof",login_p:"Pas de mot de passe : nous vous envoyons un lien de connexion par e-mail. Un compte gratuit est créé automatiquement.",email:"E-mail",login_btn:"Envoyer le lien de connexion",
     login_terms:'En vous connectant, vous acceptez les <a href="terms.html">conditions</a> et la <a href="privacy.html">politique de confidentialité</a>.',login_sent:"Consultez votre boîte de réception : le lien est valable 30 minutes.",login_nomail:"Le service d'e-mail n'est pas encore configuré. Contactez-nous.",
     loading:"Chargement…",waking:"Démarrage du serveur, cela peut prendre jusqu'à une minute…",upgrade:"Changer d'offre",logout:"Se déconnecter",
     tab_overview:"Aperçu",tab_register:"Registre",tab_plots:"Parcelles",tab_public:"Page publique des origines",tab_settings:"Paramètres",
@@ -274,7 +286,7 @@ GP.strings = {
     pub_off:"Choisissez une adresse publique et cochez « Page publiée » pour obtenir le lien et le QR code.",pub_link:"Votre page",badge:"Badge",qr:"QR code pour vos sachets",embed:"Code pour votre site",dl_qr:"Télécharger le QR (SVG)",
     f_company:"Nom de l'entreprise",f_kind:"Type d'entreprise",k_roaster:"Torréfacteur",f_lang:"Langue des résultats et des rapports",saved:"Enregistré.",
     th_date:"Date",th_party:"Fournisseur/client",th_product:"Produit",th_origin:"Origine",th_dds:"Réf. DDS",th_plot:"Parcelle",th_country:"Pays",th_result:"Résultat",th_checked:"Vérifiée",th_role:"Rôle",th_name:"Nom"},
-  es:{login_h:"Acceder a GroveProof",login_p:"Sin contraseña: le enviamos un enlace de acceso por correo. La cuenta gratuita se crea automáticamente.",email:"Correo electrónico",login_btn:"Enviar enlace de acceso",
+  es:{dr_h:"Pedir los datos de las parcelas a los proveedores",dr_p:"Cree un enlace para su importador, exportador o cooperativa. Introducen o suben las coordenadas y las parcelas llegan aquí, listas para comprobar.",dr_sup:"Proveedor",dr_new:"o nombre de un proveedor nuevo",dr_note:"Mensaje (opcional)",dr_create:"Crear enlace",dr_copy:"Copiar",dr_copied:"Copiado",dr_mail:"Correo",dr_list:"Sus enlaces",dr_none:"Todavía no hay enlaces.",dr_recv:"%n parcelas recibidas",dr_last:"último: %d",dr_off:"Desactivar",dr_inactive:"inactivo",dr_subj:"EUDR: coordenadas de las parcelas de café",dr_body:"Hola:\n\npara el Reglamento de la UE sobre deforestación (EUDR) necesitamos la geolocalización de las parcelas donde se cultivó nuestro café. Pueden enviarla aquí (subiendo un archivo GeoJSON/KML/CSV o a mano):\n\n%url\n\n¡Gracias!",login_h:"Acceder a GroveProof",login_p:"Sin contraseña: le enviamos un enlace de acceso por correo. La cuenta gratuita se crea automáticamente.",email:"Correo electrónico",login_btn:"Enviar enlace de acceso",
     login_terms:'Al acceder acepta las <a href="terms.html">condiciones</a> y la <a href="privacy.html">política de privacidad</a>.',login_sent:"Revise su bandeja de entrada: el enlace es válido 30 minutos.",login_nomail:"El servicio de correo aún no está configurado. Contáctenos.",
     loading:"Cargando…",waking:"Iniciando el servidor, puede tardar hasta un minuto…",upgrade:"Mejorar plan",logout:"Cerrar sesión",
     tab_overview:"Resumen",tab_register:"Registro",tab_plots:"Parcelas",tab_public:"Página pública de orígenes",tab_settings:"Ajustes",
@@ -293,7 +305,7 @@ GP.strings = {
     pub_off:"Elija una dirección pública y marque «Página publicada» para obtener el enlace y el código QR.",pub_link:"Su página",badge:"Sello",qr:"Código QR para sus bolsas",embed:"Código para su sitio web",dl_qr:"Descargar QR (SVG)",
     f_company:"Nombre de la empresa",f_kind:"Tipo de empresa",k_roaster:"Tostador",f_lang:"Idioma de los resultados y los informes",saved:"Guardado.",
     th_date:"Fecha",th_party:"Proveedor/cliente",th_product:"Producto",th_origin:"Origen",th_dds:"Ref. DDS",th_plot:"Parcela",th_country:"País",th_result:"Resultado",th_checked:"Verificada",th_role:"Función",th_name:"Nombre"},
-  pl:{login_h:"Zaloguj się do GroveProof",login_p:"Bez hasła: wysyłamy link do logowania e-mailem. Bezpłatne konto tworzy się automatycznie.",email:"E-mail",login_btn:"Wyślij link do logowania",
+  pl:{dr_h:"Poproś dostawców o dane działek",dr_p:"Utwórz link dla importera, eksportera lub spółdzielni. Wpisują lub przesyłają współrzędne, a działki trafiają tutaj, gotowe do weryfikacji.",dr_sup:"Dostawca",dr_new:"lub nazwa nowego dostawcy",dr_note:"Wiadomość (opcjonalnie)",dr_create:"Utwórz link",dr_copy:"Kopiuj",dr_copied:"Skopiowano",dr_mail:"E-mail",dr_list:"Twoje linki",dr_none:"Brak linków.",dr_recv:"Otrzymano %n działek",dr_last:"ostatnio: %d",dr_off:"Dezaktywuj",dr_inactive:"nieaktywny",dr_subj:"EUDR: współrzędne działek kawy",dr_body:"Dzień dobry,\n\nna potrzeby unijnego rozporządzenia w sprawie wylesiania (EUDR) potrzebujemy geolokalizacji działek, na których uprawiano naszą kawę. Można ją przesłać tutaj (plik GeoJSON/KML/CSV lub ręcznie):\n\n%url\n\nDziękujemy!",login_h:"Zaloguj się do GroveProof",login_p:"Bez hasła: wysyłamy link do logowania e-mailem. Bezpłatne konto tworzy się automatycznie.",email:"E-mail",login_btn:"Wyślij link do logowania",
     login_terms:'Logując się, akceptujesz <a href="terms.html">regulamin</a> i <a href="privacy.html">politykę prywatności</a>.',login_sent:"Sprawdź skrzynkę: link jest ważny 30 minut.",login_nomail:"Usługa e-mail nie jest jeszcze skonfigurowana. Skontaktuj się z nami.",
     loading:"Ładowanie…",waking:"Uruchamianie serwera, może to potrwać do minuty…",upgrade:"Zmień plan",logout:"Wyloguj",
     tab_overview:"Przegląd",tab_register:"Rejestr",tab_plots:"Działki",tab_public:"Publiczna strona pochodzenia",tab_settings:"Ustawienia",
@@ -342,7 +354,7 @@ GP.strings = {
       catch(e){ show("vLogin"); note("loginMsg","err",e.message); return; } }
     if(!GP.session()){ show("vLogin"); return; }
     show("vWait");
-    try{ await loadAll(); show("vApp"); renderAll(); }catch(e){ if(e.status===401) show("vLogin"); else { show("vApp"); note("msg","err",e.message); } }
+    try{ await loadAll(); show("vApp"); renderAll(); loadReqs(); }catch(e){ if(e.status===401) show("vLogin"); else { show("vApp"); note("msg","err",e.message); } }
   }
 
   async function loadAll(){
@@ -360,6 +372,29 @@ GP.strings = {
   function supName(id){ var s=state.suppliers.find(function(x){return x.id===id;}); return s?s.name:""; }
   function supOptions(sel, cur){ sel.innerHTML='<option value="">—</option>'+state.suppliers.map(function(s){return '<option value="'+esc(s.id)+'"'+(s.id===cur?" selected":"")+'>'+esc(s.name)+'</option>';}).join(""); }
 
+
+  // ---------- richieste di dati ai fornitori ----------
+  state.reqs=[];
+  async function loadReqs(){ try{ state.reqs=(await GP.api("/data-requests")).requests; }catch(e){ state.reqs=[]; } renderReqs(); }
+  function renderReqs(){
+    supOptions($("drSup"), "");
+    var L=state.reqs; if(!L.length){ $("drList").innerHTML='<p class="faint">'+esc(t("dr_none"))+'</p>'; return; }
+    $("drList").innerHTML=L.map(function(r){
+      var mail="mailto:?subject="+encodeURIComponent(t("dr_subj"))+"&body="+encodeURIComponent(t("dr_body").replace("%url",r.url));
+      return '<div style="border-top:1px solid var(--line,#e6dfd3);padding:.55rem 0">'+
+        '<div class="row" style="justify-content:space-between;gap:.5rem;flex-wrap:wrap"><b>'+esc(r.supplier||"—")+'</b>'+
+        '<span class="faint" style="font-size:.85rem">'+esc(t("dr_recv").replace("%n",r.plots_received))+(r.last_submit_at?" · "+esc(t("dr_last").replace("%d",r.last_submit_at.slice(0,10))):"")+(r.active?"":" · "+esc(t("dr_inactive")))+'</span></div>'+
+        (r.active?'<div class="row" style="gap:.4rem;margin-top:.35rem;flex-wrap:wrap"><input class="i mono" style="flex:1;min-width:240px;font-size:.78rem" readonly value="'+esc(r.url)+'">'+
+        '<button class="btn sm ghost" data-dr-copy="'+esc(r.url)+'">'+esc(t("dr_copy"))+'</button><a class="btn sm ghost" href="'+esc(mail)+'">'+esc(t("dr_mail"))+'</a>'+
+        '<button class="btn sm ghost" data-dr-off="'+esc(r.id)+'">'+esc(t("dr_off"))+'</button></div>':'')+'</div>'; }).join("");
+  }
+  $("drForm").onsubmit=async function(e){ e.preventDefault(); var f=this;
+    try{ await GP.api("/data-requests",{method:"POST",body:{supplier_id:f.elements.supplier_id.value||null,supplier_name:f.elements.supplier_name.value,note:f.elements.note.value}});
+      f.reset(); var r=await GP.api("/suppliers"); state.suppliers=r.suppliers; await loadReqs(); }
+    catch(err){ note("msg","err",err.message); } };
+  $("drList").addEventListener("click",async function(e){ var b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.drCopy){ try{ await navigator.clipboard.writeText(b.dataset.drCopy); b.textContent=t("dr_copied"); }catch(err){} }
+    if(b.dataset.drOff){ await GP.api("/data-requests/"+b.dataset.drOff,{method:"DELETE"}); loadReqs(); } });
   function renderAll(){
     GP.applyI18n();
     var o=state.me.org, u=state.me.usage;
@@ -372,7 +407,7 @@ GP.strings = {
     $("steps").innerHTML = ["s1","s2","s3","s4","s5","s6"].map(function(k,i){ return '<li class="'+(done[i]?"done":"")+'">'+esc(t(k))+'</li>'; }).join("");
     var pct = Math.min(100, Math.round(u.plots / u.limits.plots * 100));
     $("planBox").innerHTML = '<div><b>'+esc(t("plan_"+o.plan))+'</b> · '+esc(t("plan_of").replace("%u",u.plots).replace("%l",u.limits.plots))+'</div><div class="usage"><i style="width:'+pct+'%"></i></div>';
-    renderLots(); renderSups(); renderPlots(); renderPublic(); renderSettings();
+    renderLots(); renderSups(); renderPlots(); renderPublic(); renderSettings(); renderReqs();
   }
 
   // ---------- lotti ----------

@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /admin.html
 Disallow: /app.html
+Disallow: /supply.html
 Sitemap: https://groveproof.com/sitemap.xml
