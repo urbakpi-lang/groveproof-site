@@ -1,12 +1,9 @@
 # Controlli automatici del sito GroveProof.
-# - ad ogni push: sintassi di tutti gli script + test nel browser sulla copia del repository;
-#   poi, dopo la pubblicazione, test completo sul sito online (mappe + esiti reali del motore)
+# (i test prima della pubblicazione sono in deploy.yml)
 # - ogni giorno alle 05:23 UTC: test completo sul sito online
 # Se un controllo fallisce, GitHub manda un'email al proprietario del repository.
 name: Site tests
 on:
-  push:
-    branches: [main]
   schedule:
     - cron: "23 5 * * *"
   workflow_dispatch:
