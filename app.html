@@ -26,6 +26,7 @@
 <script src="assets/map.js"></script>
 <link rel="stylesheet" href="assets/gp.css?v=20261201">
 <script src="assets/gp.js"></script>
+<script src="assets/ocr/ocr.js" defer></script>
 <style>
   .usage{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:.4rem 0}
   .usage i{display:block;height:100%;background:var(--accent)}
@@ -95,7 +96,7 @@
           <b data-t="nd_h">New delivery</b>
           <p class="faint" style="margin:.3rem 0 .6rem" data-t="nd_p">Upload the invoice or delivery note (PDF) or paste the importer's email. We fill in the lot for you; you check and save. The document is not stored.</p>
           <div class="row" style="gap:.6rem;flex-wrap:wrap;align-items:flex-start">
-            <label class="btn sm ghost upl"><span data-t="nd_file">Choose PDF</span><input type="file" id="ndFile" accept=".pdf,application/pdf,.txt,.eml"></label>
+            <label class="btn sm ghost upl"><span data-t="nd_file">Choose PDF or photo</span><input type="file" id="ndFile" accept=".pdf,application/pdf,image/*,.txt,.eml"></label>
             <span class="faint" id="ndFileName" style="align-self:center"></span>
           </div>
           <label class="f" data-t="nd_paste">or paste the email or invoice text</label>
@@ -117,6 +118,8 @@
             <div><label class="f" data-t="f_notes">Notes</label><input class="i" name="notes"></div>
           </div>
           <div id="lotNewSup" class="notice info hide" style="margin-top:.6rem"></div>
+          <details id="lotImgBox" class="hide" open style="margin-top:.6rem"><summary data-t="nd_compare">Compare the numbers with the photo</summary>
+            <a id="lotImgLink" target="_blank" rel="noopener"><img id="lotImg" alt="" style="max-width:100%;max-height:420px;border-radius:8px;border:1px solid var(--line,#e6dfd3);margin-top:.4rem"></a></details>
           <details id="lotPlotsBox" style="margin-top:.6rem"><summary data-t="lot_plots">Plots of origin of this lot</summary>
             <p class="faint" style="margin:.3rem 0" data-t="lot_plots_p">Tick the plots the coffee of this lot comes from. They go into the lot's EUDR file.</p>
             <div id="lotPlots" style="max-height:180px;overflow:auto"></div></details>
@@ -355,6 +358,14 @@ GP.strings = {
   pl:{nd_btn:"Nowa dostawa: odczytaj fakturę",nd_h:"Nowa dostawa",nd_p:"Prześlij fakturę lub dowód dostawy (PDF) albo wklej e-mail od importera. Wypełnimy partię za Ciebie, a Ty sprawdzisz i zapiszesz. Dokument nie jest przechowywany.",nd_file:"Wybierz PDF",nd_paste:"lub wklej tekst e-maila lub faktury",nd_read:"Odczytaj i wypełnij",nd_reading:"Odczytywanie dokumentu…",nd_found:"Znaleziono: %f. Sprawdź pola i zapisz.",nd_none:"Nic nie rozpoznano: wypełnij partię ręcznie.",nd_scan:"Ten PDF nie zawiera tekstu (to skan): wklej tekst e-maila lub wypełnij partię ręcznie.",nd_big:"Plik jest za duży (maks. 8 MB).",nd_unsup:"Odczytać można tylko pliki PDF lub tekstowe. W przypadku zdjęcia wpisz numery ręcznie.",nd_newsup:"Nowy dostawca „%n”: zostanie dodany przy zapisie. Uzupełnij potem jego adres w „Dostawcy i klienci”.",
     th_status:"Wpis",st_ok:"Kompletny",st_miss:"Brakuje: %m",m_supplier:"dostawca",m_customer:"klient",m_supplier_address:"adres i kraj dostawcy",m_customer_address:"adres i kraj klienta",m_date:"data",m_quantity:"ilość",m_dds_reference:"numer referencyjny DDS",w_dds_format:"Numer referencyjny DDS ma zwykle 14 znaków: sprawdź go.",dossier:"Teczka EUDR",lot_plots:"Działki pochodzenia tej partii",lot_plots_p:"Zaznacz działki, z których pochodzi kawa tej partii. Trafią do teczki EUDR partii.",no_plots_yet:"Brak działek: zaimportuj je w zakładce Działki.",inc_n:"Niekompletne partie: %n. Otwórz Rejestr, aby zobaczyć, czego brakuje."}
 }; Object.keys(add).forEach(function(l){ GP.strings[l] = Object.assign(GP.strings[l] || {}, add[l]); }); })();
+(function(){ var add = {
+  en:{nd_compare:"Compare the numbers with the photo",nd_p:"Upload the invoice or delivery note (PDF or a photo) or paste the importer's email. We fill in the lot for you; you check and save. Photos and scans are read in your browser; nothing is stored.",nd_file:"Choose PDF or photo",nd_ocr:"Reading the text from the image… %p%",nd_ocr_note:"Text read from a photo or scan: check every number carefully, especially the DDS reference number.",nd_unsup:"PDF, photos (JPG, PNG, WebP) or text files can be read.",nd_ocr_fail:"The image could not be read. Try a sharper photo, taken straight on and in good light, or type the numbers by hand."},
+  de:{nd_compare:"Nummern mit dem Foto vergleichen",nd_p:"Laden Sie die Rechnung oder den Lieferschein hoch (PDF oder Foto) oder fügen Sie die E-Mail des Importeurs ein. Wir füllen die Charge aus, Sie prüfen und speichern. Fotos und Scans werden in Ihrem Browser gelesen; nichts wird gespeichert.",nd_file:"PDF oder Foto auswählen",nd_ocr:"Text wird aus dem Bild gelesen… %p%",nd_ocr_note:"Text aus Foto oder Scan gelesen: Bitte jede Nummer genau prüfen, besonders die DDS-Referenznummer.",nd_unsup:"Gelesen werden PDF, Fotos (JPG, PNG, WebP) oder Textdateien.",nd_ocr_fail:"Das Bild konnte nicht gelesen werden. Versuchen Sie ein schärferes Foto, gerade und bei gutem Licht, oder tragen Sie die Nummern von Hand ein."},
+  it:{nd_compare:"Confronta i numeri con la foto",nd_p:"Carica la fattura o la bolla (PDF o foto) oppure incolla l'email dell'importatore. Compiliamo noi il lotto, tu controlli e salvi. Foto e scansioni vengono lette nel tuo browser; non viene conservato nulla.",nd_file:"Scegli PDF o foto",nd_ocr:"Leggo il testo dall'immagine… %p%",nd_ocr_note:"Testo letto da una foto o da una scansione: controlla bene ogni numero, soprattutto il riferimento DDS.",nd_unsup:"Si possono leggere PDF, foto (JPG, PNG, WebP) o file di testo.",nd_ocr_fail:"Non riesco a leggere l'immagine. Prova con una foto più nitida, dritta e con buona luce, oppure scrivi i numeri a mano."},
+  fr:{nd_compare:"Comparez les numéros avec la photo",nd_p:"Téléversez la facture ou le bon de livraison (PDF ou photo) ou collez l'e-mail de l'importateur. Nous remplissons le lot, vous vérifiez et enregistrez. Les photos et scans sont lus dans votre navigateur ; rien n'est conservé.",nd_file:"Choisir un PDF ou une photo",nd_ocr:"Lecture du texte de l'image… %p%",nd_ocr_note:"Texte lu sur une photo ou un scan : vérifiez bien chaque numéro, surtout le numéro de référence DDS.",nd_unsup:"Les PDF, photos (JPG, PNG, WebP) ou fichiers texte peuvent être lus.",nd_ocr_fail:"L'image n'a pas pu être lue. Essayez une photo plus nette, prise de face et bien éclairée, ou saisissez les numéros à la main."},
+  es:{nd_compare:"Compare los números con la foto",nd_p:"Suba la factura o el albarán (PDF o foto) o pegue el correo del importador. Rellenamos el lote por usted; usted lo revisa y guarda. Las fotos y los escaneos se leen en su navegador; no se guarda nada.",nd_file:"Elegir PDF o foto",nd_ocr:"Leyendo el texto de la imagen… %p%",nd_ocr_note:"Texto leído de una foto o un escaneo: revise bien cada número, sobre todo el número de referencia DDS.",nd_unsup:"Se pueden leer PDF, fotos (JPG, PNG, WebP) o archivos de texto.",nd_ocr_fail:"No se pudo leer la imagen. Pruebe con una foto más nítida, de frente y con buena luz, o escriba los números a mano."},
+  pl:{nd_compare:"Porównaj numery ze zdjęciem",nd_p:"Prześlij fakturę lub dowód dostawy (PDF albo zdjęcie) lub wklej e-mail od importera. Wypełnimy partię za Ciebie, a Ty sprawdzisz i zapiszesz. Zdjęcia i skany są odczytywane w przeglądarce; nic nie jest przechowywane.",nd_file:"Wybierz PDF lub zdjęcie",nd_ocr:"Odczytywanie tekstu z obrazu… %p%",nd_ocr_note:"Tekst odczytany ze zdjęcia lub skanu: dokładnie sprawdź każdy numer, zwłaszcza numer referencyjny DDS.",nd_unsup:"Odczytać można pliki PDF, zdjęcia (JPG, PNG, WebP) lub pliki tekstowe.",nd_ocr_fail:"Nie udało się odczytać obrazu. Spróbuj ostrzejszego zdjęcia, zrobionego na wprost i przy dobrym świetle, albo wpisz numery ręcznie."}
+}; Object.keys(add).forEach(function(l){ GP.strings[l] = Object.assign(GP.strings[l] || {}, add[l]); }); })();
 (function(){
   var $ = function(id){ return document.getElementById(id); }, t = GP.t, esc = GP.esc;
   var state = {me:null, suppliers:[], lots:[], plots:[]}, MAP = null;
@@ -461,12 +472,16 @@ GP.strings = {
     $("lotPlots").innerHTML=P.map(function(p){ return '<label style="display:block;font-size:.88rem"><input type="checkbox" value="'+esc(p.id)+'"'+(lotId&&p.lot_id===lotId?" checked":"")+'> <span class="mono">'+esc(p.ref)+'</span> <span class="faint">'+esc(p.country||"")+(p.supplier_id?" · "+esc(supName(p.supplier_id)):"")+'</span> '+GP.vchip(p.verdict,p.confidence)+'</label>'; }).join(""); }
   state.newSup=null;
   function openLot(l, fill){ var f=$("lotForm"); f.reset(); supOptions(f.elements.supplier_id, l&&l.supplier_id); f.classList.remove("hide");
-    state.newSup=null; $("lotNewSup").classList.add("hide");
+    state.newSup=null; $("lotNewSup").classList.add("hide"); $("lotImgBox").classList.add("hide"); $("lotImg").removeAttribute("src");
+    ["dds_reference","dds_verification"].forEach(function(k){ f.elements[k].style.outline=""; });
     if(l){ ["id","date","direction","product","origin_country","quantity_kg","dds_reference","dds_verification","code","notes"].forEach(function(k){ if(f.elements[k]) f.elements[k].value = l[k]==null?"":l[k]; }); }
     else { f.elements.date.value = new Date().toISOString().slice(0,10); f.elements.id.value=""; }
     if(fill){ Object.keys(fill.fields).forEach(function(k){ var v=fill.fields[k]; if(v!==""&&v!=null&&f.elements[k]){ f.elements[k].value=v; f.elements[k].style.background="var(--accent-soft)"; } });
       if(fill.supplier){ if(fill.supplier.id) f.elements.supplier_id.value=fill.supplier.id;
         else { state.newSup={name:fill.supplier.name,address:fill.supplier.address||""}; $("lotNewSup").textContent=t("nd_newsup").replace("%n",fill.supplier.name); $("lotNewSup").classList.remove("hide"); } } }
+    if(fill&&fill.preview){ $("lotImg").src=fill.preview; $("lotImgBox").classList.remove("hide");
+      $("lotImgLink").onclick=function(ev){ ev.preventDefault(); var w=window.open(); if(w) w.document.write('<img src="'+fill.preview+'" style="max-width:100%">'); };
+      ["dds_reference","dds_verification"].forEach(function(k){ if(f.elements[k].value) f.elements[k].style.outline="2px solid var(--warn)"; }); }
     renderLotPlots(l&&l.id); ddsHint(); f.scrollIntoView({behavior:"smooth",block:"start"}); }
   $("lotForm").elements.dds_reference.addEventListener("input", ddsHint);
   $("lotNewBtn").onclick=function(){ $("ndBox").classList.add("hide"); openLot(null); };
@@ -481,25 +496,40 @@ GP.strings = {
       var had=state.plots.some(function(p){ return p.lot_id===saved.id; });
       if(ids.length||had) await GP.api("/lots/"+saved.id+"/plots",{method:"POST",body:{plot_ids:ids}});
       [].forEach.call(f.elements,function(x){ if(x.style) x.style.background=""; });
-      state.newSup=null; f.classList.add("hide"); await loadAll(); renderAll(); note("msg","ok",t("saved")); }catch(err){ note("msg","err",err.message); } };
+      state.newSup=null; $("lotImg").removeAttribute("src"); $("lotImgBox").classList.add("hide"); f.classList.add("hide"); await loadAll(); renderAll(); note("msg","ok",t("saved")); }catch(err){ note("msg","err",err.message); } };
 
   // ---------- nuova consegna: lettura fattura / email ----------
   var ndData=null;
   $("ndBtn").onclick=function(){ $("ndBox").classList.toggle("hide"); note("ndMsg"); };
   $("ndCancel").onclick=function(){ $("ndBox").classList.add("hide"); ndData=null; $("ndFileName").textContent=""; $("ndText").value=""; };
   $("ndFile").onchange=function(e){ var file=e.target.files&&e.target.files[0]; ndData=null; $("ndFileName").textContent=""; if(!file) return;
+    if(file.size>15*1024*1024){ note("ndMsg","err",t("nd_big")); return; }
+    var isImg=/^image\//.test(file.type)||/\.(jpe?g|png|webp|gif|bmp|tiff?)$/i.test(file.name);
+    if(!isImg && !/\.(pdf|txt|eml)$/i.test(file.name)&&!/pdf|text/.test(file.type)){ note("ndMsg","err",t("nd_unsup")); return; }
+    if(isImg){ ndData={file:file,img:true,name:file.name}; $("ndFileName").textContent=file.name; note("ndMsg"); return; }
     if(file.size>8*1024*1024){ note("ndMsg","err",t("nd_big")); return; }
-    if(!/\.(pdf|txt|eml)$/i.test(file.name)&&!/pdf|text/.test(file.type)){ note("ndMsg","err",t("nd_unsup")); return; }
-    var rd=new FileReader(); rd.onload=function(){ ndData={b64:String(rd.result),name:file.name}; $("ndFileName").textContent=file.name; note("ndMsg"); }; rd.readAsDataURL(file); };
-  $("ndRead").onclick=async function(){ var b=this, txt=$("ndText").value;
+    var rd=new FileReader(); rd.onload=function(){ ndData={file:file,b64:String(rd.result),name:file.name}; $("ndFileName").textContent=file.name; note("ndMsg"); }; rd.readAsDataURL(file); };
+  async function ndOcr(file){
+    if(!GP.ocr) throw new Error("ocr_load");
+    var txt=await GP.ocr(file, GP.lang, function(st,p){ if(st==="recognizing text"||st==="page") note("ndMsg","info",t("nd_ocr").replace("%p",Math.round(p*100))); });
+    if(txt.replace(/\s/g,"").length<20) throw new Error("ocr_empty");
+    return txt; }
+  $("ndRead").onclick=async function(){ var b=this, txt=$("ndText").value, fromOcr=false, r;
     if(!ndData && txt.trim().length<20){ note("ndMsg","err",t("nd_none")); return; }
     b.disabled=true; note("ndMsg","info",t("nd_reading"));
-    try{ var r=await GP.api("/lots/extract",{method:"POST",body:{text:txt,file_b64:ndData?ndData.b64:"",filename:ndData?ndData.name:""}});
-      var lab={dds_reference:"f_dds",dds_verification:"f_ddsv",date:"f_date",quantity_kg:"kg",origin_country:"f_origin",code:"f_code",product:"f_product",supplier:"f_supplier"};
-      if(!r.found.length){ note("ndMsg","err",t("nd_none")); }
-      else { $("ndBox").classList.add("hide"); openLot(null, r); note("msg","ok",t("nd_found").replace("%f",r.found.map(function(k){ return lab[k]==="kg"?"kg":t(lab[k]); }).join(", "))); }
-      ndData=null; $("ndFileName").textContent=""; $("ndText").value=""; $("ndFile").value="";
-    }catch(err){ var m=err.message; note("ndMsg","err", m==="no_text"?t("nd_scan"):m==="file_too_large"?t("nd_big"):(m==="unsupported_file"||m==="pdf_unreadable")?t("nd_unsup"):m); }
+    var lab={dds_reference:"f_dds",dds_verification:"f_ddsv",date:"f_date",quantity_kg:"kg",origin_country:"f_origin",code:"f_code",product:"f_product",supplier:"f_supplier"};
+    try{
+      if(ndData&&ndData.img){ fromOcr=true; r=await GP.api("/lots/extract",{method:"POST",body:{text:(await ndOcr(ndData.file))+"\n"+txt}}); }
+      else {
+        try{ r=await GP.api("/lots/extract",{method:"POST",body:{text:txt,file_b64:ndData?ndData.b64:"",filename:ndData?ndData.name:""}}); }
+        catch(err){ if(err.message!=="no_text"||!ndData) throw err;      // PDF scansionato: lettura nel browser
+          fromOcr=true; r=await GP.api("/lots/extract",{method:"POST",body:{text:(await ndOcr(ndData.file))+"\n"+txt}}); }
+      }
+      if(!r.found.length){ note("ndMsg","err",fromOcr?t("nd_ocr_fail"):t("nd_none")); }
+      else { $("ndBox").classList.add("hide"); if(fromOcr) r.preview=GP.ocrPreview; openLot(null, r);
+        note("msg", fromOcr?"info":"ok", t("nd_found").replace("%f",r.found.map(function(k){ return lab[k]==="kg"?"kg":t(lab[k]); }).join(", "))+(fromOcr?" "+t("nd_ocr_note"):""));
+        ndData=null; $("ndFileName").textContent=""; $("ndText").value=""; $("ndFile").value=""; }
+    }catch(err){ var m=err.message; note("ndMsg","err", m==="no_text"?t("nd_scan"):m==="file_too_large"?t("nd_big"):(m==="ocr_empty"||m==="image_unreadable"||m==="ocr_load")?t("nd_ocr_fail"):(m==="unsupported_file"||m==="pdf_unreadable")?t("nd_unsup"):m); }
     b.disabled=false; };
 
   // ---------- fornitori ----------
