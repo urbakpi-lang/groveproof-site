@@ -10,11 +10,11 @@
     pl: { map: "Mapa", sat: "Satelita (2016)", ok: "Brak utraty", risk: "Ryzyko", miss: "Brak danych", full: "Pełny ekran", exit: "Zamknij pełny ekran" }
   };
   var COL = { ok: "#2F8D5E", risk: "#C0432F", miss: "#C8891A" };
-  var css = ".gp-legend{background:rgba(255,255,255,.94);color:#15211B;border-radius:8px;padding:6px 9px;font:500 12px "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25);line-height:1.6}" +
+  var css = ".gp-legend{background:rgba(255,255,255,.94);color:#15211B;border-radius:8px;padding:6px 9px;font:500 12px 'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25);line-height:1.6}" +
     ".gp-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}" +
     ".gp-fs{width:34px;height:34px;line-height:34px;text-align:center;font-size:17px;cursor:pointer;background:#fff;color:#15211B;display:block;text-decoration:none}" +
     ".gp-full{position:fixed!important;inset:0!important;z-index:9999!important;height:100vh!important;width:100vw!important;border-radius:0!important;margin:0!important}" +
-    ".leaflet-control-layers{font:500 12px "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}.leaflet-control-attribution{font-size:9.5px;line-height:1.3}";
+    ".leaflet-control-layers{font:500 12px 'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif}.leaflet-control-attribution{font-size:9.5px;line-height:1.3}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   function t(lang) { return T[lang] || T.en; }
