@@ -22,7 +22,7 @@ a{color:var(--accent-ink)}
 nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--ground) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav.top .in{display:flex;align-items:center;gap:1rem;max-width:1080px;margin:0 auto;padding:.7rem clamp(16px,4vw,32px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:.45rem;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:1.15rem;margin-right:auto;color:var(--ink);text-decoration:none}
-.logo svg{width:22px;height:22px}
+.logo svg{width:24px;height:24px}
 nav.top a.l{font-size:.86rem;color:var(--ink-soft);text-decoration:none}
 nav.top a.l:hover{color:var(--ink)}
 .langsel{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.74rem;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:.38rem .5rem;cursor:pointer;max-width:9.5rem}

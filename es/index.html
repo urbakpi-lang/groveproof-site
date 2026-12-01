@@ -64,7 +64,7 @@
   nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 88%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
   .nav{display:flex;align-items:center;gap:1rem;max-width:1040px;margin:0 auto;padding:.7rem clamp(16px,4vw,32px);}
   .logo{display:flex;align-items:center;gap:.5rem;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:1.15rem;margin-right:auto;}
-  .logo .leaf{width:22px;height:22px;}
+  .logo .leaf{width:24px;height:24px;}
   .logo .nm{display:flex;flex-direction:column;line-height:1.1;font-size:1.2rem;letter-spacing:-.02em;}
   .logo .tg{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.74rem;letter-spacing:0;white-space:nowrap;font-weight:500;text-transform:none;color:var(--accent-ink);margin-top:.15rem;}
   .logo{text-decoration:none;color:var(--ink);}
@@ -195,7 +195,7 @@
 <nav>
   <div class="nav">
     <div class="logo">
-      <svg class="leaf" viewBox="0 0 24 24" fill="none"><path d="M4 20c0-9 7-16 16-16 0 9-7 16-16 16z" fill="#2E7D52" /><path d="M4 20C8 14 13 10 19 8" stroke="#F6F7F4" stroke-width="1.4" fill="none" /></svg>
+      <svg class="leaf" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-35 50 50)"><ellipse cx="50" cy="50" rx="31" ry="42" style="fill:var(--accent,#1E6A48)" /><path d="M50 8C38 28 62 40 50 50C38 60 62 72 50 92" fill="none" style="stroke:var(--ground,#F6F7F4)" stroke-width="7" /></g></svg>
       <span class="nm">GroveProof<small class="tg" data-i18n="tagline">Verificación EUDR del café</small></span>
     </div>
     <a class="lnk" href="#how" data-i18n="nav_how">Cómo funciona</a>
