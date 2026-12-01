@@ -1,0 +1,50 @@
+# Controlli automatici del sito GroveProof.
+# - ad ogni push: sintassi di tutti gli script + test nel browser sulla copia del repository;
+#   poi, dopo la pubblicazione, test completo sul sito online (mappe + esiti reali del motore)
+# - ogni giorno alle 05:23 UTC: test completo sul sito online
+# Se un controllo fallisce, GitHub manda un'email al proprietario del repository.
+name: Site tests
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: node tests/static_check.mjs
+  browser-local:
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          python tests/e2e.py --base http://localhost:8765 --no-api
+  live:
+    needs: browser-local
+    if: always() && (github.event_name != 'push' || needs.browser-local.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - name: Attendi la pubblicazione di questa versione su GitHub Pages
+        if: github.event_name == 'push'
+        run: sleep 150
+      - name: Sveglia il motore
+        run: for i in 1 2 3 4 5 6 7 8; do curl -fsS --max-time 60 https://geo-engine-eu.onrender.com/health && break; sleep 20; done
+      - run: python tests/e2e.py --base https://groveproof.com

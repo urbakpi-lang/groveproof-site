@@ -1,0 +1,144 @@
+"""
+Test end-to-end di GroveProof in un browser vero (Chromium/Chrome headless).
+
+Controlla che:
+- nessuna pagina lanci errori JavaScript;
+- la mappa dell'esempio in homepage disegni i 3 appezzamenti;
+- "Carica esempio" mostri 6 risultati, la mappa dei risultati disegni i poligoni,
+  e gli esiti calcolati dal motore coincidano con quelli dichiarati (tests/example_expected.json);
+- il validatore GeoJSON funzioni sull'esempio e disegni la mappa.
+
+Uso:
+  python3 tests/e2e.py --base http://localhost:8765     # copia locale (python3 -m http.server 8765)
+  python3 tests/e2e.py --base https://groveproof.com     # sito online
+Opzioni: --chrome /usr/bin/google-chrome (se non si usa il Chromium di Playwright), --no-api (salta la verifica col motore)
+Esce con codice 1 se un controllo fallisce.
+"""
+import argparse, json, os, sys, time
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+EXPECTED = json.load(open(os.path.join(HERE, "example_expected.json")))
+LABEL = {"ok": "No forest loss detected", "risk": "At risk", "nofor": "No forest (clear)"}
+PAGES = ["/", "/de/", "/it/", "/fr/", "/es/", "/pl/", "/geojson-validator.html", "/de/geojson-validator.html",
+         "/method.html", "/de/method.html", "/importers.html", "/eudr-kaffee-roesterei.html",
+         "/eudr-coffee-roasters.html", "/eudr-checkliste.html", "/eudr-checklist.html",
+         "/geojson-traces-anleitung.html", "/geojson-traces-guide.html", "/app.html", "/privacy.html", "/impressum.html"]
+
+fails = []
+
+
+def fail(msg):
+    fails.append(msg)
+    print("FAIL  " + msg, flush=True)
+
+
+def ok(msg):
+    print("ok    " + msg, flush=True)
+
+
+def new_page(browser):
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="en-US")
+    ctx.add_init_script("try{localStorage.setItem('gp_notrack','1');localStorage.removeItem('gp_lang')}catch(e){}")
+    pg = ctx.new_page()
+    pg.errors = []
+    pg.on("pageerror", lambda e: pg.errors.append(str(e)))
+    return pg
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default="http://localhost:8765")
+    ap.add_argument("--chrome", default=None)
+    ap.add_argument("--no-api", action="store_true")
+    a = ap.parse_args()
+    base = a.base.rstrip("/")
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=a.chrome) if a.chrome else p.chromium.launch()
+
+        # 1) nessun errore JavaScript nelle pagine principali
+        for path in PAGES:
+            pg = new_page(b)
+            r = pg.goto(base + path, wait_until="load", timeout=60000)
+            pg.wait_for_timeout(1200)
+            if r is None or r.status >= 400:
+                fail("%s risponde %s" % (path, r.status if r else "nessuna risposta"))
+            elif pg.errors:
+                fail("%s: errore JavaScript: %s" % (path, pg.errors[0][:200]))
+            else:
+                ok("%s senza errori" % path)
+            pg.context.close()
+
+        # 2) homepage: mappa dell'esempio con i 3 appezzamenti
+        pg = new_page(b)
+        pg.goto(base + "/", wait_until="load", timeout=60000)
+        try:
+            pg.wait_for_function("document.querySelectorAll('#heroMap path.leaflet-interactive').length>=3", timeout=20000)
+            ok("mappa dell'esempio: %d poligoni" % pg.eval_on_selector_all("#heroMap path.leaflet-interactive", "e=>e.length"))
+        except Exception:
+            fail("la mappa dell'esempio in homepage non disegna i 3 appezzamenti")
+        chips = pg.eval_on_selector_all("#heroChips .chip2", "e=>e.map(x=>x.innerText)")
+        if len(chips) != 3:
+            fail("l'esempio in homepage mostra %d esiti invece di 3" % len(chips))
+        else:
+            bad = 0
+            for pid in ("COL-001", "COL-002", "COL-003"):
+                txt = next((c for c in chips if pid in c), "")
+                if LABEL[EXPECTED[pid]] not in txt:
+                    bad += 1
+                    fail("esempio in homepage: %s mostra '%s', atteso '%s'" % (pid, txt.replace("\n", " "), LABEL[EXPECTED[pid]]))
+            if not bad:
+                ok("esiti dell'esempio in homepage coerenti con example_expected.json")
+
+        # 3) verifica reale col motore su "Load example"
+        if not a.no_api:
+            pg.click("#loadEx")
+            try:
+                pg.wait_for_function("""(()=>{const r=document.querySelectorAll('#reslist .resrow');
+                    return r.length>=6 && ![...r].some(x=>/Checking|Waking|pending|Not checked/i.test(x.innerText));})()""",
+                                     timeout=240000)
+            except Exception:
+                fail("'Load example': i risultati non sono arrivati entro 4 minuti")
+            rows = pg.eval_on_selector_all("#reslist .resrow", "e=>e.map(x=>x.innerText.replace(/\\s+/g,' '))")
+            for pid, exp in EXPECTED.items():
+                row = next((r for r in rows if pid in r), None)
+                if row is None:
+                    fail("risultato mancante per %s" % pid)
+                elif LABEL[exp] not in row:
+                    fail("%s: il motore dice '%s', l'esempio dichiara '%s'" % (pid, row[:160], LABEL[exp]))
+            if rows and not any("checked up to" in r or "Satellite alerts" in r for r in rows):
+                fail("i risultati non indicano fino a quando sono state controllate le allerte satellitari")
+            n = pg.eval_on_selector_all("#map path.leaflet-interactive", "e=>e.length")
+            if n < 6:
+                fail("la mappa dei risultati disegna %d forme invece di almeno 6" % n)
+            else:
+                ok("verifica dell'esempio: %d risultati, %d forme sulla mappa" % (len(rows), n))
+        if pg.errors:
+            fail("homepage: errore JavaScript durante la verifica: %s" % pg.errors[0][:200])
+        pg.context.close()
+
+        # 4) validatore GeoJSON
+        pg = new_page(b)
+        pg.goto(base + "/geojson-validator.html", wait_until="load", timeout=60000)
+        pg.click("#btnEx")
+        try:
+            pg.wait_for_function("document.querySelectorAll('#list li, #list .it, #list > *').length>0", timeout=20000)
+            ok("validatore: elenco dei controlli mostrato")
+        except Exception:
+            fail("validatore: l'esempio non produce risultati")
+        try:
+            pg.wait_for_function("document.querySelectorAll('#gmap path.leaflet-interactive').length>0", timeout=20000)
+            ok("validatore: mappa disegnata")
+        except Exception:
+            fail("validatore: la mappa non disegna gli appezzamenti")
+        if pg.errors:
+            fail("validatore: errore JavaScript: %s" % pg.errors[0][:200])
+        pg.context.close()
+        b.close()
+
+    print("\n%d controllo/i fallito/i" % len(fails) if fails else "\ntutti i controlli superati")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()
