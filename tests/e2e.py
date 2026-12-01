@@ -95,7 +95,7 @@ def main():
             pg.click("#loadEx")
             try:
                 pg.wait_for_function("""(()=>{const r=document.querySelectorAll('#reslist .resrow');
-                    return r.length>=6 && ![...r].some(x=>/Checking|Waking|pending|Not checked/i.test(x.innerText));})()""",
+                    return r.length>=5 && ![...r].some(x=>/Checking|Waking|pending|Not checked/i.test(x.innerText));})()""",
                                      timeout=240000)
             except Exception:
                 fail("'Load example': i risultati non sono arrivati entro 4 minuti")
@@ -109,10 +109,16 @@ def main():
             if rows and not any("checked up to" in r or "Satellite alerts" in r for r in rows):
                 fail("i risultati non indicano fino a quando sono state controllate le allerte satellitari")
             n = pg.eval_on_selector_all("#map path.leaflet-interactive", "e=>e.length")
-            if n < 6:
-                fail("la mappa dei risultati disegna %d forme invece di almeno 6" % n)
+            if n < len(EXPECTED):
+                fail("la mappa dei risultati disegna %d forme invece di almeno %d" % (n, len(EXPECTED)))
             else:
                 ok("verifica dell'esempio: %d risultati, %d forme sulla mappa" % (len(rows), n))
+            vis = pg.eval_on_selector_all("#map .leaflet-tooltip.plot-label",
+                                          "e=>e.filter(x=>getComputedStyle(x).display!=='none'&&x.getBoundingClientRect().width>0).length")
+            if vis < len(EXPECTED):
+                fail("sulla mappa dei risultati si vedono %d appezzamenti su %d (zoom troppo lontano?)" % (vis, len(EXPECTED)))
+            else:
+                ok("mappa dei risultati: tutti i %d appezzamenti visibili con il loro nome" % vis)
         if pg.errors:
             fail("homepage: errore JavaScript durante la verifica: %s" % pg.errors[0][:200])
         pg.context.close()
