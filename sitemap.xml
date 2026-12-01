@@ -41,4 +41,10 @@
   <url><loc>https://groveproof.com/it/method.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://groveproof.com/es/method.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://groveproof.com/pl/method.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://groveproof.com/geojson-traces-anleitung.html</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://groveproof.com/geojson-traces-anleitung.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://groveproof.com/geojson-traces-guide.html"/></url>
+  <url><loc>https://groveproof.com/geojson-traces-guide.html</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://groveproof.com/geojson-traces-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://groveproof.com/geojson-traces-anleitung.html"/></url>
 </urlset>

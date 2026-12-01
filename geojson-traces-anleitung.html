@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>GeoJSON für TRACES erstellen: Anleitung für Kaffee (EUDR) — GroveProof</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Schritt für Schritt zur gültigen GeoJSON-Datei für das EUDR-Informationssystem (TRACES): Punkte oder Polygone, Google Earth, QGIS oder CSV, Pflichtfelder, häufige Fehler und kostenlose Prüfung.">
+<link rel="canonical" href="https://groveproof.com/geojson-traces-anleitung.html">
+<link rel="alternate" hreflang="de" href="https://groveproof.com/geojson-traces-anleitung.html">
+<link rel="alternate" hreflang="en" href="https://groveproof.com/geojson-traces-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://groveproof.com/geojson-traces-guide.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#2E7D52">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GroveProof">
+<meta property="og:title" content="GeoJSON für TRACES erstellen: Anleitung für Kaffee">
+<meta property="og:description" content="Punkte oder Polygone, Pflichtfelder, häufige Fehler – und eine kostenlose Prüfung vor dem Upload.">
+<meta property="og:url" content="https://groveproof.com/geojson-traces-anleitung.html">
+<meta property="og:image" content="https://groveproof.com/assets/og-2026-12.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/gp.css?v=20261201">
+<script src="assets/gp.js"></script>
+<style>
+.guide{max-width:760px}
+.guide h1{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:720;font-size:clamp(1.9rem,4.5vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin:.4rem 0 .6rem}
+.guide h2{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;font-size:1.45rem;margin:2.2rem 0 .6rem}
+.guide p,.guide li{line-height:1.6}
+.guide .meta{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink-faint);text-transform:none;letter-spacing:.05em}
+.guide .box{background:var(--accent-soft);border-radius:14px;padding:1rem 1.2rem;margin:1.2rem 0}
+.guide .box ul{margin:.3rem 0 0;padding-left:1.1rem}
+.guide ol.steps{padding-left:1.2rem}.guide ol.steps li{margin:.45rem 0}
+.guide .cta{border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin:2rem 0}
+.guide details{border-bottom:1px solid var(--line);padding:.7rem 0}.guide summary{cursor:pointer;font-weight:600}
+.guide .src{font-size:.85rem}.guide .src li{margin:.2rem 0}
+.guide .note{font-size:.82rem;color:var(--ink-faint)}
+.guide pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow:auto;font-size:.82rem;line-height:1.5}
+.guide table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}.guide th,.guide td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem .4rem;vertical-align:top}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "GeoJSON für TRACES erstellen: Schritt für Schritt", "inLanguage": "de", "dateModified": "2026-12-01", "author": {"@type": "Organization", "name": "GroveProof-Team", "url": "https://groveproof.com/method.html"}, "publisher": {"@type": "Organization", "name": "GroveProof"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Reicht ein Punkt für ein Grundstück unter 4 Hektar?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Für Grundstücke bis 4 Hektar genügt ein einzelner Punkt. Fehlt Area, nimmt TRACES 4 Hektar an."}}, {"@type": "Question", "name": "Kann ich eine Excel-Tabelle hochladen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, TRACES nimmt GeoJSON. Eine Tabelle mit Punkten können Sie als CSV speichern und in der GeoJSON-Prüfung umwandeln."}}, {"@type": "Question", "name": "Bedeutet eine gültige Datei, dass der Kaffee EUDR-konform ist?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Das Format ist nur ein Teil. Entwaldung nach dem 31. Dezember 2020, Legalität und Risikobewertung sind eigene Schritte der Sorgfaltspflicht."}}]}
+</script>
+</head>
+<body>
+<nav class="top" id="gpnav"></nav>
+<main class="wrap guide" style="padding-top:2rem">
+<div class="meta">Anleitung · Stand: 1. Dezember 2026 · <a href="geojson-traces-guide.html" hreflang="en">English</a></div>
+<h1>GeoJSON für TRACES erstellen: Schritt für Schritt</h1>
+<p>Wer Kaffee als Erster in die EU bringt, lädt mit der Sorgfaltserklärung die Geolokalisierung jedes Grundstücks in das EUDR-Informationssystem (TRACES) hoch. Das Format dafür ist GeoJSON. Diese Anleitung zeigt, wie Sie aus den Angaben Ihrer Produzenten eine Datei machen, die TRACES akzeptiert.</p>
+<div class="box"><b>Kurz gesagt</b>
+<ul>
+<li>Grundstücke <b>bis 4 Hektar</b>: ein Punkt genügt. <b>Über 4 Hektar</b>: ein Polygon.</li><li>Koordinaten in <b>WGS 84 Dezimalgrad</b>, mit <b>6 Nachkommastellen</b>, zuerst Längengrad, dann Breitengrad.</li><li>Eigenschaften: <b>ProducerName</b>, <b>ProducerCountry</b> (ISO2, z. B. CO), <b>ProductionPlace</b>, <b>Area</b> (Zahl in Hektar).</li><li>Höchstens <b>25 MB</b> Geodaten pro Sorgfaltserklärung.</li>
+</ul></div>
+<h2>Wer braucht diese Datei?</h2>
+<p>Die Datei braucht, wer die Sorgfaltserklärung abgibt: in der Regel der Importeur, oder Ihre Rösterei, wenn Sie selbst direkt im Ursprungsland kaufen und importieren. Kaufen Sie bei einem EU-Importeur, geben Sie keine eigene Erklärung ab. Viele Röstereien lassen sich die Datei trotzdem geben, um selbst nachzuvollziehen, woher ihr Kaffee kommt (<a href="eudr-kaffee-roesterei.html">Leitfaden zu den Rollen</a>).</p>
+<h2>In 6 Schritten zur Datei</h2>
+<ol class="steps">
+<li><b>Daten beim Produzenten anfordern.</b> Für jedes Grundstück: Name oder Nummer, Fläche in Hektar und die Lage. Unter 4 ha reicht ein Punkt, etwa aus dem Handy-GPS in der Mitte des Grundstücks. Über 4 ha braucht es die Grenze: einmal mit GPS um das Grundstück gehen oder die Ecken auf einem Satellitenbild markieren.</li><li><b>Ein Werkzeug wählen.</b> Mit <b>Google Earth Pro</b> (kostenlos) zeichnen Sie Punkt oder Polygon und speichern sie als KML. In <b>QGIS</b> (kostenlos) legen Sie einen Layer an und exportieren ihn als GeoJSON, mit KBS EPSG:4326 und Koordinatengenauigkeit 6. Für Punkte genügt auch eine <b>Tabelle</b>, gespeichert als CSV mit Spalten für Breiten- und Längengrad.</li><li><b>Eigenschaften eintragen.</b> ProducerName, ProducerCountry als zweistelliger ISO-Code, ProductionPlace und Area als Zahl in Hektar, ohne Anführungszeichen. Groß- und Kleinschreibung der Namen zählt: „area“ statt „Area“ wird ignoriert.</li><li><b>Geometrie prüfen.</b> Polygone müssen geschlossen sein (erster Punkt = letzter Punkt), ohne Löcher und ohne sich kreuzende Kanten. LineString und GeometryCollection werden nicht akzeptiert.</li><li><b>Datei prüfen und korrigieren.</b> Laden Sie die Datei in die <a href="de/geojson-validator.html">kostenlose GeoJSON-Prüfung</a>. Sie zeigt blockierende Fehler, korrigiert sichere Fälle automatisch und wandelt KML und CSV in GeoJSON um. Die Datei verlässt Ihren Browser nicht.</li><li><b>Hochladen oder weitergeben.</b> Als Marktteilnehmer laden Sie die Datei mit der Sorgfaltserklärung in TRACES hoch. Als Produzent oder Exporteur geben Sie sie an den Importeur weiter.</li>
+</ol>
+<h2>So sieht eine gültige Datei aus</h2>
+<p>Zwei Grundstücke desselben Produzenten: eines unter 4 ha als Punkt, eines über 4 ha als Polygon. Name und Koordinaten sind ein Beispiel.</p>
+<pre class="mono">{
+  &quot;type&quot;: &quot;FeatureCollection&quot;,
+  &quot;features&quot;: [
+    {
+      &quot;type&quot;: &quot;Feature&quot;,
+      &quot;properties&quot;: {
+        &quot;ProducerName&quot;: &quot;Finca El Mirador&quot;,
+        &quot;ProducerCountry&quot;: &quot;CO&quot;,
+        &quot;ProductionPlace&quot;: &quot;Lote 3&quot;,
+        &quot;Area&quot;: 2.4
+      },
+      &quot;geometry&quot;: { &quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [-75.681204, 4.531187] }
+    },
+    {
+      &quot;type&quot;: &quot;Feature&quot;,
+      &quot;properties&quot;: {
+        &quot;ProducerName&quot;: &quot;Finca El Mirador&quot;,
+        &quot;ProducerCountry&quot;: &quot;CO&quot;,
+        &quot;ProductionPlace&quot;: &quot;Lote 7&quot;,
+        &quot;Area&quot;: 6.1
+      },
+      &quot;geometry&quot;: {
+        &quot;type&quot;: &quot;Polygon&quot;,
+        &quot;coordinates&quot;: [[
+          [-75.684512, 4.528341], [-75.682290, 4.528530],
+          [-75.682445, 4.530745], [-75.684690, 4.530570],
+          [-75.684512, 4.528341]
+        ]]
+      }
+    }
+  ]
+}</pre>
+<h2>Die häufigsten Fehler</h2>
+<table><thead><tr><th>Fehler</th><th>Was TRACES verlangt</th></tr></thead><tbody>
+<tr><td>Breiten- und Längengrad vertauscht</td><td>Zuerst Längengrad, dann Breitengrad: [-75.681204, 4.531187]</td></tr><tr><td>Zu wenige Nachkommastellen</td><td>6 Nachkommastellen, z. B. 4.531187 statt 4.53</td></tr><tr><td>Grundstück über 4 ha als Punkt</td><td>Ein Polygon mit der Grenze des Grundstücks</td></tr><tr><td>Polygon schneidet sich selbst</td><td>Ecken der Reihe nach um die Fläche, keine Acht</td></tr><tr><td>Ländercode als Name oder ISO3</td><td>Zweistelliger ISO-Code: CO, nicht COL oder Kolumbien</td></tr><tr><td>Area als Text</td><td>Zahl ohne Anführungszeichen: 6.1, nicht &quot;6,1 ha&quot;</td></tr><tr><td>Projizierte Koordinaten (UTM, Meter)</td><td>WGS 84 Dezimalgrad, vorher z. B. in QGIS umrechnen</td></tr>
+</tbody></table>
+<div class="cta"><h3 style="margin:0 0 .4rem">Datei kostenlos prüfen</h3><p style="margin:0 0 .8rem">Die GeoJSON-Prüfung findet diese Fehler, korrigiert viele automatisch und zeigt die Grundstücke auf der Karte. Ohne Konto.</p><a class="btn" href="de/geojson-validator.html?utm_source=guide&amp;utm_medium=web&amp;utm_campaign=geojson_guide">Zur GeoJSON-Prüfung</a></div>
+<h2>Häufige Fragen</h2>
+<details><summary>Reicht ein Punkt für ein Grundstück unter 4 Hektar?</summary><p>Ja. Für Grundstücke bis 4 Hektar genügt ein einzelner Punkt. Fehlt Area, nimmt TRACES 4 Hektar an.</p></details><details><summary>Kann ich eine Excel-Tabelle hochladen?</summary><p>Nein, TRACES nimmt GeoJSON. Eine Tabelle mit Punkten können Sie als CSV speichern und in der GeoJSON-Prüfung umwandeln.</p></details><details><summary>Bedeutet eine gültige Datei, dass der Kaffee EUDR-konform ist?</summary><p>Nein. Das Format ist nur ein Teil. Entwaldung nach dem 31. Dezember 2020, Legalität und Risikobewertung sind eigene Schritte der Sorgfaltspflicht.</p></details>
+<h2>Quellen</h2>
+<ul class="src">
+<li><a href="https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html" rel="noopener">Europäische Kommission: EUDR GeoJSON File Description (TRACES)</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2023/1115/oj" rel="noopener">Verordnung (EU) 2023/1115, Art. 2 Nr. 28 (Geolokalisierung)</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2025/2650/oj" rel="noopener">Verordnung (EU) 2025/2650 (Änderung)</a></li>
+</ul>
+<p class="note">Stand: 1. Dezember 2026. Keine Rechtsberatung. Fragen oder Korrekturen: <a href="mailto:info@groveproof.com">info@groveproof.com</a></p>
+</main>
+<footer class="ft" id="gpfoot"></footer>
+<script>GP.lang="de";GP.nav();</script>
+</body>
+</html>
