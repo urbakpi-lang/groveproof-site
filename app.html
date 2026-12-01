@@ -455,8 +455,8 @@ GP.strings = {
   function lotStatus(l){ var st=l.status||{complete:true,missing:[],warnings:[]};
     if(st.complete) return '<span class="chip ok">'+esc(t("st_ok"))+'</span>'+(st.warnings.length?' <span class="chip miss" title="'+esc(t("w_dds_format"))+'">!</span>':'');
     var txt=esc(t("st_miss").replace("%m",st.missing.map(function(m){return t("m_"+m);}).join(", ")));
-    if(l.supplier_id && st.missing.some(function(m){ return /_address$/.test(m); })) return '<button class="chip miss" style="border:0;cursor:pointer" data-sup-edit="'+esc(l.supplier_id)+'">'+txt+' ›</button>';
-    return '<span class="chip miss">'+txt+'</span>'; }
+    if(l.supplier_id && st.missing.some(function(m){ return /_address$/.test(m); })) return '<button class="chip miss" style="border:0;cursor:pointer;white-space:normal;text-align:left;max-width:240px" data-sup-edit="'+esc(l.supplier_id)+'">'+txt+' ›</button>';
+    return '<span class="chip miss" style="white-space:normal;display:inline-block;max-width:240px">'+txt+'</span>'; }
   function renderLots(){
     var L=state.lots;
     $("lotTable").innerHTML = L.length ? '<tr><th>'+t("th_date")+'</th><th>'+t("f_dir")+'</th><th>'+t("th_party")+'</th><th>'+t("th_product")+'</th><th>kg</th><th>'+t("th_dds")+'</th><th>'+t("th_status")+'</th><th></th></tr>'+
