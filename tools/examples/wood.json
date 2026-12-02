@@ -1,20 +1,21 @@
 {
- "source": "Planted Forest Timber Data (polygons from WRI Spatial Database of Planted Trees v2), USDA Forest Service et al.",
+ "source": "Planted Forest Timber Data (polygons from the WRI Spatial Database of Planted Trees v2)",
  "license": "CC BY 4.0",
  "url": "https://zenodo.org/records/16949245",
- "country": "Brazil",
+ "species": "Tectona grandis (teak)",
+ "country": "Mexico",
  "computed": "2026-12-02",
  "hero": [
-  "WOOD-001",
-  "WOOD-002",
-  "WOOD-003"
+  "MEX-001",
+  "MEX-002",
+  "MEX-003"
  ],
  "example": [
-  "WOOD-001",
-  "WOOD-002",
-  "WOOD-003",
-  "WOOD-004",
-  "WOOD-005"
+  "MEX-001",
+  "MEX-002",
+  "MEX-003",
+  "MEX-004",
+  "MEX-005"
  ],
  "plots": [
   {
@@ -56,7 +57,7 @@
    "lat": 17.836382,
    "lng": -91.13788,
    "area_ha": 10.09,
-   "id": "WOOD-001",
+   "id": "MEX-001",
    "verdict": "ok",
    "engine_verdict": "OK",
    "confidence": "media"
@@ -116,7 +117,7 @@
    "lat": 17.943273,
    "lng": -91.008611,
    "area_ha": 16.04,
-   "id": "WOOD-002",
+   "id": "MEX-002",
    "verdict": "risk",
    "engine_verdict": "A_RISCHIO",
    "confidence": "media"
@@ -200,10 +201,10 @@
    "lat": 18.007915,
    "lng": -91.093965,
    "area_ha": 26.83,
-   "id": "WOOD-003",
+   "id": "MEX-003",
    "verdict": "nofor",
    "engine_verdict": "OK_NO_FOREST_2020",
-   "confidence": "media"
+   "confidence": "alta"
   },
   {
    "geometry": {
@@ -252,7 +253,7 @@
    "lat": 17.32291,
    "lng": -91.113674,
    "area_ha": 14.57,
-   "id": "WOOD-004",
+   "id": "MEX-004",
    "verdict": "risk",
    "engine_verdict": "A_RISCHIO",
    "confidence": "bassa"
@@ -504,10 +505,10 @@
    "lat": 17.843916,
    "lng": -91.247232,
    "area_ha": 7.67,
-   "id": "WOOD-005",
+   "id": "MEX-005",
    "verdict": "ok",
    "engine_verdict": "OK",
-   "confidence": "media"
+   "confidence": "alta"
   }
  ],
  "stats": {
