@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install geopandas pyogrio shapely requests
+      - run: pip install geopandas pyogrio shapely requests remotezip
       - run: python tools/pick_examples.py
       - name: Salva i risultati sul ramo
         run: |

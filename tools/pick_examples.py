@@ -169,54 +169,92 @@ def finish(name, country, prefix, plots, source, license_, url):
 def cocoa():
     path = download("https://data.source.coop/alliance-bioversity-international-ciat/sample-earth-2026-co-gh/ghana.gpkg", "/tmp/ghana.gpkg")
     g = gpd.read_file(path, layer="polygon-collection")
-    log("cacao: poligoni", len(g), "colonne", list(g.columns))
-    g = g[g["land_cover_id"] == 1]
-    log("  cacao (land_cover_id=1):", len(g))
-    plots = candidates(g, 90, 0.4, 8)
-    finish("cocoa", "Ghana", "GHA-C", plots, "Sample Earth — Tree Crop Reference Dataset (Colombia, Ghana), Alliance Bioversity International–CIAT",
-           "CC BY 4.0", "https://source.coop/alliance-bioversity-international-ciat/sample-earth-2026-co-gh")
+    g = g[g["land_cover_id"] == 1].copy()
+    log("cacao (land_cover_id=1):", len(g))
+    g = g.to_crs(4326)
+    g["ha"] = g.to_crs(6933).geometry.area / 10000.0
+    g = g[(g["ha"] >= 0.4) & (g["ha"] <= 8)]
+    # celle con almeno 3 appezzamenti di cacao: gli esempi restano vicini come per il caffè
+    cnt = g.groupby("cell_uuid").size()
+    g = g[g["cell_uuid"].isin(cnt[cnt >= 3].index)]
+    log("  in celle con >=3 appezzamenti:", len(g), "celle:", g["cell_uuid"].nunique())
+    cells = list(g["cell_uuid"].unique())
+    random.shuffle(cells)
+    def plots_of(cell):
+        out = []
+        for row in g[g["cell_uuid"] == cell].itertuples():
+            gg = clean(row.geometry)
+            if gg:
+                c = row.geometry.representative_point()
+                out.append({"geometry": gg, "lat": round(c.y, 6), "lng": round(c.x, 6), "area_ha": round(float(row.ha), 2), "cell": cell})
+        return out
+    best, tried, n = None, 0, 0
+    for cell in cells[:120]:
+        ps = plots_of(cell)
+        for i, p in enumerate(ps):
+            n += 1
+            p["id"] = "C%04d" % n
+        ps = check(ps, "Ghana")
+        tried += 1
+        kinds = {p["verdict"] for p in ps}
+        score = len(kinds & {"ok", "risk", "nofor"}) + (2 if "risk" in kinds else 0)
+        log("  cella", tried, cell[:8], [p["verdict"] for p in ps], "punteggio", score)
+        if best is None or score > best[0]:
+            best = (score, ps)
+        if score >= 5:
+            break
+    plots = best[1]
+    hero, example = choose(plots)
+    keep = example + [h for h in hero if h not in example]
+    for i, p in enumerate(keep):
+        p["id"] = "GHA-%03d" % (i + 1)
+        p.pop("cell", None)
+    data = {"source": "Sample Earth — Tree Crop Reference Dataset (Colombia, Ghana), Alliance Bioversity International–CIAT",
+            "license": "CC BY 4.0", "url": "https://source.coop/alliance-bioversity-international-ciat/sample-earth-2026-co-gh",
+            "country": "Ghana", "computed": date.today().isoformat(), "cells_tried": tried,
+            "hero": [p["id"] for p in hero], "example": [p["id"] for p in example], "plots": keep}
+    json.dump(data, open(os.path.join(OUT, "cocoa.json"), "w"), indent=1)
+    log("cocoa → hero", [(p["id"], p["verdict"]) for p in hero], "esempio", [(p["id"], p["verdict"]) for p in example])
+
+
+ISO = {"GH": ("Ghana", "GHA"), "CI": ("Côte d'Ivoire", "CIV"), "CM": ("Cameroon", "CMR"), "MX": ("Mexico", "MEX"),
+       "BR": ("Brazil", "BRA"), "ID": ("Indonesia", "IDN"), "TH": ("Thailand", "THA"), "MM": ("Myanmar", "MMR")}
 
 
 def wood():
-    z = download("https://zenodo.org/records/16949245/files/PFTD_Pol1.zip?download=1", "/tmp/pftd.zip")
-    zf = zipfile.ZipFile(z)
-    names = [n for n in zf.namelist() if n.lower().endswith(".gpkg")]
-    log("legno: file nello zip", len(names), names[:40])
-    pick = None
-    for want in ("ghana", "cote", "ivoire", "brazil", "bra"):
-        for n in names:
-            if want in n.lower():
-                pick = n
+    from remotezip import RemoteZip
+    url = "https://zenodo.org/records/16949245/files/PFTD_Pol1.zip?download=1"
+    with RemoteZip(url) as zf:
+        names = [n for n in zf.namelist() if n.lower().endswith(".gpkg") and "__macosx" not in n.lower()]
+        log("legno: file", sorted(n.split("/")[-1] for n in names))
+        import pyogrio
+        for code in ("GH", "CI", "CM", "MX"):
+            hit = [n for n in names if ("PFTD_%s_" % code) in n]
+            if not hit:
+                continue
+            path = zf.extract(hit[0], "/tmp/pftd")
+            layer = pyogrio.list_layers(path)[0][0]
+            g = gpd.read_file(path, layer=layer)
+            teak = g[g["sciName"].astype(str).str.contains("Tectona", case=False, na=False)]
+            log("  %s: poligoni %d, teak %d" % (code, len(g), len(teak)))
+            if len(teak) >= 40:
                 break
-        if pick:
-            break
-    pick = pick or names[0]
-    log("  uso", pick)
-    zf.extract(pick, "/tmp/pftd")
-    path = os.path.join("/tmp/pftd", pick)
-    import pyogrio
-    layers = pyogrio.list_layers(path)
-    log("  layer", layers.tolist() if hasattr(layers, "tolist") else layers)
-    g = gpd.read_file(path, layer=layers[0][0])
-    log("  poligoni", len(g), "colonne", list(g.columns))
-    spcol = None
-    for c in g.columns:
-        if c == "geometry":
-            continue
-        try:
-            if g[c].astype(str).str.contains("Tectona", case=False, na=False).any():
-                spcol = c
-                break
-        except Exception:
-            pass
-    if spcol:
-        g = g[g[spcol].astype(str).str.contains("Tectona", case=False, na=False)]
-        log("  teak (colonna %s):" % spcol, len(g))
-    country = "Ghana" if "ghana" in pick.lower() else ("Côte d'Ivoire" if ("cote" in pick.lower() or "ivoire" in pick.lower()) else "Brazil")
-    plots = candidates(g, 90, 2, 40)
-    finish("wood", country, "GHA-T" if country == "Ghana" else "WOOD", plots,
-           "Planted Forest Timber Data (polygons from WRI Spatial Database of Planted Trees v2), USDA Forest Service et al.",
-           "CC BY 4.0", "https://zenodo.org/records/16949245")
+    country, iso3 = ISO[code]
+    plots = candidates(teak, 90, 2, 40)
+    for i, p in enumerate(plots):
+        p["id"] = "T%04d" % (i + 1)
+    plots = check(plots, country)
+    hero, example = choose(plots)
+    keep = example + [h for h in hero if h not in example]
+    for i, p in enumerate(keep):
+        p["id"] = "%s-%03d" % (iso3, i + 1)
+    data = {"source": "Planted Forest Timber Data (polygons from the WRI Spatial Database of Planted Trees v2)",
+            "license": "CC BY 4.0", "url": "https://zenodo.org/records/16949245", "species": "Tectona grandis (teak)",
+            "country": country, "computed": date.today().isoformat(),
+            "hero": [p["id"] for p in hero], "example": [p["id"] for p in example], "plots": keep,
+            "stats": {k: sum(1 for p in plots if p["verdict"] == k) for k in ("ok", "risk", "nofor", "other")}}
+    json.dump(data, open(os.path.join(OUT, "wood.json"), "w"), indent=1)
+    log("wood", country, "→ hero", [(p["id"], p["verdict"]) for p in hero], "esempio", [(p["id"], p["verdict"]) for p in example])
 
 
 if __name__ == "__main__":
