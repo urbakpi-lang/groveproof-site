@@ -121,6 +121,20 @@ SCRIPT = """<script>
 </script>
 </body>"""
 
+
+def examples_js(key):
+    """Appezzamenti reali di esempio (tools/examples/<key>.json, scelti e verificati da tools/pick_examples.py)."""
+    f = os.path.join(TOOLS, "examples", key + ".json")
+    if not os.path.exists(f):
+        return None
+    d = json.load(open(f, encoding="utf-8"))
+    by = {p["id"]: p for p in d["plots"]}
+    hero = [{"id": i, "v": by[i]["verdict"], "r": [[y, x] for x, y in by[i]["geometry"]["coordinates"][0]]} for i in d["hero"]]
+    ex = ["{id:%s, c:%s, lat:'%s', lng:'%s', a:'%s', geom:%s}" % (json.dumps(i), json.dumps(d["country"]), by[i]["lat"], by[i]["lng"],
+          by[i]["area_ha"], json.dumps(by[i]["geometry"], separators=(",", ":"))) for i in d["example"]]
+    return d, json.dumps(hero, separators=(",", ":")), "  var EXAMPLE = [\n    " + ",\n    ".join(ex) + "\n  ];"
+
+
 base = open(SRC, encoding="utf-8").read()
 api = re.search(r'var API_URL = "([^"]+)"', base).group(1)
 meta_out = {}
@@ -166,6 +180,13 @@ for key, S in (("cocoa", COCOA), ("wood", WOOD)):
 
     s = replace_literal(s, "var T = {", fix_T)
     s = replace_literal(s, "var QA={", fix_QA)
+    # appezzamenti reali di esempio per questa materia prima (mappa in alto e «Carica esempio»)
+    exj = examples_js(key)
+    if exj:
+        d, hero_js, ex_js = exj
+        s, n1 = re.subn(r"  var HERO=\[.*?\];\n", lambda m: "  var HERO=" + hero_js + ";\n", s, count=1, flags=re.S)
+        s, n2 = re.subn(r"  var EXAMPLE = \[.*?\n  \];", lambda m: ex_js, s, count=1, flags=re.S)
+        assert n1 == 1 and n2 == 1, "HERO/EXAMPLE non trovati"
     # nessun testo «roaster/torrefazione» deve restare nelle parti cambiate
     open(os.path.join(SITE, page), "w", encoding="utf-8").write(s)
     meta_out[page] = {l: S[l]["meta"] for l in LANGS if l != "en"}

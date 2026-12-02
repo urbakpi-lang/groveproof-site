@@ -189,7 +189,11 @@ def cocoa():
                 out.append({"geometry": gg, "lat": round(c.y, 6), "lng": round(c.x, 6), "area_ha": round(float(row.ha), 2), "cell": cell})
         return out
     best, tried, n = None, 0, 0
+    t0 = time.time()
     for cell in cells[:120]:
+        if time.time() - t0 > 15 * 60:      # tetto di tempo: si tiene la cella migliore trovata
+            log("  tetto di 15 minuti raggiunto")
+            break
         ps = plots_of(cell)
         for i, p in enumerate(ps):
             n += 1
@@ -197,11 +201,11 @@ def cocoa():
         ps = check(ps, "Ghana")
         tried += 1
         kinds = {p["verdict"] for p in ps}
-        score = len(kinds & {"ok", "risk", "nofor"}) + (2 if "risk" in kinds else 0)
+        score = len(kinds & {"ok", "risk", "nofor"}) + (2 if "risk" in kinds else 0) - (0.01 * len(ps))
         log("  cella", tried, cell[:8], [p["verdict"] for p in ps], "punteggio", score)
         if best is None or score > best[0]:
             best = (score, ps)
-        if score >= 5:
+        if score >= 4.8:
             break
     plots = best[1]
     hero, example = choose(plots)
@@ -258,7 +262,7 @@ def wood():
 
 
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["cocoa", "wood"]
+    which = sys.argv[1:] or ["wood", "cocoa"]
     for w in which:
         try:
             {"cocoa": cocoa, "wood": wood}[w]()
