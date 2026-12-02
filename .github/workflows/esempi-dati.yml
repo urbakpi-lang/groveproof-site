@@ -1,0 +1,26 @@
+# Sceglie appezzamenti reali di esempio (cacao, legno) e li fa verificare dal motore.
+# Parte solo con un push sul ramo «esempi-dati» (o a mano); scrive tools/examples/*.json sullo stesso ramo.
+name: Esempi cacao e legno
+on:
+  push:
+    branches: [esempi-dati]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install geopandas pyogrio shapely requests
+      - run: python tools/pick_examples.py
+      - name: Salva i risultati sul ramo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add tools/examples
+          git commit -m "Esempi cacao e legno calcolati dal motore [skip ci]" || echo "niente da salvare"
+          git push origin HEAD:esempi-dati
