@@ -5,6 +5,8 @@ Uso:  python3 tools/build_home.py  &&  node tools/build-lang.mjs <cartella del s
 import html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from home_strings import HOME
+from dates_strings import DATES
+for _l in HOME: HOME[_l].update(DATES[_l])
 
 
 ART = {
@@ -106,12 +108,20 @@ main.home{{max-width:none;padding:0}}
 .eu li{{padding-left:1rem;border-left:3px solid var(--leaf);color:var(--ink-soft);line-height:1.55}}
 .eu ul li{{border-left-color:var(--line-strong)}}
 /* linea del tempo */
-.tl{{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1rem;padding-top:2.2rem}}
-.tl::before{{content:"";position:absolute;left:8px;right:8px;top:9px;height:2px;background:linear-gradient(90deg,var(--line-strong),var(--leaf))}}
-.tl div{{position:relative}}
-.tl div::before{{content:"";position:absolute;left:0;top:-2.2rem;width:16px;height:16px;border-radius:50%;background:var(--ground);border:3px solid var(--leaf)}}
-.tl b{{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.6rem;letter-spacing:-.01em;margin-bottom:.3rem}}
-.tl p{{margin:0;color:var(--ink-soft);line-height:1.5}}
+.tl-p{{max-width:44rem;color:var(--ink-soft);margin:.2rem 0 0;font-size:1.05rem}}
+.dts{{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.6rem;align-items:stretch}}
+.dt{{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.4rem 1.3rem;display:flex;flex-direction:column}}
+.dt .k{{font-size:.82rem;font-weight:600;color:var(--leaf);margin:0 0 .5rem}}
+.dt .d{{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:2.4rem;line-height:1;letter-spacing:-.02em;font-weight:750;color:var(--canopy);margin:0 0 .7rem;font-variant-numeric:tabular-nums}}
+.dt h3{{font-size:1.15rem;line-height:1.25;margin:0 0 .8rem}}
+.dt ul{{margin:0;padding:0;list-style:none;display:grid;gap:.6rem}}
+.dt li{{position:relative;padding-left:1rem;color:var(--ink-soft);line-height:1.5;font-size:.95rem}}
+.dt li::before{{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--leaf)}}
+.dt.ref{{background:transparent;border-style:dashed}}
+.dt.ref .d{{color:var(--ink-soft)}}
+.dt.now{{background:var(--canopy);border-color:var(--canopy);color:#EEF3EE;box-shadow:0 18px 40px -24px rgba(16,56,42,.7)}}
+.dt.now .k{{color:#8FD3AE}}.dt.now .d,.dt.now h3{{color:#fff}}.dt.now li{{color:#C9D8CE}}.dt.now li::before{{background:#F0B44C}}
+.dt .nx{{position:absolute;top:-.75rem;right:1.1rem;background:#F0B44C;color:#10382A;font-weight:700;font-size:.78rem;border-radius:999px;padding:.25rem .7rem}}
 .fine{{margin-top:1.4rem;color:var(--ink-faint);font-size:.92rem}}
 /* come funziona: una sequenza vera */
 .steps{{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}}
@@ -130,7 +140,7 @@ main.home{{max-width:none;padding:0}}
 .band h2{{color:#fff;margin:0 0 .6rem;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em}}
 .band p{{margin:0 0 1.6rem;max-width:56ch;opacity:.9}}
 .band .btn{{background:#fff;color:var(--canopy)}}
-@media (max-width:900px){{.hero .in{{grid-template-columns:1fr;padding-top:3rem;padding-bottom:3rem}}.cms,.eu,.tl,.faq{{grid-template-columns:1fr}}.steps{{grid-template-columns:1fr 1fr;gap:1rem}}.tl::before{{display:none}}.tl div::before{{display:none}}.tl{{padding-top:0}}.faq dd{{border-top:0;padding-top:0}}}}
+@media (max-width:900px){{.hero .in{{grid-template-columns:1fr;padding-top:3rem;padding-bottom:3rem}}.cms,.eu,.dts,.faq{{grid-template-columns:1fr}}.steps{{grid-template-columns:1fr 1fr;gap:1rem}}.tl::before{{display:none}}.tl div::before{{display:none}}.tl{{padding-top:0}}.faq dd{{border-top:0;padding-top:0}}}}
 @media (prefers-reduced-motion: reduce){{.cm{{transition:none}}.cm:hover{{transform:none}}}}
 </style>
 <script type="application/ld+json" id="ld-faq">{ld}</script>
@@ -200,10 +210,11 @@ main.home{{max-width:none;padding:0}}
 
   <section class="sec" id="dates"><div class="in">
     <h2 data-t="tl_h">{tl_h}</h2>
-    <div class="tl">
-      <div><b>31/12/2020</b><p data-t="t0">{t0}</p></div>
-      <div><b>30/12/2026</b><p data-t="t1">{t1}</p></div>
-      <div><b>30/06/2027</b><p data-t="t2">{t2}</p></div>
+    <p class="tl-p" data-t="tl_p">{tl_p}</p>
+    <div class="dts">
+      <article class="dt ref"><p class="k" data-t="dk0">{dk0}</p><p class="d">31/12/2020</p><h3 data-t="dh0">{dh0}</h3><ul data-tl="dl0">{dl0}</ul></article>
+      <article class="dt now"><span class="nx" data-t="d_next">{d_next}</span><p class="k" data-t="dk1">{dk1}</p><p class="d">30/12/2026</p><h3 data-t="dh1">{dh1}</h3><ul data-tl="dl1">{dl1}</ul></article>
+      <article class="dt later"><p class="k" data-t="dk2">{dk2}</p><p class="d">30/06/2027</p><h3 data-t="dh2">{dh2}</h3><ul data-tl="dl2">{dl2}</ul></article>
     </div>
     <p class="fine" data-t="f4">{f4}</p>
   </div></section>
@@ -258,6 +269,7 @@ ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEnti
 vals = {k: E(v) for k, v in en.items() if isinstance(v, str)}
 vals.update(art_coffee=ART["coffee"], art_cocoa=ART["cocoa"], art_wood=ART["wood"])
 vals.update(title=E(HOME["en"]["meta"][0]), desc=E(HOME["en"]["meta"][1]), ld=ld.replace("</", "<\\/"),
+            dl0="".join("<li>%s</li>" % E(x) for x in en["dl0"]), dl1="".join("<li>%s</li>" % E(x) for x in en["dl1"]), dl2="".join("<li>%s</li>" % E(x) for x in en["dl2"]),
             cond="".join("<li>%s</li>" % E(x) for x in en["cond"]), who="".join("<li>%s</li>" % E(x) for x in en["who"]),
             faq="".join("<dt>%s</dt><dd>%s</dd>" % (E(q), E(a)) for q, a in en["faq"]),
             strings=json.dumps(strings, ensure_ascii=False).replace("</", "<\\/"))
