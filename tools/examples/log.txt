@@ -1,0 +1,17 @@
+scarico https://data.source.coop/alliance-bioversity-international-ciat/sample-earth-2026-co-gh/ghana.gpkg
+   11384 kB
+cacao: poligoni 6277 colonne ['sample_uuid', 'cell_uuid', 'land_cover_id', 'shade_level', 'recently_planted', 'comment', 'created', 'updated', 'geometry']
+  cacao (land_cover_id=1): 3053
+  candidati con area 0.4 - 8 ha: 2368
+  esiti: {'ok': 12, 'risk': 0, 'nofor': 68} altri: 10
+cocoa → hero [('GHA-C-001', 'ok'), ('GHA-C-002', 'nofor'), ('GHA-C-003', 'nofor')] esempio [('GHA-C-001', 'ok'), ('GHA-C-002', 'nofor'), ('GHA-C-003', 'nofor'), ('GHA-C-004', 'ok')]
+scarico https://zenodo.org/records/16949245/files/PFTD_Pol1.zip?download=1
+   3030346 kB
+legno: file nello zip 54 ['PFTD_Pol 3/PFTD_MX_Pol_Updated.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_MX_Pol_Updated.gpkg', 'PFTD_Pol 3/PFTD_TH_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_TH_Pol.gpkg', 'PFTD_Pol 3/PFTD_RW_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_RW_Pol.gpkg', 'PFTD_Pol 3/PFTD_BR_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_BR_Pol.gpkg', 'PFTD_Pol 3/PFTD_KP_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_KP_Pol.gpkg', 'PFTD_Pol 3/PFTD_CM_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_CM_Pol.gpkg', 'PFTD_Pol 3/PFTD_CL_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_CL_Pol.gpkg', 'PFTD_Pol 3/PFTD_GT_Pol_Updated.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_GT_Pol_Updated.gpkg', 'PFTD_Pol 3/PFTD_JP_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_JP_Pol.gpkg', 'PFTD_Pol 3/PFTD_KH_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_KH_Pol.gpkg', 'PFTD_Pol 3/PFTD_MM_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_MM_Pol.gpkg', 'PFTD_Pol 3/PFTD_ID_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_ID_Pol.gpkg', 'PFTD_Pol 3/PFTD_TT_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_TT_Pol.gpkg', 'PFTD_Pol 3/PFTD_BZ_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_BZ_Pol.gpkg', 'PFTD_Pol 3/PFTD_KR_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_KR_Pol.gpkg', 'PFTD_Pol 3/PFTD_IN_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_IN_Pol.gpkg', 'PFTD_Pol 3/PFTD_MY_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_MY_Pol.gpkg', 'PFTD_Pol 3/PFTD_US_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_US_Pol.gpkg', 'PFTD_Pol 3/PFTD_LA_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_LA_Pol.gpkg', 'PFTD_Pol 3/PFTD_EC_Pol.gpkg', '__MACOSX/PFTD_Pol 3/._PFTD_EC_Pol.gpkg']
+  uso PFTD_Pol 3/PFTD_MX_Pol_Updated.gpkg
+  layer [['pftd_mx_pol_1__mx_tidy_v2', 'MultiPolygon']]
+  poligoni 4346 colonne ['final_id', 'finalCode', 'originalCode', 'countryCode', 'plantationType', 'vernacularName', 'sciName', 'sciName1', 'sciName2', 'sciName3', 'sciName4', 'sciName5', 'sciName6', 'sciName7', 'sciName8', 'sciName9', 'sciName10', 'sciName11', 'sciName12', 'sciName13', 'imageryYear', 'plantedYear', 'method', 'references', 'geometry']
+  teak (colonna sciName): 257
+  candidati con area 2 - 40 ha: 155
+  esiti: {'ok': 31, 'risk': 8, 'nofor': 51} altri: 0
+wood → hero [('WOOD-001', 'ok'), ('WOOD-002', 'risk'), ('WOOD-003', 'nofor')] esempio [('WOOD-001', 'ok'), ('WOOD-002', 'risk'), ('WOOD-003', 'nofor'), ('WOOD-004', 'risk'), ('WOOD-005', 'ok')]
