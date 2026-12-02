@@ -95,7 +95,7 @@
     if (!state.res) return;
     var ok = state.res.fc.features.filter(function (f) { return f && f.geometry && ["Point", "MultiPoint", "Polygon", "MultiPolygon"].indexOf(f.geometry.type) >= 0; });
     try { sessionStorage.setItem("gp_import", JSON.stringify({ type: "FeatureCollection", features: ok.slice(0, 200) })); } catch (err) { }
-    e.preventDefault(); location.href = GP.url("index.html#tool");
+    e.preventDefault(); location.href = GP.url("index.html#choose");
   };
   GP.onLang = function () { GP.nav(); GP.applyI18n(); lists(); if (state.res) run(state.name, $("paste").value); };
   GP.nav(); GP.applyI18n(); lists();

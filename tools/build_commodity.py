@@ -1,114 +1,174 @@
-"""Genera le pagine inglesi per materia prima (cocoa.html, wood.html) dai testi in commodity_strings.py
-e scrive tools/commodity_meta.json (titoli e descrizioni per lingua) letto da build-lang.mjs.
+"""Genera le pagine complete per cacao e legno (cocoa.html, wood.html) a partire dalla pagina del caffè (coffee.html).
+
+Stessa verifica satellitare, quiz, registro, metodo; cambiano solo i testi legati alla materia prima
+(tools/commodity_page_strings.py), più una sezione «cosa chiede l'EUDR» e il modulo «partecipa al pilota»
+(testi in tools/commodity_strings.py). Scrive anche tools/commodity_meta.json (titoli per lingua) per build-lang.mjs.
+
 Uso:  python3 tools/build_commodity.py  &&  node tools/build-lang.mjs <cartella del sito>
+Va rilanciato ogni volta che cambia coffee.html.
 """
-import html, json, os
+import html, json, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commodity_strings import COMMON, COCOA, WOOD
+from commodity_page_strings import OVR
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOOLS = os.path.join(SITE, "tools")
 LANGS = ["en", "de", "it", "fr", "es", "pl"]
-PAGES = {"cocoa.html": ("cocoa", COCOA), "wood.html": ("wood", WOOD)}
 E = html.escape
+SRC = os.path.join(SITE, "coffee.html")
 
-TEMPLATE = """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>{title}</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#2E7D52">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="EUDRzy — Easy EUDR check: coffee, cocoa, wood">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:url" content="https://eudrzy.com/{page}">
-<meta property="og:image" content="https://eudrzy.com/assets/og-2026-12.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="{desc}">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/gp.css?v=20261201">
-<script src="assets/gp.js"></script>
-<style>.chips{{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.85rem;margin:0 0 1rem}}
-.chips a{{border:1px solid var(--line-strong);border-radius:999px;padding:.2rem .75rem;text-decoration:none;color:var(--ink)}}
-.chips a[aria-current]{{background:var(--accent);border-color:var(--accent);color:#fff}}
-.eye{{text-transform:uppercase;letter-spacing:.05em;font-size:.75rem;margin:0 0 .3rem}}
-.ul li{{margin:.35rem 0}}.faq dt{{font-weight:600;margin-top:1rem}}.faq dd{{margin:.25rem 0 0;color:var(--ink-soft)}}</style>
-<script type="application/ld+json" id="ld-faq">{ld}</script>
-</head>
-<body>
-<nav class="top" id="gpnav"></nav>
-<main class="wrap" style="padding-top:2.2rem">
-  <p class="chips"><span class="faint" data-t="c_lbl">{c_lbl}</span><a href="index.html" data-t="c_coffee">{c_coffee}</a><a href="cocoa.html"{cur_cocoa} data-t="c_cocoa">{c_cocoa}</a><a href="wood.html"{cur_wood} data-t="c_wood">{c_wood}</a></p>
-  <p class="eye faint" data-t="eye">{eye}</p>
-  <h1 data-t="h">{h}</h1>
-  <p class="muted" style="max-width:760px" data-t="p">{p}</p>
-  <div class="row" style="gap:.6rem;margin-top:1rem"><a class="btn" href="index.html#tool" data-t="cta">{cta}</a><a class="btn ghost" href="#form" data-t="cta2">{cta2}</a></div>
-  <div class="grid g2" style="margin-top:1.4rem">
-    <div class="card"><h3 data-t="req_h">{req_h}</h3><ul class="ul muted" data-tl="req">{req}</ul></div>
-    <div class="card"><h3 data-t="dates_h">{dates_h}</h3><ul class="ul muted" data-tl="dates">{dates}</ul></div>
-  </div>
-  <div class="card" style="margin-top:1rem"><h3 data-t="today_h">{today_h}</h3><ul class="ul muted" data-tlh="today">{today}</ul><p class="faint" data-t="note">{note}</p></div>
-  <div class="card"><h3 data-t="next_h">{next_h}</h3><ul class="ul muted" data-tl="next">{next}</ul></div>
-  <div class="card"><h3 data-t="faq_h">{faq_h}</h3><dl class="faq" id="faq">{faq}</dl></div>
-  <div class="card" id="form">
-    <h3 data-t="form_h">{form_h}</h3>
-    <p class="muted" data-t="form_p">{form_p}</p>
-    <form id="lf" autocomplete="on">
-      <div class="grid g2" style="gap:0 .8rem">
-        <div><label class="f">Email</label><input class="i" name="email" type="email" required></div>
-        <div><label class="f" data-t="company">{company}</label><input class="i" name="company" required></div>
-        <div><label class="f" data-t="role">{role}</label><select class="i" name="kind"><option value="{key}-1" data-t="r1">{r1}</option><option value="{key}-2" data-t="r2">{r2}</option><option value="{key}-3" data-t="r3">{r3}</option><option value="{key}-other" data-t="r_other">{r_other}</option></select></div>
-      </div>
-      <label class="f" data-t="msg">{msg}</label><textarea class="i" name="message" rows="3"></textarea>
-      <div class="row" style="margin-top:.8rem"><button class="btn" data-t="send">{send}</button><span class="faint" data-th="consent">{consent}</span></div>
-    </form>
-    <div id="lmsg"></div>
-  </div>
-</main>
-<footer class="ft" id="gpfoot"></footer>
-<script>
-GP.strings = {strings};
-(function(){{
-  var esc=GP.esc, t=GP.t;
-  function list(sel, h){{ document.querySelectorAll(sel).forEach(function(el){{ var v=t(el.getAttribute(h?"data-tlh":"data-tl")); if(Array.isArray(v)) el.innerHTML=v.map(function(x){{ return "<li>"+(h?x:esc(x))+"</li>"; }}).join(""); }}); }}
-  function render(){{ GP.applyI18n(); list("[data-tl]",false); list("[data-tlh]",true);
-    document.getElementById("faq").innerHTML=t("faq").map(function(q){{ return "<dt>"+esc(q[0])+"</dt><dd>"+esc(q[1])+"</dd>"; }}).join(""); }}
-  document.getElementById("lf").onsubmit=async function(e){{ e.preventDefault(); var f=this, m=document.getElementById("lmsg");
-    try{{ await GP.api("/leads",{{method:"POST",body:{{email:f.elements.email.value,company:f.elements.company.value,kind:f.elements.kind.value,source:"{key}-page",message:f.elements.message.value}}}}); m.innerHTML='<div class="notice ok">'+esc(t("thanks"))+'</div>'; f.reset(); }}
-    catch(err){{ m.innerHTML='<div class="notice err">'+esc(err.message)+'</div>'; }} }};
-  GP.onLang=function(){{ GP.nav(); render(); }};
-  GP.nav(); render();
-}})();
-</script>
-</body>
-</html>
+
+def literal(src_text, marker):
+    tmp = os.path.join(TOOLS, ".tmp_src.html")
+    open(tmp, "w", encoding="utf-8").write(src_text)
+    try:
+        out = subprocess.run(["node", os.path.join(TOOLS, "js_literal.mjs"), tmp, marker], capture_output=True, text=True, check=True).stdout
+    finally:
+        os.remove(tmp)
+    return json.loads(out)
+
+
+def replace_literal(s, marker, fn):
+    lit = literal(s, marker)
+    val = fn(lit["value"])
+    return s[:lit["start"]] + json.dumps(val, ensure_ascii=False).replace("</", "<\\/") + s[lit["end"]:]
+
+
+def set_inner(s, key, new):
+    pat = re.compile(r'(<(\w+)\b[^>]*\bdata-i18n="%s"[^>]*>)(.*?)(</\2>)' % re.escape(key), re.S)
+    s2, n = pat.subn(lambda m: m.group(1) + new + m.group(4), s, count=1)
+    assert n == 1, "elemento data-i18n=%s non trovato" % key
+    return s2
+
+
+def set_ph(s, key, new):
+    s2, n = re.subn(r'(data-ph="%s" placeholder=")[^"]*(")' % re.escape(key), lambda m: m.group(1) + E(new) + m.group(2), s, count=1)
+    assert n == 1, key
+    return s2
+
+
+def rep(s, a, b):
+    assert s.count(a) == 1, "testo non trovato o ripetuto: " + a[:80]
+    return s.replace(a, b)
+
+
+def lis(items, raw=False):
+    return "".join("<li>%s</li>" % (x if raw else E(x)) for x in items)
+
+
+def extra_keys(key, S, l):
+    c, d = COMMON[l], S[l]
+    return {
+        "x_eye": E(d["eye"]), "x_req_h": E(c["req_h"]), "x_req": lis(d["req"]), "x_dates_h": E(c["dates_h"]), "x_dates": lis(d["dates"]),
+        "x_today_h": E(c["today_h"]), "x_today": lis(d["today"], raw=True), "x_note": E(c["note"]),
+        "x_next_h": E(c["next_h"]), "x_next": lis(d["next"]),
+        "x_faq_h": E(c["faq_h"]), "x_faq": "".join("<dt>%s</dt><dd>%s</dd>" % (E(q), E(a)) for q, a in d["faq"]),
+        "pf_h": E(d["form_h"]), "pf_p": E(d["form_p"]), "pf_role": E(c["role"]), "pf_r1": E(d["r1"]), "pf_r2": E(d["r2"]), "pf_r3": E(d["r3"]),
+        "pf_other": E(c["r_other"]), "pf_send": E(c["send"]), "pf_consent": c["consent"], "pf_thanks": E(c["thanks"]),
+        "pf_company": c["company"], "pf_msg": c["msg"],
+    }
+
+
+SECTION = """  <section id="req">
+    <div class="eyebrow" data-i18n="x_eye">{x_eye}</div>
+    <h2 class="sh" data-i18n="x_req_h">{x_req_h}</h2>
+    <div class="xgrid">
+      <div class="xcard"><ul data-i18n="x_req">{x_req}</ul></div>
+      <div class="xcard"><h3 data-i18n="x_dates_h">{x_dates_h}</h3><ul data-i18n="x_dates">{x_dates}</ul></div>
+    </div>
+    <div class="xcard"><h3 data-i18n="x_today_h">{x_today_h}</h3><ul data-i18n="x_today">{x_today}</ul><p class="xn" data-i18n="x_note">{x_note}</p></div>
+    <div class="xcard"><h3 data-i18n="x_next_h">{x_next_h}</h3><ul data-i18n="x_next">{x_next}</ul></div>
+    <div class="xcard"><h3 data-i18n="x_faq_h">{x_faq_h}</h3><dl class="xfaq" data-i18n="x_faq">{x_faq}</dl></div>
+  </section>
+
+  <section id="pilot">
+    <div class="xcard">
+      <h3 data-i18n="pf_h">{pf_h}</h3>
+      <p data-i18n="pf_p">{pf_p}</p>
+      <form id="pf" class="pf" autocomplete="on">
+        <input type="email" name="email" required placeholder="Email" aria-label="email">
+        <input type="text" name="company" required data-ph="pf_company" placeholder="{pf_company}" aria-label="company">
+        <select name="kind" aria-label="role"><option value="{key}-1" data-i18n="pf_r1">{pf_r1}</option><option value="{key}-2" data-i18n="pf_r2">{pf_r2}</option><option value="{key}-3" data-i18n="pf_r3">{pf_r3}</option><option value="{key}-other" data-i18n="pf_other">{pf_other}</option></select>
+        <textarea name="message" rows="2" data-ph="pf_msg" placeholder="{pf_msg}" aria-label="message"></textarea>
+        <div><button class="btn" data-i18n="pf_send">{pf_send}</button> <span class="xn" data-i18n="pf_consent">{pf_consent}</span></div>
+      </form>
+      <span hidden id="pfThanks" data-i18n="pf_thanks">{pf_thanks}</span>
+      <div id="pfMsg"></div>
+    </div>
+  </section>
+
 """
 
+CSS = """  .xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-bottom:1rem}
+  .xcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem;margin-bottom:1rem}
+  .xcard h3{margin:0 0 .5rem;font-size:1.1rem}.xcard ul{margin:0;padding-left:1.2rem;color:var(--ink-soft)}.xcard li{margin:.35rem 0}
+  .xn{font-size:.82rem;color:var(--ink-faint)}.xfaq dt{font-weight:600;margin-top:.9rem}.xfaq dd{margin:.25rem 0 0;color:var(--ink-soft)}
+  .pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}.pf textarea,.pf div{grid-column:1/-1}
+  .pf input,.pf select,.pf textarea{font:inherit;padding:.6rem .7rem;border:1px solid var(--line-strong,#ccc);border-radius:9px;background:var(--surface)}
+</style>
+</head>"""
+
+SCRIPT = """<script>
+(function(){
+  var f=document.getElementById('pf'); if(!f) return;
+  f.addEventListener('submit',async function(e){ e.preventDefault(); var m=document.getElementById('pfMsg');
+    try{ var r=await fetch('%s/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.elements.email.value,company:f.elements.company.value,kind:f.elements.kind.value,source:'%s-page',message:f.elements.message.value})});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      m.innerHTML='<p class="lead-ok" style="display:block">'+document.getElementById('pfThanks').textContent+'</p>'; f.reset(); }
+    catch(err){ m.innerHTML='<p style="color:var(--bad)">'+String(err.message).replace(/[<>&]/g,'')+'</p>'; } });
+})();
+</script>
+</body>"""
+
+base = open(SRC, encoding="utf-8").read()
+api = re.search(r'var API_URL = "([^"]+)"', base).group(1)
 meta_out = {}
-for page, (key, S) in PAGES.items():
-    strings = {}
-    for l in LANGS:
-        d = dict(COMMON[l]); d.update({k: v for k, v in S[l].items() if k != "meta"})
-        strings[l] = d
-    en = strings["en"]
-    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in en["faq"]]}, ensure_ascii=False)
-    vals = {k: E(v) for k, v in en.items() if isinstance(v, str)}
-    vals["consent"] = en["consent"]
-    vals.update(
-        title=E(S["en"]["meta"][0]), desc=E(S["en"]["meta"][1]), page=page, key=key, ld=ld.replace("</", "<\\/"),
-        cur_cocoa=' aria-current="page"' if key == "cocoa" else "", cur_wood=' aria-current="page"' if key == "wood" else "",
-        req="".join("<li>%s</li>" % E(x) for x in en["req"]), dates="".join("<li>%s</li>" % E(x) for x in en["dates"]),
-        today="".join("<li>%s</li>" % x for x in en["today"]), next="".join("<li>%s</li>" % E(x) for x in en["next"]),
-        faq="".join("<dt>%s</dt><dd>%s</dd>" % (E(q), E(a)) for q, a in en["faq"]),
-        strings=json.dumps(strings, ensure_ascii=False).replace("</", "<\\/"))
-    open(os.path.join(SITE, page), "w", encoding="utf-8").write(TEMPLATE.format(**vals))
+for key, S in (("cocoa", COCOA), ("wood", WOOD)):
+    page = key + ".html"
+    O = OVR[key]
+    s = base
+    s = rep(s, '<html lang="en" data-commodity="coffee">', '<html lang="en" data-commodity="%s">' % key)
+    # titolo e descrizione (inglese; le altre lingue da commodity_meta.json)
+    title, desc = S["en"]["meta"]
+    s = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % E(title), s, count=1)
+    for prop, val in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc), ('property="og:image:alt"', title), ('name="twitter:title"', title), ('name="twitter:description"', desc)):
+        s = re.sub(r'(<meta %s content=")[^"]*(")' % re.escape(prop), lambda m, v=val: m.group(1) + E(v, quote=True) + m.group(2), s, count=1)
+    s = re.sub(r'(<meta property="og:url" content=")[^"]*(")', r"\g<1>https://eudrzy.com/%s\g<2>" % page, s, count=1)
+    # testi inglesi nella pagina
+    for k, v in O["en"].items():
+        if k.startswith("qa_"):
+            continue
+        s = set_ph(s, k, v) if k.startswith("ph_") else set_inner(s, k, v)
+    # la scheda «checklist per torrefazioni» diventa «partecipa al pilota»
+    s = rep(s, '<a class="go-card" id="clLink" href="eudr-checklist.html" data-href-de="/eudr-checkliste.html">', '<a class="go-card" href="#pilot">')
+    # sezione EUDR per la materia prima + modulo pilota, prima della fascia finale
+    x_en = extra_keys(key, S, "en")
+    s = rep(s, '  <section>\n    <div class="band">', SECTION.format(key=key, **x_en) + '  <section>\n    <div class="band">')
+    s = rep(s, "</style>\n</head>", CSS)
+    s = rep(s, "</script>\n</body>", "</script>\n" + SCRIPT % (api, key))
+
+    def fix_T(T):
+        for l in LANGS:
+            if l == "en":
+                continue
+            T.setdefault(l, {})
+            T[l].update({k: v for k, v in O[l].items() if not k.startswith("qa_")})
+            T[l].update(extra_keys(key, S, l))
+        return T
+
+    def fix_QA(QA):
+        for l in LANGS:
+            QA[l]["buy_small"][3] = O[l]["qa_buy4"]
+            if "qa_ds0" in O[l]:
+                QA[l]["direct_small"][0] = O[l]["qa_ds0"]
+        return QA
+
+    s = replace_literal(s, "var T = {", fix_T)
+    s = replace_literal(s, "var QA={", fix_QA)
+    # nessun testo «roaster/torrefazione» deve restare nelle parti cambiate
+    open(os.path.join(SITE, page), "w", encoding="utf-8").write(s)
     meta_out[page] = {l: S[l]["meta"] for l in LANGS if l != "en"}
     print("ok", page)
 
-json.dump(meta_out, open(os.path.join(SITE, "tools", "commodity_meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(meta_out, open(os.path.join(TOOLS, "commodity_meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

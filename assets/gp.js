@@ -9,7 +9,7 @@
   var q = new URLSearchParams(location.search);
   GP.LANGS = ["en", "de", "fr", "it", "es", "pl"];
   // pagine con una versione fissa per lingua (/de/, /it/, …): la lingua viene dall'indirizzo
-  GP.LOCAL = ["index.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html", "cocoa.html", "wood.html"];
+  GP.LOCAL = ["index.html", "coffee.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html", "cocoa.html", "wood.html"];
   GP.page = function () { var f = location.pathname.split("/").pop(); return f || "index.html"; };
   GP.url = function (page, l) {
     l = l || GP.lang; var h = "", i = page.indexOf("#"); if (i >= 0) { h = page.slice(i); page = page.slice(0, i); }
@@ -123,7 +123,7 @@
   GP.nav = function () {
     var n = NAV[GP.lang] || NAV.en, el = document.getElementById("gpnav"), ft = document.getElementById("gpfoot");
     if (el) el.innerHTML = '<div class="in"><a class="logo" href="' + GP.url("index.html") + '">' + LEAF + '<span class="nm">EUDRzy<small class="tg">' + GP.tagline() + '</small></span></a>' +
-      '<a class="l" href="' + GP.url("index.html#tool") + '">' + n.check + '</a><a class="l" href="' + GP.url("pricing.html") + '">' + n.pricing + '</a>' +
+      '<a class="l" href="' + GP.url("index.html#choose") + '">' + n.check + '</a><a class="l" href="' + GP.url("pricing.html") + '">' + n.pricing + '</a>' +
       '<a class="l" href="' + GP.url("geojson-validator.html") + '">' + n.geo + '</a>' + '<a class="l" href="' + GP.url("importers.html") + '">' + n.importers + '</a><a class="btn sm" href="/app.html">' + n.app + '</a>' +
       '<select class="langsel" aria-label="Language">' + GP.LANGS.map(function (l) { return '<option value="' + l + '">' + LANGNAME[l] + '</option>'; }).join("") + '</select></div>';
     if (ft) ft.innerHTML = '<div class="wrap">© EUDRzy · <a href="/impressum.html">' + n.impressum + '</a><a href="/privacy.html">' + n.privacy +

@@ -12,10 +12,10 @@ const BASE = "https://eudrzy.com";
 const LANGS = ["de", "fr", "it", "es", "pl"];
 const ALL = ["en", ...LANGS];
 const LOCALE = { en: "en_GB", de: "de_DE", fr: "fr_FR", it: "it_IT", es: "es_ES", pl: "pl_PL" };
-const PAGES = ["index.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html", "cocoa.html", "wood.html"];
+const PAGES = ["index.html", "coffee.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html", "cocoa.html", "wood.html"];
 
 const META = {
-  "index.html": {
+  "coffee.html": {
     de: ["EUDRzy — EUDR-Entwaldungscheck für Kaffee | kostenlos", "Prüfen Sie kostenlos per Satellit, ob die Herkunftsgrundstücke Ihres Kaffees nach dem 31.12.2020 entwaldet wurden, und führen Sie EUDR-Aufzeichnungen und DDS-Referenznummern an einem Ort."],
     it: ["EUDRzy — Verifica EUDR per il caffè | gratuita", "Verifica gratis via satellite se gli appezzamenti d'origine del tuo caffè sono stati deforestati dopo il 31/12/2020 e tieni in un unico posto registri EUDR e numeri di riferimento DDS."],
     fr: ["EUDRzy — Vérification EUDR du café | gratuite", "Vérifiez gratuitement par satellite si les parcelles d'origine de votre café ont été déboisées après le 31/12/2020 et conservez au même endroit vos registres EUDR et numéros de référence DDS."],
@@ -53,7 +53,7 @@ const META = {
 };
 
 // titoli e descrizioni delle pagine per materia prima (generati da tools/build_commodity.py)
-try { Object.assign(META, JSON.parse(fs.readFileSync(path.join(SITE, "tools", "commodity_meta.json"), "utf8"))); } catch (e) { }
+for (const f of ["commodity_meta.json", "home_meta.json"]) { try { Object.assign(META, JSON.parse(fs.readFileSync(path.join(SITE, "tools", f), "utf8"))); } catch (e) { } }
 
 const urlOf = (page, l) => BASE + (l === "en" ? "/" : `/${l}/`) + (page === "index.html" ? "" : page);
 
@@ -95,7 +95,7 @@ function setMeta(doc, sel, val) { const e = doc.querySelector(sel); if (e) e.set
 for (const page of PAGES) {
   const file = path.join(SITE, page);
   const src = fs.readFileSync(file, "utf8");
-  const isIndex = page === "index.html";
+  const isIndex = src.includes("var T = {");  // pagine con lo strumento di verifica (caffè, cacao, legno)
   const dict = isIndex ? literal(src, "var T = {") : literal(src, "GP.strings = ");
   const labels = isIndex ? literal(src, "var LABELS") : null;
 

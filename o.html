@@ -95,7 +95,7 @@ GP.strings = {
       '<div class="scroll"><table class="t"><tr><th>'+esc(t("plot"))+'</th><th>'+esc(t("country"))+'</th><th>ha</th><th>'+esc(t("result"))+'</th><th>'+esc(t("checked"))+'</th></tr>'+
       data.plots.map(function(p){ return '<tr><td class="mono">'+esc(p.ref)+'</td><td>'+esc(p.country)+'</td><td>'+esc(p.area_ha==null?"":p.area_ha)+'</td><td>'+vt(p.verdict)+'</td><td class="mono faint">'+esc((p.checked_at||"").slice(0,10))+'</td></tr>'; }).join("")+
       '</table></div></div>'+
-      '<div class="card"><h3>'+esc(t("how_h"))+'</h3><p class="muted">'+esc(t("how_p"))+'</p><div class="row"><a class="btn sm ghost" href="index.html#method">'+esc(t("method"))+'</a><a class="btn sm" href="index.html?ref=origin-page#tool">'+esc(t("own"))+'</a></div></div>';
+      '<div class="card"><h3>'+esc(t("how_h"))+'</h3><p class="muted">'+esc(t("how_p"))+'</p><div class="row"><a class="btn sm ghost" href="coffee.html#method">'+esc(t("method"))+'</a><a class="btn sm" href="coffee.html?ref=origin-page#tool">'+esc(t("own"))+'</a></div></div>';
     var m=GP.map("omap"); m.draw(data.plots.map(function(p){ return {lat:p.lat,lng:p.lng,verdict:p.verdict==="A_RISCHIO"?"DATI_MANCANTI":p.verdict,label:data.plots.length<=30?p.ref:""}; }));
   }
   GP.nav(); GP.applyI18n();

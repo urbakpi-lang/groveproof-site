@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXPECTED = json.load(open(os.path.join(HERE, "example_expected.json")))
 LABEL = {"ok": "No forest loss detected", "risk": "At risk", "nofor": "No forest (clear)"}
-PAGES = ["/", "/de/", "/it/", "/fr/", "/es/", "/pl/", "/geojson-validator.html", "/de/geojson-validator.html",
+PAGES = ["/", "/de/", "/it/", "/fr/", "/es/", "/pl/", "/coffee.html", "/de/coffee.html", "/it/coffee.html", "/fr/wood.html", "/es/cocoa.html", "/pl/wood.html", "/geojson-validator.html", "/de/geojson-validator.html",
          "/method.html", "/de/method.html", "/importers.html", "/eudr-kaffee-roesterei.html",
          "/eudr-coffee-roasters.html", "/eudr-checkliste.html", "/eudr-checklist.html",
          "/geojson-traces-anleitung.html", "/geojson-traces-guide.html", "/app.html", "/privacy.html", "/impressum.html", "/legality.html",
@@ -70,9 +70,33 @@ def main():
                 ok("%s senza errori" % path)
             pg.context.close()
 
-        # 2) homepage: mappa dell'esempio con i 3 appezzamenti
+        # 1b) home del portale: tre materie prime collegate
         pg = new_page(b)
         pg.goto(base + "/", wait_until="load", timeout=60000)
+        hrefs = pg.eval_on_selector_all("#choose a.cm", "e=>e.map(x=>x.getAttribute('href'))")
+        if sorted(hrefs) != ["cocoa.html", "coffee.html", "wood.html"]:
+            fail("la home non collega caffè, cacao e legno: %s" % hrefs)
+        else:
+            ok("home: scelta tra caffè, cacao e legno")
+        pg.context.close()
+
+        # 1c) pagine cacao e legno: stessa verifica del caffè, mappa d'esempio e modulo pilota
+        for path in ("/cocoa.html", "/it/wood.html"):
+            pg = new_page(b)
+            pg.goto(base + path, wait_until="load", timeout=60000)
+            try:
+                pg.wait_for_function("document.querySelectorAll('#heroMap path.leaflet-interactive').length>=3", timeout=20000)
+                if pg.query_selector("#tool #runBtn") and pg.query_selector("#pilot form#pf"):
+                    ok("%s: verifica, mappa d'esempio e modulo pilota presenti" % path)
+                else:
+                    fail("%s: manca la verifica o il modulo pilota" % path)
+            except Exception:
+                fail("%s: la mappa dell'esempio non disegna i 3 appezzamenti" % path)
+            pg.context.close()
+
+        # 2) pagina caffè: mappa dell'esempio con i 3 appezzamenti
+        pg = new_page(b)
+        pg.goto(base + "/coffee.html", wait_until="load", timeout=60000)
         try:
             pg.wait_for_function("document.querySelectorAll('#heroMap path.leaflet-interactive').length>=3", timeout=20000)
             ok("mappa dell'esempio: %d poligoni" % pg.eval_on_selector_all("#heroMap path.leaflet-interactive", "e=>e.length"))
