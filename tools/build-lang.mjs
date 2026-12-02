@@ -12,7 +12,7 @@ const BASE = "https://eudrzy.com";
 const LANGS = ["de", "fr", "it", "es", "pl"];
 const ALL = ["en", ...LANGS];
 const LOCALE = { en: "en_GB", de: "de_DE", fr: "fr_FR", it: "it_IT", es: "es_ES", pl: "pl_PL" };
-const PAGES = ["index.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html"];
+const PAGES = ["index.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html", "cocoa.html", "wood.html"];
 
 const META = {
   "index.html": {
@@ -51,6 +51,9 @@ const META = {
     pl: ["O EUDRzy i metodologia weryfikacji EUDR | EUDRzy", "Kto prowadzi EUDRzy, jakich danych satelitarnych używa (JRC GFC2020, UMD/Hansen, przyczyny WRI), jak działają wyniki i progi oraz jakie są ograniczenia analizy EUDR."],
   },
 };
+
+// titoli e descrizioni delle pagine per materia prima (generati da tools/build_commodity.py)
+try { Object.assign(META, JSON.parse(fs.readFileSync(path.join(SITE, "tools", "commodity_meta.json"), "utf8"))); } catch (e) { }
 
 const urlOf = (page, l) => BASE + (l === "en" ? "/" : `/${l}/`) + (page === "index.html" ? "" : page);
 

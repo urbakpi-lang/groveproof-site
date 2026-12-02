@@ -9,7 +9,7 @@
   var q = new URLSearchParams(location.search);
   GP.LANGS = ["en", "de", "fr", "it", "es", "pl"];
   // pagine con una versione fissa per lingua (/de/, /it/, …): la lingua viene dall'indirizzo
-  GP.LOCAL = ["index.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html"];
+  GP.LOCAL = ["index.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html", "cocoa.html", "wood.html"];
   GP.page = function () { var f = location.pathname.split("/").pop(); return f || "index.html"; };
   GP.url = function (page, l) {
     l = l || GP.lang; var h = "", i = page.indexOf("#"); if (i >= 0) { h = page.slice(i); page = page.slice(0, i); }
@@ -128,6 +128,8 @@
       '<select class="langsel" aria-label="Language">' + GP.LANGS.map(function (l) { return '<option value="' + l + '">' + LANGNAME[l] + '</option>'; }).join("") + '</select></div>';
     if (ft) ft.innerHTML = '<div class="wrap">© EUDRzy · <a href="/impressum.html">' + n.impressum + '</a><a href="/privacy.html">' + n.privacy +
       '</a><a href="/terms.html">' + n.terms + '</a><a href="' + GP.url("method.html") + '">' + n.method + '</a>' +
+      '<a href="' + GP.url("cocoa.html") + '">' + ({ de: "EUDR Kakao", it: "EUDR cacao", fr: "EUDR cacao", es: "EUDR cacao", pl: "EUDR kakao" }[GP.lang] || "EUDR cocoa") + '</a>' +
+      '<a href="' + GP.url("wood.html") + '">' + ({ de: "EUDR Holz", it: "EUDR legno", fr: "EUDR bois", es: "EUDR madera", pl: "EUDR drewno" }[GP.lang] || "EUDR wood") + '</a>' +
       (GP.lang === "de" ? '<a href="/eudr-kaffee-roesterei.html">EUDR-Leitfaden</a>' : '<a href="/eudr-coffee-roasters.html">' + ({ it: "Guida EUDR", fr: "Guide EUDR", es: "Guía EUDR", pl: "Przewodnik EUDR" }[GP.lang] || "EUDR guide") + '</a>') + '<div style="margin-top:.4rem">EUDRzy — ' + GP.tagline() + ' · <a href="mailto:info@eudrzy.com">info@eudrzy.com</a></div><div class="priv" style="margin-top:.3rem">' + GP.priv() + '</div></div>';
     document.querySelectorAll(".langsel").forEach(function (x) { x.value = GP.lang; x.onchange = function () { GP.setLang(x.value); GP.nav(); }; });
   };
