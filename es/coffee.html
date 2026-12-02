@@ -951,7 +951,7 @@
       var incomplete=plots.filter(function(p){return !okp(p);});
       var oldTxt=btn.textContent; btn.textContent=({de:'Prüfung läuft…',it:'Verifica in corso…',fr:'Vérification…',es:'Verificando…',pl:'Weryfikacja…'}[lang]||'Checking…');
       var body=JSON.stringify({plots:complete.map(function(p){var o={plot_id:p.id,origine:p.c,area_ha:isNaN(p.a)?null:p.a};
-        if(!isNaN(p.lat)) o.lat=p.lat; if(!isNaN(p.lng)) o.lng=p.lng; if(p.geom) o.geometry=p.geom; return o;}), lang:lang});
+        if(!isNaN(p.lat)) o.lat=p.lat; if(!isNaN(p.lng)) o.lng=p.lng; if(p.geom) o.geometry=p.geom; return o;}), lang:lang, commodity:(document.documentElement.getAttribute('data-commodity')||'coffee')});
       try{
         // Render free si addormenta: la prima chiamata può fallire (502/503) mentre si sveglia → riprova.
         var data=null, lastErr=null;
