@@ -227,6 +227,13 @@
   .hero::before{background:var(--cm-bg,transparent);}
   .hero::after{background:var(--cm-line,transparent);-webkit-mask:var(--cm-motif) repeat 0 0/var(--cm-size);mask:var(--cm-motif) repeat 0 0/var(--cm-size);opacity:.5;}
   .cmd{position:relative;z-index:1;}
+  .hero-ex #heroMap.hero-split{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;gap:6px;padding:46px 8px 26px;box-sizing:border-box;background:#E9EDE6}
+  .hero-cell{position:relative;border-radius:10px;overflow:hidden;min-height:0}
+  .hero-cell-map{position:absolute;inset:0;background:#D6DED3}
+  .hero-cell-id{position:absolute;left:6px;bottom:6px;z-index:500;display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:600;color:#1b2a22}
+  .hero-cell-id i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .hero-split-attr{position:absolute;left:0;right:0;bottom:0;font-size:9px;line-height:1.25;padding:3px 6px;color:#555;background:rgba(255,255,255,.85)}
+  .hero-split-attr a{color:#0078A8;text-decoration:none}
 </style>
 <meta content="it_IT" property="og:locale"></head>
 <body>
@@ -1040,17 +1047,36 @@
   (function heroMap(){
     try{
       if(!window.L||!document.getElementById('heroMap')) return;
-      var m=window.L.map('heroMap',{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false});
-      window.L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',{maxZoom:18,maxNativeZoom:15,
-        attribution:'<a href="https://s2maps.eu">Sentinel-2 cloudless - https://s2maps.eu</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)'}).addTo(m);
-      var b=[];
-      HERO.forEach(function(h){
+      var OPT={zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false,attributionControl:false};
+      var ATTR='<a href="https://s2maps.eu">Sentinel-2 cloudless - https://s2maps.eu</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)';
+      function tiles(m){ window.L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',{maxZoom:18,maxNativeZoom:15,attribution:ATTR}).addTo(m); }
+      function draw(m,h,label){
         var poly=h.r, la=0, lo=0; poly.slice(0,-1).forEach(function(p){la+=p[0];lo+=p[1];}); la/=poly.length-1; lo/=poly.length-1;
         window.L.polygon(poly,{color:h.v==='risk'?'#E8745C':'#5BCB90',weight:2.5,fillColor:HCOL[h.v],fillOpacity:.3}).addTo(m);
-        window.L.circleMarker([la,lo],{radius:6,color:'#fff',weight:2,fillColor:HCOL[h.v],fillOpacity:1}).addTo(m)
+        if(label) window.L.circleMarker([la,lo],{radius:6,color:'#fff',weight:2,fillColor:HCOL[h.v],fillOpacity:1}).addTo(m)
           .bindTooltip(h.id,{permanent:true,direction:h.d||'right',offset:[h.d==='left'?-8:8,0],className:'plot-label'});
-        b=b.concat(poly); });
-      m.fitBounds(b,{paddingTopLeft:[30,40],paddingBottomRight:[30,46]});
+      }
+      var all=[]; HERO.forEach(function(h){ all=all.concat(h.r); });
+      var lats=all.map(function(p){return p[0];}), lngs=all.map(function(p){return p[1];});
+      var spanKm=111*Math.max(Math.max.apply(null,lats)-Math.min.apply(null,lats),(Math.max.apply(null,lngs)-Math.min.apply(null,lngs))*Math.cos(lats[0]*Math.PI/180));
+      var host=document.getElementById('heroMap');
+      if(spanKm<3){
+        var m=window.L.map(host,Object.assign({},OPT,{attributionControl:true})); tiles(m);
+        HERO.forEach(function(h){ draw(m,h,true); });
+        m.fitBounds(all,{paddingTopLeft:[30,40],paddingBottomRight:[30,46]});
+      } else {
+        // appezzamenti lontani tra loro: un riquadro per ciascuno, così si vede la forma
+        host.classList.add('hero-split');
+        HERO.forEach(function(h){
+          var cell=document.createElement('div'); cell.className='hero-cell';
+          var mapEl=document.createElement('div'); mapEl.className='hero-cell-map'; cell.appendChild(mapEl);
+          var cap=document.createElement('span'); cap.className='hero-cell-id'; cap.innerHTML='<i style="background:'+HCOL[h.v]+'"></i>'+h.id; cell.appendChild(cap);
+          host.appendChild(cell);
+          var m=window.L.map(mapEl,OPT); tiles(m); draw(m,h,false);
+          m.fitBounds(h.r,{padding:[14,14]});
+        });
+        var at=document.createElement('div'); at.className='hero-split-attr'; at.innerHTML=ATTR; host.appendChild(at);
+      }
     }catch(e){}
     drawHeroChips();
   })();

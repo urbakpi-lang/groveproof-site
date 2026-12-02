@@ -10,7 +10,7 @@ Va rilanciato ogni volta che cambia coffee.html.
 import html, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commodity_strings import COMMON, COCOA, WOOD
-from commodity_page_strings import OVR
+from commodity_page_strings import OVR, SRC_TPL, COUNTRY
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(SITE, "tools")
@@ -121,12 +121,31 @@ SCRIPT = """<script>
 </script>
 </body>"""
 
+
+def examples_js(key):
+    """Appezzamenti reali di esempio (tools/examples/<key>.json, scelti e verificati da tools/pick_examples.py)."""
+    f = os.path.join(TOOLS, "examples", key + ".json")
+    if not os.path.exists(f):
+        return None
+    d = json.load(open(f, encoding="utf-8"))
+    by = {p["id"]: p for p in d["plots"]}
+    hero = [{"id": i, "v": by[i]["verdict"], "r": [[y, x] for x, y in by[i]["geometry"]["coordinates"][0]]} for i in d["hero"]]
+    ex = ["{id:%s, c:%s, lat:'%s', lng:'%s', a:'%s', geom:%s}" % (json.dumps(i), json.dumps(d["country"]), by[i]["lat"], by[i]["lng"],
+          by[i]["area_ha"], json.dumps(by[i]["geometry"], separators=(",", ":"))) for i in d["example"]]
+    return d, json.dumps(hero, separators=(",", ":")), "  var EXAMPLE = [\n    " + ",\n    ".join(ex) + "\n  ];"
+
+
 base = open(SRC, encoding="utf-8").read()
 api = re.search(r'var API_URL = "([^"]+)"', base).group(1)
 meta_out = {}
 for key, S in (("cocoa", COCOA), ("wood", WOOD)):
     page = key + ".html"
-    O = OVR[key]
+    O = {l: dict(v) for l, v in OVR[key].items()}
+    exj0 = examples_js(key)
+    if exj0:   # didascalia con il paese e la fonte degli appezzamenti reali
+        ctry = exj0[0]["country"]
+        for l in LANGS:
+            O[l]["hero_src"] = SRC_TPL[key][l].format(country=COUNTRY.get(ctry, {}).get(l, ctry))
     s = base
     s = rep(s, '<html lang="en" data-commodity="coffee">', '<html lang="en" data-commodity="%s">' % key)
     # titolo e descrizione (inglese; le altre lingue da commodity_meta.json)
@@ -166,6 +185,13 @@ for key, S in (("cocoa", COCOA), ("wood", WOOD)):
 
     s = replace_literal(s, "var T = {", fix_T)
     s = replace_literal(s, "var QA={", fix_QA)
+    # appezzamenti reali di esempio per questa materia prima (mappa in alto e «Carica esempio»)
+    exj = examples_js(key)
+    if exj:
+        d, hero_js, ex_js = exj
+        s, n1 = re.subn(r"  var HERO=\[.*?\];\n", lambda m: "  var HERO=" + hero_js + ";\n", s, count=1, flags=re.S)
+        s, n2 = re.subn(r"  var EXAMPLE = \[.*?\n  \];", lambda m: ex_js, s, count=1, flags=re.S)
+        assert n1 == 1 and n2 == 1, "HERO/EXAMPLE non trovati"
     # nessun testo «roaster/torrefazione» deve restare nelle parti cambiate
     open(os.path.join(SITE, page), "w", encoding="utf-8").write(s)
     meta_out[page] = {l: S[l]["meta"] for l in LANGS if l != "en"}
