@@ -220,3 +220,24 @@
     return feats.map(featureToPlot).filter(Boolean);
   };
 })();
+
+/* «Cosa fare adesso» per gli appezzamenti a rischio (dati next_steps del motore) */
+(function () {
+  var GP = window.GP; if (!GP) return;
+  var NSL = {en:{copy:"Copy text",copied:"Copied",mail:"Open in email",ml:"Language"},de:{copy:"Text kopieren",copied:"Kopiert",mail:"In E-Mail öffnen",ml:"Sprache"},it:{copy:"Copia il testo",copied:"Copiato",mail:"Apri nell'email",ml:"Lingua"},fr:{copy:"Copier le texte",copied:"Copié",mail:"Ouvrir dans l'e-mail",ml:"Langue"},es:{copy:"Copiar el texto",copied:"Copiado",mail:"Abrir en el correo",ml:"Idioma"},pl:{copy:"Kopiuj tekst",copied:"Skopiowano",mail:"Otwórz w e-mailu",ml:"Język"}};
+  var MLN = {en:"English",es:"Español",pt:"Português",de:"Deutsch",it:"Italiano",fr:"Français",pl:"Polski"};
+  GP.nsHtml = function (ns, id) {
+    if (!ns || !ns.steps) return "";
+    var esc = GP.esc, N = NSL[GP.lang] || NSL.en, keys = Object.keys(ns.messages || {});
+    var fill = function (x) { return String(x).split("{plot}").join(id || ""); }, first = keys.indexOf(GP.lang) >= 0 ? GP.lang : keys[0];
+    return '<details class="gp-ns" open><summary>' + esc(ns.title) + '</summary><ol>' + ns.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+      (keys.length ? '<div class="nsmsg"><b>' + esc(ns.message_title) + '</b> <select class="nsl" aria-label="' + esc(N.ml) + '">' + keys.map(function (k) { return '<option value="' + k + '"' + (k === first ? ' selected' : '') + '>' + MLN[k] + '</option>'; }).join('') + '</select>' +
+        keys.map(function (k) { var m = ns.messages[k]; return '<div class="nsm" data-l="' + k + '"' + (k === first ? '' : ' hidden') + '><p class="nss">' + esc(fill(m.subject)) + '</p><pre>' + esc(fill(m.body)) + '</pre>' +
+          '<button type="button" class="btn ghost sm nscopy">' + esc(N.copy) + '</button> <a class="btn ghost sm" href="mailto:?subject=' + encodeURIComponent(fill(m.subject)) + '&body=' + encodeURIComponent(fill(m.body)) + '">' + esc(N.mail) + '</a></div>'; }).join('') + '</div>' : '') +
+      '<p class="nsn">' + esc(ns.note) + '</p></details>';
+  };
+  document.addEventListener('change', function (e) { if (!e.target.classList || !e.target.classList.contains('nsl') || !e.target.closest('.gp-ns')) return;
+    e.target.closest('.nsmsg').querySelectorAll('.nsm').forEach(function (d) { d.hidden = d.getAttribute('data-l') !== e.target.value; }); });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.gp-ns .nscopy'); if (!b) return; var d = b.closest('.nsm');
+    try { navigator.clipboard.writeText(d.querySelector('.nss').textContent + "\n\n" + d.querySelector('pre').textContent).then(function () { b.textContent = (NSL[GP.lang] || NSL.en).copied; }); } catch (err) {} });
+})();

@@ -690,7 +690,8 @@ GP.strings = {
         var h=await GP.api("/plots/"+id+"/history"); var c=h.checks[0];
         if(!c){ box.textContent=GP.vtext(null); return; }
         var r=c.result||{}, warns=(r.issues||[]).filter(function(i){return i.level==="avviso";}).map(function(i){return i.msg;});
-        box.innerHTML='<ul class="reasons">'+(r.reasons||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+warns.map(function(x){return '<li class="w">⚠ '+esc(x)+'</li>';}).join("")+'</ul>';
+        var pl=state.plots.find(function(x){return x.id===id;});
+        box.innerHTML='<ul class="reasons">'+(r.reasons||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+warns.map(function(x){return '<li class="w">⚠ '+esc(x)+'</li>';}).join("")+'</ul>'+GP.nsHtml(r.next_steps,pl&&pl.ref);
       }
     }catch(err){ note("msg","err",err.message); }
   });

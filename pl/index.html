@@ -166,6 +166,14 @@
   .resrow .det{grid-column:1/-1;font-size:.76rem;color:var(--ink-soft);border-top:1px dashed var(--line);margin-top:.35rem;padding-top:.35rem;}
   .resrow .det ul{margin:.2rem 0 0;padding-left:1.1rem;}
   .resrow .det li{margin:.1rem 0;}
+  .resrow .det .ns{margin-top:.5rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;color:var(--ink);font-size:.8rem}
+  .resrow .det .ns summary{font-weight:600;cursor:pointer;color:var(--ink)}
+  .resrow .det .ns ol{margin:.35rem 0 .4rem;padding-left:1.2rem}.resrow .det .ns li{margin:.25rem 0}
+  .resrow .det .nsmsg{border-top:1px dashed var(--line);padding-top:.45rem;margin-top:.3rem}
+  .resrow .det .nsmsg select{font:inherit;font-size:.75rem;padding:.1rem .3rem;border-radius:6px;border:1px solid var(--line);margin-left:.3rem}
+  .resrow .det .nss{font-weight:600;margin:.4rem 0 .2rem}
+  .resrow .det .nsm pre{white-space:pre-wrap;font-family:inherit;font-size:.78rem;background:var(--ground);border-radius:6px;padding:.5rem;margin:0 0 .4rem;max-height:260px;overflow:auto}
+  .resrow .det .nsn{color:var(--ink-soft);font-size:.72rem;margin:.4rem 0 0}
   .resrow .det li.warn{color:var(--warn);}
   .chip{display:inline-block;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.6rem;font-weight:600;text-transform:none;letter-spacing:.03em;padding:.12rem .38rem;border-radius:4px;margin-right:.3rem;background:var(--surface-2);color:var(--ink-soft);}
   .chip.c-alta{background:var(--good-soft);color:var(--good);} .chip.c-media{background:var(--warn-soft);color:var(--warn);} .chip.c-bassa{background:var(--bad-soft);color:var(--bad);}
@@ -616,6 +624,21 @@
     es:{miss:"Faltan datos",high:"Riesgo elevado",low:"Sin problemas (verificación pendiente)",ok:"Sin pérdida forestal detectada",risk:"En riesgo — revisar",nofor:"Sin bosque (sin problemas)",pending:"Verificación satelital pendiente",std:"Origen de riesgo estándar · verificación pendiente",lowc:"Origen de bajo riesgo · verificación pendiente",highc:"Origen de alto riesgo",conf:{alta:"confianza alta",media:"confianza media",bassa:"confianza baja"},crisk:{alto:"país de alto riesgo",standard:"país de riesgo estándar",basso:"país de bajo riesgo"}},
     pl:{miss:"Brak danych",high:"Podwyższone ryzyko",low:"Bez zastrzeżeń (weryfikacja w toku)",ok:"Nie wykryto utraty lasu",risk:"Ryzyko — do weryfikacji",nofor:"Brak lasu (bez zastrzeżeń)",pending:"Weryfikacja satelitarna w toku",std:"Pochodzenie o standardowym ryzyku · weryfikacja w toku",lowc:"Pochodzenie o niskim ryzyku · weryfikacja w toku",highc:"Pochodzenie o wysokim ryzyku",conf:{alta:"wysoka pewność",media:"średnia pewność",bassa:"niska pewność"},crisk:{alto:"kraj wysokiego ryzyka",standard:"kraj standardowego ryzyka",basso:"kraj niskiego ryzyka"}}
   };
+  var NSL={en:{copy:"Copy text",copied:"Copied",mail:"Open in email",ml:"Language"},de:{copy:"Text kopieren",copied:"Kopiert",mail:"In E-Mail öffnen",ml:"Sprache"},it:{copy:"Copia il testo",copied:"Copiato",mail:"Apri nell'email",ml:"Lingua"},fr:{copy:"Copier le texte",copied:"Copié",mail:"Ouvrir dans l'e-mail",ml:"Langue"},es:{copy:"Copiar el texto",copied:"Copiado",mail:"Abrir en el correo",ml:"Idioma"},pl:{copy:"Kopiuj tekst",copied:"Skopiowano",mail:"Otwórz w e-mailu",ml:"Język"}};
+  var MLN={en:"English",es:"Español",pt:"Português",de:"Deutsch",it:"Italiano",fr:"Français",pl:"Polski"};
+  function nsHtml(ns,id){
+    var N=NSL[lang]||NSL.en, keys=Object.keys(ns.messages||{}), fill=function(x){ return String(x).split("{plot}").join(id||""); };
+    var first=keys.indexOf(lang)>=0?lang:keys[0];
+    return '<details class="ns" open><summary>'+esc(ns.title)+'</summary><ol>'+ns.steps.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol>'+
+      (keys.length?'<div class="nsmsg"><b>'+esc(ns.message_title)+'</b> <select class="nsl" aria-label="'+esc(N.ml)+'">'+keys.map(function(k){ return '<option value="'+k+'"'+(k===first?' selected':'')+'>'+MLN[k]+'</option>'; }).join('')+'</select>'+
+      keys.map(function(k){ var m=ns.messages[k]; return '<div class="nsm" data-l="'+k+'"'+(k===first?'':' hidden')+'><p class="nss">'+esc(fill(m.subject))+'</p><pre>'+esc(fill(m.body))+'</pre>'+
+        '<button type="button" class="btn ghost sm nscopy">'+esc(N.copy)+'</button> <a class="btn ghost sm" href="mailto:?subject='+encodeURIComponent(fill(m.subject))+'&body='+encodeURIComponent(fill(m.body))+'">'+esc(N.mail)+'</a></div>'; }).join('')+'</div>':'')+
+      '<p class="nsn">'+esc(ns.note)+'</p></details>'; }
+  document.addEventListener('change',function(e){ if(!e.target.classList||!e.target.classList.contains('nsl')) return; var box=e.target.closest('.nsmsg');
+    box.querySelectorAll('.nsm').forEach(function(d){ d.hidden=d.getAttribute('data-l')!==e.target.value; }); });
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.nscopy'); if(!b) return; var d=b.closest('.nsm');
+    var txt=d.querySelector('.nss').textContent+"\n\n"+d.querySelector('pre').textContent;
+    try{ navigator.clipboard.writeText(txt).then(function(){ b.textContent=(NSL[lang]||NSL.en).copied; }); }catch(err){} });
   var lang="en";
   var PH_C={en:"Country",de:"Land",fr:"Pays",it:"Paese",es:"País",pl:"Kraj"};
   function applyLang(){
@@ -740,13 +763,13 @@
         det='<div class="det">'+(r.conf?'<span class="chip c-'+esc(r.conf)+'">'+esc(L('conf')[r.conf]||r.conf)+'</span>':'')+
           (r.risk?'<span class="chip">'+esc(L('crisk')[r.risk]||r.risk)+'</span>':'')+
           '<ul>'+(r.reasons||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+
-          (r.warns||[]).map(function(x){return '<li class="warn">⚠ '+esc(x)+'</li>';}).join('')+'</ul></div>';
+          (r.warns||[]).map(function(x){return '<li class="warn">⚠ '+esc(x)+'</li>';}).join('')+'</ul>'+(r.ns?nsHtml(r.ns,r.id):'')+'</div>';
       }
       row.innerHTML='<span class="dot '+r.cls+'"></span>'+
         '<span><span class="id">'+esc(r.id||'—')+'</span> · <span class="or">'+esc(r.c||'—')+'</span></span>'+
         '<span class="tier '+r.cls+'">'+esc(r.label)+'</span>'+det;
       if(!isNaN(r.lat)&&!isNaN(r.lng)){ row.style.cursor='pointer'; row.title=r.id||'';
-        row.addEventListener('click',function(ev){ if(ev.target.closest('a,button,input')) return; try{
+        row.addEventListener('click',function(ev){ if(ev.target.closest('a,button,input,select,details')) return; try{
           var z=null; if(r.geom){ z=window.L.geoJSON(r.geom).getBounds(); }
           if(z) LMAP.fitBounds(z,{padding:[60,60],maxZoom:17}); else LMAP.setView([r.lat,r.lng],16);
           document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});
@@ -810,7 +833,7 @@
           var label = v==='A_RISCHIO'?L('risk'):v==='OK_NO_FOREST_2020'?L('nofor'):v==='OK'?L('ok'):L('pending');
           var warns=(r.issues||[]).filter(function(i){return i.level==='avviso';}).map(function(i){return i.msg;});
           return {id:p.id,c:p.c,lat:(r.lat!=null?r.lat:p.lat),lng:(r.lon!=null?r.lon:p.lng),geom:p.geom,cls:cls,label:label,
-                  conf:r.confidence,risk:r.country_risk||countryRisk(p.c),reasons:r.reasons,warns:warns};
+                  conf:r.confidence,risk:r.country_risk||countryRisk(p.c),reasons:r.reasons,warns:warns,ns:r.next_steps};
         }).concat(incomplete.map(function(p){return {id:p.id,c:p.c,lat:p.lat,lng:p.lng,cls:'miss',label:L('miss'),reasons:[{de:'Grundstücks-ID oder Koordinaten fehlen.',it:'Mancano codice dell\'appezzamento o coordinate.',fr:'Code de la parcelle ou coordonnées manquants.',es:'Faltan el código de la parcela o las coordenadas.',pl:'Brak kodu działki lub współrzędnych.'}[lang]||'Plot ID or coordinates missing.']};}));
         render(rows);
       }catch(err){ console.warn('[GroveProof] backend:',err); lastApi=null; render(offlineRows(plots)); }
