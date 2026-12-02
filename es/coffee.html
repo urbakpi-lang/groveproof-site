@@ -208,6 +208,25 @@
   .cmd{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.85rem;margin:1rem 0 0;color:var(--ink-faint)}
   .cmd a{border:1px solid var(--line-strong,#ccc);border-radius:999px;padding:.2rem .75rem;text-decoration:none;color:var(--ink)}
   .cmd a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  /* ===== look per materia prima (caffè, cacao, legno): stesso strumento, materiale diverso =====
+     il verde/rosso degli esiti non cambia: ha un significato (a posto / a rischio) */
+  body{overflow-x:hidden;}
+  :root[data-commodity="coffee"]{--accent:#6F3B22;--accent-soft:#F2E6DC;--accent-ink:#5A2F1B;--cm-bg:#F4EBE2;--cm-line:#E2CDBB;--cm-motif:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22 viewBox=%220 0 140 140%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22%3E%3Cg transform=%22rotate%28-30 40 40%29%22%3E%3Cellipse cx=%2240%22 cy=%2240%22 rx=%2217%22 ry=%2224%22/%3E%3Cpath d=%22M45 17 C33 30 47 50 35 63%22/%3E%3C/g%3E%3Cg transform=%22rotate%2825 104 102%29%22%3E%3Cellipse cx=%22104%22 cy=%22102%22 rx=%2215%22 ry=%2221%22/%3E%3Cpath d=%22M108 82 C98 94 110 110 100 122%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");--cm-size:140px 140px;}
+  :root[data-commodity="cocoa"]{--accent:#9A5418;--accent-soft:#F6E8D3;--accent-ink:#7D430F;--cm-bg:#F7EEDD;--cm-line:#EAD5AE;--cm-motif:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22170%22 viewBox=%220 0 170 170%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22%3E%3Cg transform=%22rotate%28-35 50 60%29%22%3E%3Cpath d=%22M50 18 C72 30 76 92 50 104 C24 92 28 30 50 18 Z%22/%3E%3Cpath d=%22M50 22 V100%22/%3E%3Cpath d=%22M40 28 C33 50 34 80 42 98%22/%3E%3Cpath d=%22M60 28 C67 50 66 80 58 98%22/%3E%3C/g%3E%3Cg transform=%22rotate%2840 128 128%29%22%3E%3Cpath d=%22M128 96 C144 104 146 150 128 158 C110 150 112 104 128 96 Z%22/%3E%3Cpath d=%22M128 100 V154%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");--cm-size:170px 170px;}
+  :root[data-commodity="wood"]{--accent:#7A5530;--accent-soft:#EFE6D8;--accent-ink:#5E4123;--cm-bg:#F1EBE1;--cm-line:#DDD0BA;--cm-motif:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22 viewBox=%220 0 260 260%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22%3E%3Cellipse cx=%22130%22 cy=%22130%22 rx=%22118%22 ry=%22106%22/%3E%3Cellipse cx=%22127%22 cy=%22132%22 rx=%2296%22 ry=%2285%22/%3E%3Cellipse cx=%22125%22 cy=%22134%22 rx=%2276%22 ry=%2266%22/%3E%3Cellipse cx=%22123%22 cy=%22135%22 rx=%2257%22 ry=%2249%22/%3E%3Cellipse cx=%22121%22 cy=%22136%22 rx=%2239%22 ry=%2233%22/%3E%3Cellipse cx=%22120%22 cy=%22137%22 rx=%2222%22 ry=%2218%22/%3E%3Cellipse cx=%22119%22 cy=%22137%22 rx=%228%22 ry=%227%22/%3E%3C/g%3E%3C/svg%3E");--cm-size:260px 260px;}
+  @media (prefers-color-scheme: dark){
+    :root[data-commodity="coffee"]:not([data-theme="light"]){--accent:#D79A73;--accent-soft:#2A1C14;--accent-ink:#E8B591;--cm-bg:#1C1511;--cm-line:#33241B;}
+    :root[data-commodity="cocoa"]:not([data-theme="light"]){--accent:#E3A54F;--accent-soft:#2C2012;--accent-ink:#F0BE74;--cm-bg:#1D1710;--cm-line:#352817;}
+    :root[data-commodity="wood"]:not([data-theme="light"]){--accent:#CFA170;--accent-soft:#2A2216;--accent-ink:#DDB68B;--cm-bg:#1A1813;--cm-line:#302A1F;}
+  }
+  :root[data-theme="dark"][data-commodity="coffee"]{--accent:#D79A73;--accent-soft:#2A1C14;--accent-ink:#E8B591;--cm-bg:#1C1511;--cm-line:#33241B;}
+  :root[data-theme="dark"][data-commodity="cocoa"]{--accent:#E3A54F;--accent-soft:#2C2012;--accent-ink:#F0BE74;--cm-bg:#1D1710;--cm-line:#352817;}
+  :root[data-theme="dark"][data-commodity="wood"]{--accent:#CFA170;--accent-soft:#2A2216;--accent-ink:#DDB68B;--cm-bg:#1A1813;--cm-line:#302A1F;}
+  .hero{position:relative;isolation:isolate;}
+  .hero::before,.hero::after{content:"";position:absolute;top:-1.4rem;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;pointer-events:none;}
+  .hero::before{background:var(--cm-bg,transparent);}
+  .hero::after{background:var(--cm-line,transparent);-webkit-mask:var(--cm-motif) repeat 0 0/var(--cm-size);mask:var(--cm-motif) repeat 0 0/var(--cm-size);opacity:.5;}
+  .cmd{position:relative;z-index:1;}
 </style>
 <meta content="es_ES" property="og:locale"></head>
 <body>
