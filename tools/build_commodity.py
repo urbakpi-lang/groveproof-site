@@ -11,6 +11,14 @@ import html, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commodity_strings import COMMON, COCOA, WOOD
 from commodity_page_strings import OVR, SRC_TPL, COUNTRY
+import legal_texts as LT  # testi rivisti dopo la revisione legale del 02/12/2026
+for _l in LT.L6:
+    COCOA[_l]['dates'] = LT.COCOA_DATES[_l]
+    COCOA[_l]['req'][0] = LT.COCOA_REQ0[_l]; COCOA[_l]['req'][3] = LT.COCOA_REQ3[_l]; COCOA[_l]['req'][4] = LT.COCOA_REQ4[_l]
+    WOOD[_l]['req'][0] = LT.WOOD_REQ0[_l]; WOOD[_l]['req'][3] = LT.WOOD_REQ3[_l]
+    WOOD[_l]['dates'][1] = LT.WOOD_DATES1[_l]
+    WOOD[_l]['faq'] = [list(q) for q in WOOD[_l]['faq']]; WOOD[_l]['faq'][0][1] = LT.WOOD_FAQ0[_l]
+    OVR['wood'][_l]['f1'] = LT.WOOD_F1[_l]
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(SITE, "tools")

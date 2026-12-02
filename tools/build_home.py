@@ -7,6 +7,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from home_strings import HOME
 from dates_strings import DATES
 for _l in HOME: HOME[_l].update(DATES[_l])
+import legal_texts as LT  # testi rivisti dopo la revisione legale del 02/12/2026
+for _l in HOME:
+    for _k, _v in LT.DATES.items(): HOME[_l][_k] = _v[_l]
+    for _k in ('coffee_d', 'cocoa_d', 'eu_p', 'cond', 'who', 'f4', 'note'): HOME[_l][_k] = LT.HOME[_k][_l]
+    HOME[_l]['faq'] = [list(q) for q in HOME[_l]['faq']]; HOME[_l]['faq'][2][1] = LT.HOME['faq2'][_l]
 
 
 ART = {
