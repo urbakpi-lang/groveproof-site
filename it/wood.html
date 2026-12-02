@@ -135,7 +135,6 @@
   .leaflet-popup-content{font-size:.82rem;line-height:1.4;}
   .leaflet-tooltip.plot-label{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;font-weight:600;color:#15211B;background:rgba(255,255,255,.92);border:1px solid #C7B9A1;border-radius:4px;padding:1px 5px;box-shadow:none;}
   .leaflet-tooltip.plot-label::before{display:none;}
-  .gp-far .leaflet-tooltip.plot-label{display:none;}
   .reslist{display:flex;flex-direction:column;gap:.5rem;}
   .resrow{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:center;background:var(--ground);border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;}
   .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--grey);}
@@ -711,13 +710,19 @@
       if(LLAYER) LLAYER.eachLayer(function(l){ if(l.getBounds){ try{ bb.extend(l.getBounds()); }catch(e){} } });
       LMAP.fitBounds(bb,{padding:[40,40],maxZoom:16});
       // codice accanto a ogni pallino; si nasconde solo quando i pallini sono così vicini che le etichette si coprirebbero
+      // codice accanto a ogni pallino; si nasconde solo l'etichetta che si sovrapporrebbe a un'altra già mostrata
       var lab=function(){ var ms=[]; if(LLAYER) LLAYER.eachLayer(function(l){ if(l.getTooltip&&l.getTooltip()&&l.getLatLng) ms.push(l); });
-        var px=ms.map(function(l){ return LMAP.latLngToContainerPoint(l.getLatLng()); }), crowded=0;
-        for(var i=0;i<px.length;i++){ for(var j=i+1;j<px.length;j++){ if(Math.abs(px[i].x-px[j].x)<70&&Math.abs(px[i].y-px[j].y)<18){ crowded++; } } }
-        LMAP.getContainer().classList.toggle('gp-far', ms.length>40 || crowded>Math.max(2,ms.length/4)); };
-      LMAP.off('zoomend',LMAP._gpLab||lab); LMAP._gpLab=lab; LMAP.on('zoomend',lab); lab();
+        var sz=LMAP.getSize(); if(!sz.x||!sz.y) return;
+        var boxes=[];
+        ms.forEach(function(l){ var t=l.getTooltip(), el=t&&t.getElement&&t.getElement(); if(!el) return;
+          var p=LMAP.latLngToContainerPoint(l.getLatLng()), w=Math.max(40,el.offsetWidth||60), h=18;
+          var left=(t.options.direction==='left')?p.x-12-w:p.x+12, box={x1:left,x2:left+w,y1:p.y-h/2,y2:p.y+h/2};
+          var hit=ms.length>60||boxes.some(function(o){ return box.x1<o.x2&&box.x2>o.x1&&box.y1<o.y2&&box.y2>o.y1; });
+          el.style.visibility=hit?'hidden':''; if(!hit) boxes.push(box); });
+      };
+      if(LMAP._gpLab){ LMAP.off('zoomend moveend resize',LMAP._gpLab); } LMAP._gpLab=lab; LMAP.on('zoomend moveend resize',lab); lab();
     }catch(e){ console.warn('[EUDRzy] fit:',e); } }
-    setTimeout(function(){ if(LMAP) LMAP.invalidateSize(); },140);
+    setTimeout(function(){ if(LMAP){ LMAP.invalidateSize(); if(LMAP._gpLab) LMAP._gpLab(); } },140);
     document.getElementById('results').scrollIntoView({behavior:'smooth',block:'nearest'});
   }
 
