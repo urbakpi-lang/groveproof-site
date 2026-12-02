@@ -102,8 +102,8 @@
     pl: { check: "Bezpłatna weryfikacja", geo: "Walidator GeoJSON", pricing: "Za darmo i kontakt", importers: "Dla importerów", app: "Moje konto", impressum: "Nota prawna", privacy: "Prywatność", terms: "Regulamin", method: "Metodologia" }
   };
   // il nome non va mai da solo: sempre con la frase che spiega cosa fa
-  var TAG = { en: "EUDR made easy — coffee, cocoa, wood", de: "EUDR einfach gemacht: Kaffee, Kakao, Holz", it: "l'EUDR resa facile: caffè, cacao, legno",
-    fr: "l'EUDR en toute simplicité : café, cacao, bois", es: "el EUDR, fácil: café, cacao, madera", pl: "EUDR w prosty sposób: kawa, kakao, drewno" };
+  var TAG = { en: "Easy EUDR check: coffee, cocoa, wood", de: "EUDR-Prüfung leicht gemacht: Kaffee, Kakao, Holz", it: "Verifica EUDR facile: caffè, cacao, legno",
+    fr: "Vérification EUDR facile : café, cacao, bois", es: "Verificación EUDR fácil: café, cacao, madera", pl: "Łatwa weryfikacja EUDR: kawa, kakao, drewno" };
   // regola fissa: servizio privato, nessun legame con la Commissione europea (piè di pagina e PDF)
   var PRIV = { en: "Private service, not affiliated with the European Commission.", de: "Privater Dienst, nicht mit der Europäischen Kommission verbunden.",
     it: "Servizio privato, non collegato alla Commissione europea.", fr: "Service privé, sans lien avec la Commission européenne.",
