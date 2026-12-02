@@ -1,4 +1,4 @@
-/* GroveProof — validatore e convertitore GeoJSON per il sistema informativo EUDR (TRACES).
+/* EUDRzy — validatore e convertitore GeoJSON per il sistema informativo EUDR (TRACES).
    Tutto avviene nel browser: il file non viene mai inviato a un server.
    Regole: "EUDR GeoJSON File Description" della Commissione europea (agg. 17/08/2026) e
    "API and UI Validation Rules" del sistema EUDR. */

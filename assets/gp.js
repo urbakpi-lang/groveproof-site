@@ -1,4 +1,4 @@
-/* GroveProof — script comune: lingua, chiamate al motore, sessione, menu, mappa, lettura file. */
+/* EUDRzy — script comune: lingua, chiamate al motore, sessione, menu, mappa, lettura file. */
 (function () {
   var GP = window.GP = {};
   GP.API = "https://geo-engine-eu.onrender.com";
@@ -102,8 +102,13 @@
     pl: { check: "Bezpłatna weryfikacja", geo: "Walidator GeoJSON", pricing: "Za darmo i kontakt", importers: "Dla importerów", app: "Moje konto", impressum: "Nota prawna", privacy: "Prywatność", terms: "Regulamin", method: "Metodologia" }
   };
   // il nome non va mai da solo: sempre con la frase che spiega cosa fa
-  var TAG = { en: "EUDR deforestation check for coffee", de: "EUDR-Entwaldungscheck für Kaffee", it: "Verifica EUDR per il caffè",
-    fr: "Vérification EUDR du café", es: "Verificación EUDR del café", pl: "Weryfikacja EUDR kawy" };
+  var TAG = { en: "EUDR made easy — coffee, cocoa, wood", de: "EUDR einfach gemacht: Kaffee, Kakao, Holz", it: "l'EUDR resa facile: caffè, cacao, legno",
+    fr: "l'EUDR en toute simplicité : café, cacao, bois", es: "el EUDR, fácil: café, cacao, madera", pl: "EUDR w prosty sposób: kawa, kakao, drewno" };
+  // regola fissa: servizio privato, nessun legame con la Commissione europea (piè di pagina e PDF)
+  var PRIV = { en: "Private service, not affiliated with the European Commission.", de: "Privater Dienst, nicht mit der Europäischen Kommission verbunden.",
+    it: "Servizio privato, non collegato alla Commissione europea.", fr: "Service privé, sans lien avec la Commission européenne.",
+    es: "Servicio privado, sin vínculo con la Comisión Europea.", pl: "Usługa prywatna, niezwiązana z Komisją Europejską." };
+  GP.priv = function () { return PRIV[GP.lang] || PRIV.en; };
   var LANGNAME = { en: "EN · English", de: "DE · Deutsch", fr: "FR · Français", it: "IT · Italiano", es: "ES · Español", pl: "PL · Polski" };
   GP.tagline = function () { return TAG[GP.lang] || TAG.en; };
   var DISC = {
@@ -117,13 +122,13 @@
   GP.disclaimer = function () { return DISC[GP.lang] || DISC.en; };
   GP.nav = function () {
     var n = NAV[GP.lang] || NAV.en, el = document.getElementById("gpnav"), ft = document.getElementById("gpfoot");
-    if (el) el.innerHTML = '<div class="in"><a class="logo" href="' + GP.url("index.html") + '">' + LEAF + '<span class="nm">GroveProof<small class="tg">' + GP.tagline() + '</small></span></a>' +
+    if (el) el.innerHTML = '<div class="in"><a class="logo" href="' + GP.url("index.html") + '">' + LEAF + '<span class="nm">EUDRzy<small class="tg">' + GP.tagline() + '</small></span></a>' +
       '<a class="l" href="' + GP.url("index.html#tool") + '">' + n.check + '</a><a class="l" href="' + GP.url("pricing.html") + '">' + n.pricing + '</a>' +
       '<a class="l" href="' + GP.url("geojson-validator.html") + '">' + n.geo + '</a>' + '<a class="l" href="' + GP.url("importers.html") + '">' + n.importers + '</a><a class="btn sm" href="/app.html">' + n.app + '</a>' +
       '<select class="langsel" aria-label="Language">' + GP.LANGS.map(function (l) { return '<option value="' + l + '">' + LANGNAME[l] + '</option>'; }).join("") + '</select></div>';
-    if (ft) ft.innerHTML = '<div class="wrap">© GroveProof · <a href="/impressum.html">' + n.impressum + '</a><a href="/privacy.html">' + n.privacy +
+    if (ft) ft.innerHTML = '<div class="wrap">© EUDRzy · <a href="/impressum.html">' + n.impressum + '</a><a href="/privacy.html">' + n.privacy +
       '</a><a href="/terms.html">' + n.terms + '</a><a href="' + GP.url("method.html") + '">' + n.method + '</a>' +
-      (GP.lang === "de" ? '<a href="/eudr-kaffee-roesterei.html">EUDR-Leitfaden</a>' : '<a href="/eudr-coffee-roasters.html">' + ({ it: "Guida EUDR", fr: "Guide EUDR", es: "Guía EUDR", pl: "Przewodnik EUDR" }[GP.lang] || "EUDR guide") + '</a>') + '<div style="margin-top:.4rem">GroveProof — ' + GP.tagline() + ' · <a href="mailto:info@groveproof.com">info@groveproof.com</a></div></div>';
+      (GP.lang === "de" ? '<a href="/eudr-kaffee-roesterei.html">EUDR-Leitfaden</a>' : '<a href="/eudr-coffee-roasters.html">' + ({ it: "Guida EUDR", fr: "Guide EUDR", es: "Guía EUDR", pl: "Przewodnik EUDR" }[GP.lang] || "EUDR guide") + '</a>') + '<div style="margin-top:.4rem">EUDRzy — ' + GP.tagline() + ' · <a href="mailto:info@eudrzy.com">info@eudrzy.com</a></div><div class="priv" style="margin-top:.3rem">' + GP.priv() + '</div></div>';
     document.querySelectorAll(".langsel").forEach(function (x) { x.value = GP.lang; x.onchange = function () { GP.setLang(x.value); GP.nav(); }; });
   };
 

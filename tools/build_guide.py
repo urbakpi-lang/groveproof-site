@@ -37,7 +37,7 @@ EX='''{
 }'''
 L={
 "de":dict(file="geojson-traces-anleitung.html",alt="geojson-traces-guide.html",lang="de",loc="de_DE",
- title="GeoJSON für TRACES erstellen: Anleitung für Kaffee (EUDR) — GroveProof",
+ title="GeoJSON für TRACES erstellen: Anleitung für Kaffee (EUDR) — EUDRzy",
  desc="Schritt für Schritt zur gültigen GeoJSON-Datei für das EUDR-Informationssystem (TRACES): Punkte oder Polygone, Google Earth, QGIS oder CSV, Pflichtfelder, häufige Fehler und kostenlose Prüfung.",
  ogt="GeoJSON für TRACES erstellen: Anleitung für Kaffee",ogd="Punkte oder Polygone, Pflichtfelder, häufige Fehler – und eine kostenlose Prüfung vor dem Upload.",
  meta='Anleitung · Stand: 1. Dezember 2026 · <a href="geojson-traces-guide.html" hreflang="en">English</a>',
@@ -77,9 +77,9 @@ L={
  srcs=[("Europäische Kommission: EUDR GeoJSON File Description (TRACES)","https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html"),
        ("Verordnung (EU) 2023/1115, Art. 2 Nr. 28 (Geolokalisierung)","https://eur-lex.europa.eu/eli/reg/2023/1115/oj"),
        ("Verordnung (EU) 2025/2650 (Änderung)","https://eur-lex.europa.eu/eli/reg/2025/2650/oj")],
- note="Stand: 1. Dezember 2026. Keine Rechtsberatung. Fragen oder Korrekturen: <a href=\"mailto:info@groveproof.com\">info@groveproof.com</a>"),
+ note="Stand: 1. Dezember 2026. Keine Rechtsberatung. Fragen oder Korrekturen: <a href=\"mailto:info@eudrzy.com\">info@eudrzy.com</a>"),
 "en":dict(file="geojson-traces-guide.html",alt="geojson-traces-anleitung.html",lang="en",loc="en_GB",
- title="How to create a GeoJSON file for TRACES: guide for coffee (EUDR) — GroveProof",
+ title="How to create a GeoJSON file for TRACES: guide for coffee (EUDR) — EUDRzy",
  desc="Step by step to a valid GeoJSON file for the EUDR information system (TRACES): points or polygons, Google Earth, QGIS or CSV, required properties, common errors and a free check.",
  ogt="How to create a GeoJSON file for TRACES: guide for coffee",ogd="Points or polygons, required properties, common errors – and a free check before upload.",
  meta='Guide · Updated 1 December 2026 · <a href="geojson-traces-anleitung.html" hreflang="de">Deutsch</a>',
@@ -119,12 +119,12 @@ L={
  srcs=[("European Commission: EUDR GeoJSON File Description (TRACES)","https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html"),
        ("Regulation (EU) 2023/1115, Art. 2(28) (geolocation)","https://eur-lex.europa.eu/eli/reg/2023/1115/oj"),
        ("Regulation (EU) 2025/2650 (amendment)","https://eur-lex.europa.eu/eli/reg/2025/2650/oj")],
- note="Updated 1 December 2026. Not legal advice. Questions or corrections: <a href=\"mailto:info@groveproof.com\">info@groveproof.com</a>"),
+ note="Updated 1 December 2026. Not legal advice. Questions or corrections: <a href=\"mailto:info@eudrzy.com\">info@eudrzy.com</a>"),
 }
 import html as H
 for k,d in L.items():
     faqld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in d["faq"]]}
-    art={"@context":"https://schema.org","@type":"Article","headline":d["h1"],"inLanguage":d["lang"],"dateModified":"2026-12-01","author":{"@type":"Organization","name":"GroveProof-Team","url":"https://groveproof.com/method.html"},"publisher":{"@type":"Organization","name":"GroveProof"}}
+    art={"@context":"https://schema.org","@type":"Article","headline":d["h1"],"inLanguage":d["lang"],"dateModified":"2026-12-01","author":{"@type":"Organization","name":"EUDRzy-Team","url":"https://eudrzy.com/method.html"},"publisher":{"@type":"Organization","name":"EUDRzy"}}
     de=d["lang"]=="de"; dfile=L["de"]["file"]; efile=L["en"]["file"]
     page=f'''<!DOCTYPE html>
 <html lang="{d['lang']}">
@@ -133,20 +133,20 @@ for k,d in L.items():
 <title>{d['title']}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{H.escape(d['desc'])}">
-<link rel="canonical" href="https://groveproof.com/{d['file']}">
-<link rel="alternate" hreflang="de" href="https://groveproof.com/{dfile}">
-<link rel="alternate" hreflang="en" href="https://groveproof.com/{efile}">
-<link rel="alternate" hreflang="x-default" href="https://groveproof.com/{efile}">
+<link rel="canonical" href="https://eudrzy.com/{d['file']}">
+<link rel="alternate" hreflang="de" href="https://eudrzy.com/{dfile}">
+<link rel="alternate" hreflang="en" href="https://eudrzy.com/{efile}">
+<link rel="alternate" hreflang="x-default" href="https://eudrzy.com/{efile}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#2E7D52">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="GroveProof">
+<meta property="og:site_name" content="EUDRzy">
 <meta property="og:title" content="{H.escape(d['ogt'])}">
 <meta property="og:description" content="{H.escape(d['ogd'])}">
-<meta property="og:url" content="https://groveproof.com/{d['file']}">
-<meta property="og:image" content="https://groveproof.com/assets/og-2026-12.jpg">
+<meta property="og:url" content="https://eudrzy.com/{d['file']}">
+<meta property="og:image" content="https://eudrzy.com/assets/og-2026-12.jpg">
 <meta property="og:locale" content="{d['loc']}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts/fonts.css">

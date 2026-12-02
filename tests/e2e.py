@@ -1,5 +1,5 @@
 """
-Test end-to-end di GroveProof in un browser vero (Chromium/Chrome headless).
+Test end-to-end di EUDRzy in un browser vero (Chromium/Chrome headless).
 
 Controlla che:
 - nessuna pagina lanci errori JavaScript;
@@ -10,7 +10,7 @@ Controlla che:
 
 Uso:
   python3 tests/e2e.py --base http://localhost:8765     # copia locale (python3 -m http.server 8765)
-  python3 tests/e2e.py --base https://groveproof.com     # sito online
+  python3 tests/e2e.py --base https://eudrzy.com     # sito online
 Opzioni: --chrome /usr/bin/google-chrome (se non si usa il Chromium di Playwright), --no-api (salta la verifica col motore)
 Esce con codice 1 se un controllo fallisce.
 """

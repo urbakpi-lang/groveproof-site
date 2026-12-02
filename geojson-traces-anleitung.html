@@ -2,23 +2,23 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>GeoJSON für TRACES erstellen: Anleitung für Kaffee (EUDR) — GroveProof</title>
+<title>GeoJSON für TRACES erstellen: Anleitung für Kaffee (EUDR) — EUDRzy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Schritt für Schritt zur gültigen GeoJSON-Datei für das EUDR-Informationssystem (TRACES): Punkte oder Polygone, Google Earth, QGIS oder CSV, Pflichtfelder, häufige Fehler und kostenlose Prüfung.">
-<link rel="canonical" href="https://groveproof.com/geojson-traces-anleitung.html">
-<link rel="alternate" hreflang="de" href="https://groveproof.com/geojson-traces-anleitung.html">
-<link rel="alternate" hreflang="en" href="https://groveproof.com/geojson-traces-guide.html">
-<link rel="alternate" hreflang="x-default" href="https://groveproof.com/geojson-traces-guide.html">
+<link rel="canonical" href="https://eudrzy.com/geojson-traces-anleitung.html">
+<link rel="alternate" hreflang="de" href="https://eudrzy.com/geojson-traces-anleitung.html">
+<link rel="alternate" hreflang="en" href="https://eudrzy.com/geojson-traces-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://eudrzy.com/geojson-traces-guide.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#2E7D52">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="GroveProof">
+<meta property="og:site_name" content="EUDRzy">
 <meta property="og:title" content="GeoJSON für TRACES erstellen: Anleitung für Kaffee">
 <meta property="og:description" content="Punkte oder Polygone, Pflichtfelder, häufige Fehler – und eine kostenlose Prüfung vor dem Upload.">
-<meta property="og:url" content="https://groveproof.com/geojson-traces-anleitung.html">
-<meta property="og:image" content="https://groveproof.com/assets/og-2026-12.jpg">
+<meta property="og:url" content="https://eudrzy.com/geojson-traces-anleitung.html">
+<meta property="og:image" content="https://eudrzy.com/assets/og-2026-12.jpg">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -41,7 +41,7 @@
 .guide table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}.guide th,.guide td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem .4rem;vertical-align:top}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GeoJSON für TRACES erstellen: Schritt für Schritt", "inLanguage": "de", "dateModified": "2026-12-01", "author": {"@type": "Organization", "name": "GroveProof-Team", "url": "https://groveproof.com/method.html"}, "publisher": {"@type": "Organization", "name": "GroveProof"}}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GeoJSON für TRACES erstellen: Schritt für Schritt", "inLanguage": "de", "dateModified": "2026-12-01", "author": {"@type": "Organization", "name": "EUDRzy-Team", "url": "https://eudrzy.com/method.html"}, "publisher": {"@type": "Organization", "name": "EUDRzy"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Reicht ein Punkt für ein Grundstück unter 4 Hektar?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Für Grundstücke bis 4 Hektar genügt ein einzelner Punkt. Fehlt Area, nimmt TRACES 4 Hektar an."}}, {"@type": "Question", "name": "Kann ich eine Excel-Tabelle hochladen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, TRACES nimmt GeoJSON. Eine Tabelle mit Punkten können Sie als CSV speichern und in der GeoJSON-Prüfung umwandeln."}}, {"@type": "Question", "name": "Bedeutet eine gültige Datei, dass der Kaffee EUDR-konform ist?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Das Format ist nur ein Teil. Entwaldung nach dem 31. Dezember 2020, Legalität und Risikobewertung sind eigene Schritte der Sorgfaltspflicht."}}]}
@@ -108,7 +108,7 @@
 <ul class="src">
 <li><a href="https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html" rel="noopener">Europäische Kommission: EUDR GeoJSON File Description (TRACES)</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2023/1115/oj" rel="noopener">Verordnung (EU) 2023/1115, Art. 2 Nr. 28 (Geolokalisierung)</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2025/2650/oj" rel="noopener">Verordnung (EU) 2025/2650 (Änderung)</a></li>
 </ul>
-<p class="note">Stand: 1. Dezember 2026. Keine Rechtsberatung. Fragen oder Korrekturen: <a href="mailto:info@groveproof.com">info@groveproof.com</a></p>
+<p class="note">Stand: 1. Dezember 2026. Keine Rechtsberatung. Fragen oder Korrekturen: <a href="mailto:info@eudrzy.com">info@eudrzy.com</a></p>
 </main>
 <footer class="ft" id="gpfoot"></footer>
 <script>GP.lang="de";GP.nav();</script>

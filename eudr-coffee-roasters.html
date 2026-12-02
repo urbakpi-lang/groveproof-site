@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>EUDR for coffee roasters: obligations, deadlines, checklist (2026) — GroveProof</title>
+<title>EUDR for coffee roasters: obligations, deadlines, checklist (2026) — EUDRzy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="What the EU Deforestation Regulation (EUDR) means for coffee roasters: deadlines 30 Dec 2026 and 30 Jun 2027, operator or downstream, DDS reference numbers, geolocation – with a checklist.">
-<link rel="canonical" href="https://groveproof.com/eudr-coffee-roasters.html">
-<link rel="alternate" hreflang="en" href="https://groveproof.com/eudr-coffee-roasters.html">
-<link rel="alternate" hreflang="de" href="https://groveproof.com/eudr-kaffee-roesterei.html">
-<link rel="alternate" hreflang="x-default" href="https://groveproof.com/eudr-coffee-roasters.html">
+<link rel="canonical" href="https://eudrzy.com/eudr-coffee-roasters.html">
+<link rel="alternate" hreflang="en" href="https://eudrzy.com/eudr-coffee-roasters.html">
+<link rel="alternate" hreflang="de" href="https://eudrzy.com/eudr-kaffee-roesterei.html">
+<link rel="alternate" hreflang="x-default" href="https://eudrzy.com/eudr-coffee-roasters.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#2E7D52">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="GroveProof — EUDR deforestation check for coffee">
+<meta property="og:site_name" content="EUDRzy — EUDR deforestation check for coffee">
 <meta property="og:title" content="EUDR for coffee roasters: obligations, deadlines, checklist">
 <meta property="og:description" content="What applies from 30 December 2026, which role your roastery has and what to do now.">
-<meta property="og:url" content="https://groveproof.com/eudr-coffee-roasters.html">
-<meta property="og:image" content="https://groveproof.com/assets/og-2026-12.jpg">
+<meta property="og:url" content="https://eudrzy.com/eudr-coffee-roasters.html">
+<meta property="og:image" content="https://eudrzy.com/assets/og-2026-12.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/gp.css?v=20261201">
@@ -92,7 +92,7 @@
 
 <div class="cta">
 <h2 style="margin-top:0">Check plots for free</h2>
-<p>GroveProof compares every plot with the EU Joint Research Centre's 2020 forest map (JRC GFC2020), annual tree cover loss (Hansen/UMD) and the causes of loss (WRI / Google DeepMind); Sentinel-2 imagery shows the plot on the map. You see the result on a satellite map, with reasons and a PDF. In your account you keep the register of lots and reference numbers.</p>
+<p>EUDRzy compares every plot with the EU Joint Research Centre's 2020 forest map (JRC GFC2020), annual tree cover loss (Hansen/UMD) and the causes of loss (WRI / Google DeepMind); Sentinel-2 imagery shows the plot on the map. You see the result on a satellite map, with reasons and a PDF. In your account you keep the register of lots and reference numbers.</p>
 <p><a class="btn" href="index.html?utm_source=guide&amp;utm_campaign=en#tool">Check for free – no account</a></p>
 <p>Did your importer send you a GeoJSON, KML or CSV file? The <a href="geojson-validator.html">free EUDR GeoJSON validator for TRACES</a> shows at once whether the EU information system will accept it (polygons, 6 decimals, ISO2 country codes) — and the file never leaves your browser. To build the file yourself, see the <a href="geojson-traces-guide.html">guide: GeoJSON for TRACES</a>.</p>
 </div>
@@ -104,7 +104,7 @@
 <form id="nlform" style="display:grid;gap:.6rem;max-width:460px">
 <input type="email" name="email" required placeholder="you@company.com" autocomplete="email" style="padding:.7rem .8rem;border:1px solid var(--line-strong);border-radius:10px;font:inherit;background:var(--surface);color:var(--ink)">
 <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-<label style="display:flex;gap:.5rem;align-items:flex-start;font-size:.85rem;line-height:1.4"><input type="checkbox" name="consent" style="margin-top:.2rem"><span>I want the EUDR checklist and up to 4 emails with EUDR tips from GroveProof. Unsubscribe any time with the link in every email. <a href="privacy.html">Privacy</a></span></label>
+<label style="display:flex;gap:.5rem;align-items:flex-start;font-size:.85rem;line-height:1.4"><input type="checkbox" name="consent" style="margin-top:.2rem"><span>I want the EUDR checklist and up to 4 emails with EUDR tips from EUDRzy. Unsubscribe any time with the link in every email. <a href="privacy.html">Privacy</a></span></label>
 <button class="btn" type="submit">Get the checklist</button>
 <p id="nlmsg" class="note" style="margin:0"></p>
 </form>
@@ -116,14 +116,14 @@ f.onsubmit=function(e){e.preventDefault();var el=f.elements;
 if(!el.consent.checked){m.textContent="Please tick the consent box.";return;}
 var b=f.querySelector("button");b.disabled=true;
 fetch(GP.API+"/newsletter/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:el.email.value,lang:"en",source:"guide_en",consent:true,website:el.website.value})})
-.then(function(r){if(!r.ok)throw 0;m.textContent="Almost done: please click the link in the email we just sent you.";f.reset();}).catch(function(){m.textContent="That did not work. Please check the address or write to info@groveproof.com.";}).finally(function(){b.disabled=false;});};})();
+.then(function(r){if(!r.ok)throw 0;m.textContent="Almost done: please click the link in the email we just sent you.";f.reset();}).catch(function(){m.textContent="That did not work. Please check the address or write to info@eudrzy.com.";}).finally(function(){b.disabled=false;});};})();
 </script>
 
 <h2>Frequently asked questions</h2>
 <details><summary>Do small roasters need to act now?</summary><p>For micro and small companies the EUDR applies from 30 June 2027. Importers often need the data earlier, though, and many customers already ask. It pays to start collecting reference numbers now.</p></details>
 <details><summary>What is the reference number?</summary><p>Every due diligence statement gets a reference number in the EU information system. Your importer passes it on with the delivery; you keep it and can show it to the authority on request.</p></details>
 <details><summary>Are certifications like Fairtrade or Rainforest Alliance enough?</summary><p>Certifications can help with the risk assessment but replace neither the geolocation nor the due diligence statement.</p></details>
-<details><summary>Is GroveProof legal advice?</summary><p>No. GroveProof supports due diligence with satellite data and records; it does not replace it. This guide reflects the situation on 24 November 2026 and is not legal advice.</p></details>
+<details><summary>Is EUDRzy legal advice?</summary><p>No. EUDRzy supports due diligence with satellite data and records; it does not replace it. This guide reflects the situation on 24 November 2026 and is not legal advice.</p></details>
 
 <h2>Sources</h2>
 <ul class="src">
@@ -132,7 +132,7 @@ fetch(GP.API+"/newsletter/subscribe",{method:"POST",headers:{"Content-Type":"app
 <li><a href="https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation" rel="noopener">EU Access2Markets: delay until December 2026 and other developments</a></li>
 <li><a href="https://www.ihk-muenchen.de/ratgeber/nachhaltigkeit-csr/nachhaltige-lieferkette/entwaldungsfreie-lieferketten-eudr/" rel="noopener">IHK Munich: deforestation-free supply chains (EUDR)</a></li>
 </ul>
-<p class="note">Updated 24 November 2026. Not legal advice. Questions or corrections: <a href="mailto:info@groveproof.com">info@groveproof.com</a></p>
+<p class="note">Updated 24 November 2026. Not legal advice. Questions or corrections: <a href="mailto:info@eudrzy.com">info@eudrzy.com</a></p>
 </main>
 <footer class="ft" id="gpfoot"></footer>
 <script>GP.lang="en";GP.nav();</script>

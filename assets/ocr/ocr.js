@@ -1,5 +1,5 @@
-/* GroveProof · lettura di foto e PDF scansionati direttamente nel browser.
-   Tesseract.js (Apache 2.0) e pdf.js (Apache 2.0), ospitati su groveproof.com: l'immagine non lascia il dispositivo.
+/* EUDRzy · lettura di foto e PDF scansionati direttamente nel browser.
+   Tesseract.js (Apache 2.0) e pdf.js (Apache 2.0), ospitati su eudrzy.com: l'immagine non lascia il dispositivo.
    Si carica solo quando serve (circa 6–8 MB la prima volta, poi dalla cache del browser). */
 (function () {
   var BASE = (document.currentScript && document.currentScript.src || location.href).replace(/[^\/]*$/, "");

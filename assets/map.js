@@ -1,4 +1,4 @@
-/* GroveProof — mappa: vista satellitare / stradale, legenda nella lingua, schermo intero.
+/* EUDRzy — mappa: vista satellitare / stradale, legenda nella lingua, schermo intero.
    Satellite: Sentinel-2 cloudless 2016 di EOX (licenza CC BY 4.0, uso commerciale consentito con attribuzione). */
 (function () {
   var T = {

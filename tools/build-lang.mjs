@@ -8,7 +8,7 @@ import vm from "node:vm";
 import { parseHTML } from "linkedom";
 
 const SITE = process.argv[2];
-const BASE = "https://groveproof.com";
+const BASE = "https://eudrzy.com";
 const LANGS = ["de", "fr", "it", "es", "pl"];
 const ALL = ["en", ...LANGS];
 const LOCALE = { en: "en_GB", de: "de_DE", fr: "fr_FR", it: "it_IT", es: "es_ES", pl: "pl_PL" };
@@ -16,39 +16,39 @@ const PAGES = ["index.html", "pricing.html", "importers.html", "geojson-validato
 
 const META = {
   "index.html": {
-    de: ["GroveProof — EUDR-Entwaldungscheck für Kaffee | kostenlos", "Prüfen Sie kostenlos per Satellit, ob die Herkunftsgrundstücke Ihres Kaffees nach dem 31.12.2020 entwaldet wurden, und führen Sie EUDR-Aufzeichnungen und DDS-Referenznummern an einem Ort."],
-    it: ["GroveProof — Verifica EUDR per il caffè | gratuita", "Verifica gratis via satellite se gli appezzamenti d'origine del tuo caffè sono stati deforestati dopo il 31/12/2020 e tieni in un unico posto registri EUDR e numeri di riferimento DDS."],
-    fr: ["GroveProof — Vérification EUDR du café | gratuite", "Vérifiez gratuitement par satellite si les parcelles d'origine de votre café ont été déboisées après le 31/12/2020 et conservez au même endroit vos registres EUDR et numéros de référence DDS."],
-    es: ["GroveProof — Verificación EUDR del café | gratuita", "Compruebe gratis por satélite si las parcelas de origen de su café se deforestaron después del 31/12/2020 y guarde en un solo lugar sus registros EUDR y números de referencia DDS."],
-    pl: ["GroveProof — Weryfikacja EUDR kawy | bezpłatna", "Sprawdź bezpłatnie przez satelitę, czy działki pochodzenia Twojej kawy zostały wylesione po 31.12.2020 r., i przechowuj w jednym miejscu rejestry EUDR i numery referencyjne DDS."],
+    de: ["EUDRzy — EUDR-Entwaldungscheck für Kaffee | kostenlos", "Prüfen Sie kostenlos per Satellit, ob die Herkunftsgrundstücke Ihres Kaffees nach dem 31.12.2020 entwaldet wurden, und führen Sie EUDR-Aufzeichnungen und DDS-Referenznummern an einem Ort."],
+    it: ["EUDRzy — Verifica EUDR per il caffè | gratuita", "Verifica gratis via satellite se gli appezzamenti d'origine del tuo caffè sono stati deforestati dopo il 31/12/2020 e tieni in un unico posto registri EUDR e numeri di riferimento DDS."],
+    fr: ["EUDRzy — Vérification EUDR du café | gratuite", "Vérifiez gratuitement par satellite si les parcelles d'origine de votre café ont été déboisées après le 31/12/2020 et conservez au même endroit vos registres EUDR et numéros de référence DDS."],
+    es: ["EUDRzy — Verificación EUDR del café | gratuita", "Compruebe gratis por satélite si las parcelas de origen de su café se deforestaron después del 31/12/2020 y guarde en un solo lugar sus registros EUDR y números de referencia DDS."],
+    pl: ["EUDRzy — Weryfikacja EUDR kawy | bezpłatna", "Sprawdź bezpłatnie przez satelitę, czy działki pochodzenia Twojej kawy zostały wylesione po 31.12.2020 r., i przechowuj w jednym miejscu rejestry EUDR i numery referencyjne DDS."],
   },
   "pricing.html": {
-    de: ["Kostenlos & Kontakt — GroveProof · EUDR-Check für Kaffee", "GroveProof ist kostenlos: EUDR-Satellitencheck, Register der Chargen und DDS-Nummern, PDF-Berichte. Kein Abo, keine Zahlungsdaten. Kontaktformular."],
-    it: ["Gratis e contatti — GroveProof · Verifica EUDR per il caffè", "GroveProof è gratuito: verifica satellitare EUDR, registro di lotti e numeri DDS, report PDF. Nessun abbonamento, nessun dato di pagamento. Modulo di contatto."],
-    fr: ["Gratuit & contact — GroveProof · Vérification EUDR du café", "GroveProof est gratuit : vérification satellitaire EUDR, registre des lots et numéros DDS, rapports PDF. Sans abonnement ni données de paiement. Formulaire de contact."],
-    es: ["Gratis y contacto — GroveProof · Verificación EUDR del café", "GroveProof es gratuito: verificación satelital EUDR, registro de lotes y números DDS, informes PDF. Sin suscripción ni datos de pago. Formulario de contacto."],
-    pl: ["Za darmo i kontakt — GroveProof · Weryfikacja EUDR kawy", "GroveProof jest bezpłatny: satelitarna weryfikacja EUDR, rejestr partii i numerów DDS, raporty PDF. Bez abonamentu i danych płatniczych. Formularz kontaktowy."],
+    de: ["Kostenlos & Kontakt — EUDRzy · EUDR-Check für Kaffee", "EUDRzy ist kostenlos: EUDR-Satellitencheck, Register der Chargen und DDS-Nummern, PDF-Berichte. Kein Abo, keine Zahlungsdaten. Kontaktformular."],
+    it: ["Gratis e contatti — EUDRzy · Verifica EUDR per il caffè", "EUDRzy è gratuito: verifica satellitare EUDR, registro di lotti e numeri DDS, report PDF. Nessun abbonamento, nessun dato di pagamento. Modulo di contatto."],
+    fr: ["Gratuit & contact — EUDRzy · Vérification EUDR du café", "EUDRzy est gratuit : vérification satellitaire EUDR, registre des lots et numéros DDS, rapports PDF. Sans abonnement ni données de paiement. Formulaire de contact."],
+    es: ["Gratis y contacto — EUDRzy · Verificación EUDR del café", "EUDRzy es gratuito: verificación satelital EUDR, registro de lotes y números DDS, informes PDF. Sin suscripción ni datos de pago. Formulario de contacto."],
+    pl: ["Za darmo i kontakt — EUDRzy · Weryfikacja EUDR kawy", "EUDRzy jest bezpłatny: satelitarna weryfikacja EUDR, rejestr partii i numerów DDS, raporty PDF. Bez abonamentu i danych płatniczych. Formularz kontaktowy."],
   },
   "importers.html": {
-    de: ["Für Importeure und Exporteure — GroveProof · EUDR-Daten für Röstereien", "Einmal ein Herkunftsprofil veröffentlichen statt hunderte E-Mails beantworten: DDS-Nummern und per Satellit geprüfte Grundstücke für alle Röster-Kunden."],
-    it: ["Per importatori ed esportatori — GroveProof · Dati EUDR per le torrefazioni", "Pubblica un unico profilo d'origine invece di rispondere a centinaia di email: numeri DDS e appezzamenti controllati via satellite per tutte le torrefazioni clienti."],
-    fr: ["Pour importateurs et exportateurs — GroveProof · Données EUDR pour les torréfacteurs", "Publiez un seul profil d'origine au lieu de répondre à des centaines d'e-mails : numéros DDS et parcelles contrôlées par satellite pour tous vos clients torréfacteurs."],
-    es: ["Para importadores y exportadores — GroveProof · Datos EUDR para tostadores", "Publique un único perfil de origen en lugar de responder cientos de correos: números DDS y parcelas revisadas por satélite para todos sus clientes tostadores."],
-    pl: ["Dla importerów i eksporterów — GroveProof · Dane EUDR dla palarni", "Opublikuj jeden profil pochodzenia zamiast odpowiadać na setki e-maili: numery DDS i działki sprawdzone satelitarnie dla wszystkich klientów-palarni."],
+    de: ["Für Importeure und Exporteure — EUDRzy · EUDR-Daten für Röstereien", "Einmal ein Herkunftsprofil veröffentlichen statt hunderte E-Mails beantworten: DDS-Nummern und per Satellit geprüfte Grundstücke für alle Röster-Kunden."],
+    it: ["Per importatori ed esportatori — EUDRzy · Dati EUDR per le torrefazioni", "Pubblica un unico profilo d'origine invece di rispondere a centinaia di email: numeri DDS e appezzamenti controllati via satellite per tutte le torrefazioni clienti."],
+    fr: ["Pour importateurs et exportateurs — EUDRzy · Données EUDR pour les torréfacteurs", "Publiez un seul profil d'origine au lieu de répondre à des centaines d'e-mails : numéros DDS et parcelles contrôlées par satellite pour tous vos clients torréfacteurs."],
+    es: ["Para importadores y exportadores — EUDRzy · Datos EUDR para tostadores", "Publique un único perfil de origen en lugar de responder cientos de correos: números DDS y parcelas revisadas por satélite para todos sus clientes tostadores."],
+    pl: ["Dla importerów i eksporterów — EUDRzy · Dane EUDR dla palarni", "Opublikuj jeden profil pochodzenia zamiast odpowiadać na setki e-maili: numery DDS i działki sprawdzone satelitarnie dla wszystkich klientów-palarni."],
   },
   "geojson-validator.html": {
-    de: ["EUDR-GeoJSON-Prüfung für TRACES — kostenlos im Browser | GroveProof", "Geolokalisierungsdateien für TRACES prüfen und korrigieren: Polygone, 6 Nachkommastellen, ISO2-Ländercodes, 4-ha-Regel, 25-MB-Grenze. GeoJSON, KML, CSV. Kostenlos, nichts wird hochgeladen."],
-    it: ["Validatore GeoJSON EUDR per TRACES — gratis nel browser | GroveProof", "Controlla e correggi i file di geolocalizzazione per TRACES: poligoni, 6 decimali, codici paese ISO2, regola dei 4 ha, limite di 25 MB. GeoJSON, KML, CSV. Gratis, nulla viene caricato."],
-    fr: ["Validateur GeoJSON EUDR pour TRACES — gratuit dans le navigateur | GroveProof", "Vérifiez et corrigez vos fichiers de géolocalisation pour TRACES : polygones, 6 décimales, codes pays ISO2, règle des 4 ha, limite de 25 Mo. GeoJSON, KML, CSV. Gratuit, rien n'est téléversé."],
-    es: ["Validador GeoJSON EUDR para TRACES — gratis en el navegador | GroveProof", "Compruebe y corrija archivos de geolocalización para TRACES: polígonos, 6 decimales, códigos de país ISO2, regla de 4 ha, límite de 25 MB. GeoJSON, KML, CSV. Gratis, no se sube nada."],
-    pl: ["Walidator GeoJSON EUDR dla TRACES — bezpłatnie w przeglądarce | GroveProof", "Sprawdź i popraw pliki geolokalizacji dla TRACES: wielokąty, 6 miejsc po przecinku, kody krajów ISO2, zasada 4 ha, limit 25 MB. GeoJSON, KML, CSV. Bezpłatnie, nic nie jest przesyłane."],
+    de: ["EUDR-GeoJSON-Prüfung für TRACES — kostenlos im Browser | EUDRzy", "Geolokalisierungsdateien für TRACES prüfen und korrigieren: Polygone, 6 Nachkommastellen, ISO2-Ländercodes, 4-ha-Regel, 25-MB-Grenze. GeoJSON, KML, CSV. Kostenlos, nichts wird hochgeladen."],
+    it: ["Validatore GeoJSON EUDR per TRACES — gratis nel browser | EUDRzy", "Controlla e correggi i file di geolocalizzazione per TRACES: poligoni, 6 decimali, codici paese ISO2, regola dei 4 ha, limite di 25 MB. GeoJSON, KML, CSV. Gratis, nulla viene caricato."],
+    fr: ["Validateur GeoJSON EUDR pour TRACES — gratuit dans le navigateur | EUDRzy", "Vérifiez et corrigez vos fichiers de géolocalisation pour TRACES : polygones, 6 décimales, codes pays ISO2, règle des 4 ha, limite de 25 Mo. GeoJSON, KML, CSV. Gratuit, rien n'est téléversé."],
+    es: ["Validador GeoJSON EUDR para TRACES — gratis en el navegador | EUDRzy", "Compruebe y corrija archivos de geolocalización para TRACES: polígonos, 6 decimales, códigos de país ISO2, regla de 4 ha, límite de 25 MB. GeoJSON, KML, CSV. Gratis, no se sube nada."],
+    pl: ["Walidator GeoJSON EUDR dla TRACES — bezpłatnie w przeglądarce | EUDRzy", "Sprawdź i popraw pliki geolokalizacji dla TRACES: wielokąty, 6 miejsc po przecinku, kody krajów ISO2, zasada 4 ha, limit 25 MB. GeoJSON, KML, CSV. Bezpłatnie, nic nie jest przesyłane."],
   },
   "method.html": {
-    de: ["Über GroveProof und Methodik der EUDR-Prüfung | GroveProof", "Wer GroveProof betreibt, welche Satellitendaten genutzt werden (JRC GFC2020, UMD/Hansen, WRI-Ursachen), wie Ergebnisse und Schwellen funktionieren und wo die Grenzen eines EUDR-Screenings liegen."],
-    it: ["Chi siamo e metodo della verifica EUDR | GroveProof", "Chi gestisce GroveProof, quali dati satellitari usa (JRC GFC2020, UMD/Hansen, cause WRI), come funzionano esiti e soglie e quali sono i limiti di uno screening EUDR."],
-    fr: ["À propos de GroveProof et méthodologie de la vérification EUDR | GroveProof", "Qui gère GroveProof, quelles données satellitaires sont utilisées (JRC GFC2020, UMD/Hansen, causes WRI), comment fonctionnent résultats et seuils, et les limites d'une analyse EUDR."],
-    es: ["Quiénes somos y metodología de la verificación EUDR | GroveProof", "Quién gestiona GroveProof, qué datos satelitales usa (JRC GFC2020, UMD/Hansen, causas WRI), cómo funcionan resultados y umbrales y cuáles son los límites de un análisis EUDR."],
-    pl: ["O GroveProof i metodologia weryfikacji EUDR | GroveProof", "Kto prowadzi GroveProof, jakich danych satelitarnych używa (JRC GFC2020, UMD/Hansen, przyczyny WRI), jak działają wyniki i progi oraz jakie są ograniczenia analizy EUDR."],
+    de: ["Über EUDRzy und Methodik der EUDR-Prüfung | EUDRzy", "Wer EUDRzy betreibt, welche Satellitendaten genutzt werden (JRC GFC2020, UMD/Hansen, WRI-Ursachen), wie Ergebnisse und Schwellen funktionieren und wo die Grenzen eines EUDR-Screenings liegen."],
+    it: ["Chi siamo e metodo della verifica EUDR | EUDRzy", "Chi gestisce EUDRzy, quali dati satellitari usa (JRC GFC2020, UMD/Hansen, cause WRI), come funzionano esiti e soglie e quali sono i limiti di uno screening EUDR."],
+    fr: ["À propos de EUDRzy et méthodologie de la vérification EUDR | EUDRzy", "Qui gère EUDRzy, quelles données satellitaires sont utilisées (JRC GFC2020, UMD/Hansen, causes WRI), comment fonctionnent résultats et seuils, et les limites d'une analyse EUDR."],
+    es: ["Quiénes somos y metodología de la verificación EUDR | EUDRzy", "Quién gestiona EUDRzy, qué datos satelitales usa (JRC GFC2020, UMD/Hansen, causas WRI), cómo funcionan resultados y umbrales y cuáles son los límites de un análisis EUDR."],
+    pl: ["O EUDRzy i metodologia weryfikacji EUDR | EUDRzy", "Kto prowadzi EUDRzy, jakich danych satelitarnych używa (JRC GFC2020, UMD/Hansen, przyczyny WRI), jak działają wyniki i progi oraz jakie są ograniczenia analizy EUDR."],
   },
 };
 

@@ -1,4 +1,4 @@
-# Controlli automatici del sito GroveProof.
+# Controlli automatici del sito EUDRzy.
 # (i test prima della pubblicazione sono in deploy.yml)
 # - ogni giorno alle 05:23 UTC: test completo sul sito online
 # Se un controllo fallisce, GitHub manda un'email al proprietario del repository.
@@ -44,4 +44,4 @@ jobs:
         run: sleep 150
       - name: Sveglia il motore
         run: for i in 1 2 3 4 5 6 7 8; do curl -fsS --max-time 60 https://geo-engine-eu.onrender.com/health && break; sleep 20; done
-      - run: python tests/e2e.py --base https://groveproof.com
+      - run: python tests/e2e.py --base https://eudrzy.com
