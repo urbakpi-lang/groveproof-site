@@ -137,9 +137,9 @@ for k,d in L.items():
 <link rel="alternate" hreflang="de" href="https://eudrzy.com/{dfile}">
 <link rel="alternate" hreflang="en" href="https://eudrzy.com/{efile}">
 <link rel="alternate" hreflang="x-default" href="https://eudrzy.com/{efile}">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#2E7D52">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="EUDRzy">
