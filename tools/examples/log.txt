@@ -1,49 +1,6 @@
 legno: file ['PFTD_AR_Pol.gpkg', 'PFTD_BR_Pol.gpkg', 'PFTD_BZ_Pol.gpkg', 'PFTD_CD_Pol.gpkg', 'PFTD_CL_Pol.gpkg', 'PFTD_CM_Pol.gpkg', 'PFTD_CN_Pol.gpkg', 'PFTD_CO_Pol.gpkg', 'PFTD_EC_Pol.gpkg', 'PFTD_GT_Pol_Updated.gpkg', 'PFTD_ID_Pol.gpkg', 'PFTD_IN_Pol.gpkg', 'PFTD_JP_Pol.gpkg', 'PFTD_KH_Pol.gpkg', 'PFTD_KP_Pol.gpkg', 'PFTD_KR_Pol.gpkg', 'PFTD_LA_Pol.gpkg', 'PFTD_MM_Pol.gpkg', 'PFTD_MX_Pol_Updated.gpkg', 'PFTD_MY_Pol.gpkg', 'PFTD_PE_Pol.gpkg', 'PFTD_RW_Pol.gpkg', 'PFTD_TH_Pol.gpkg', 'PFTD_TT_Pol.gpkg', 'PFTD_US_Pol.gpkg', 'PFTD_UY_Pol.gpkg', 'PFTD_VN_Pol.gpkg']
   CM: poligoni 137, teak 0
   MX: poligoni 4346, teak 257
-  candidati con area 2 - 40 ha: 155
-  esiti: {'ok': 31, 'risk': 8, 'nofor': 51} altri: 0
+  candidati con area 1 - 60 ha: 181
+  esiti: {'ok': 71, 'risk': 21, 'nofor': 89} altri: 0
 wood Mexico → hero [('MEX-001', 'ok'), ('MEX-002', 'risk'), ('MEX-003', 'nofor')] esempio [('MEX-001', 'ok'), ('MEX-002', 'risk'), ('MEX-003', 'nofor'), ('MEX-004', 'risk'), ('MEX-005', 'ok')]
-scarico https://data.source.coop/alliance-bioversity-international-ciat/sample-earth-2026-co-gh/ghana.gpkg
-   11384 kB
-cacao (land_cover_id=1): 3053
-  in celle con >=3 appezzamenti: 2350 celle: 224
-  cella 1 e82e06b9 ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 0.9299999999999999
-  cella 2 bb6b68d5 ['nofor', 'nofor', 'nofor', 'ok', 'nofor', 'ok'] punteggio 1.94
-  cella 3 131323f9 ['nofor', 'nofor', 'ok', 'ok', 'nofor', 'nofor', 'nofor', 'nofor', 'ok', 'ok', 'nofor', 'nofor', 'ok', 'other', 'nofor', 'nofor', 'nofor', 'nofor', 'ok', 'nofor', 'other', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 1.73
-  cella 4 f64f7ddd ['nofor', 'ok', 'nofor', 'ok', 'nofor', 'ok', 'nofor', 'ok', 'ok', 'ok', 'nofor', 'ok', 'ok', 'nofor', 'nofor', 'ok', 'nofor', 'nofor', 'nofor', 'ok', 'nofor'] punteggio 1.79
-  cella 5 4e330852 ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 0.94
-  cella 6 69a89b7d ['nofor', 'ok', 'nofor', 'nofor', 'ok', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 1.91
-  cella 7 7d56d89c ['other', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 0.87
-  cella 8 822364f7 ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'other', 'nofor', 'nofor', 'nofor'] punteggio 0.83
-  cella 9 04a9051b ['nofor', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 0.95
-  cella 10 1ca77b82 ['nofor', 'ok', 'ok', 'nofor', 'nofor', 'nofor', 'ok'] punteggio 1.93
-  cella 11 ba202359 ['ok', 'ok', 'ok', 'nofor', 'ok', 'other', 'nofor', 'nofor', 'other'] punteggio 1.91
-  cella 12 fe1e55ea ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'ok', 'ok', 'nofor', 'nofor'] punteggio 1.89
-  cella 13 a94b165c ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 0.86
-  cella 14 ead81c4d ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'other', 'other', 'other'] punteggio 0.81
-  cella 15 67f43556 ['ok', 'nofor', 'ok', 'nofor', 'ok', 'ok', 'ok', 'ok'] punteggio 1.92
-  cella 16 e545c8e5 ['nofor', 'nofor', 'other', 'nofor', 'ok', 'nofor', 'nofor', 'nofor', 'ok'] punteggio 1.91
-  cella 17 9d42bd4d ['nofor', 'nofor', 'ok', 'nofor', 'nofor', 'nofor', 'nofor', 'other', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'other', 'nofor', 'nofor', 'nofor'] punteggio 1.83
-  cella 18 24e5a7bc ['ok', 'ok', 'nofor', 'nofor', 'ok', 'nofor', 'nofor', 'nofor', 'ok', 'nofor', 'other'] punteggio 1.89
-  cella 19 505549fe ['nofor', 'nofor', 'ok', 'nofor'] punteggio 1.96
-  cella 20 0f6dbcb4 ['ok', 'nofor', 'ok', 'ok', 'nofor', 'ok', 'ok'] punteggio 1.93
-  cella 21 13f11e3b ['nofor', 'nofor', 'ok', 'nofor', 'nofor', 'other', 'nofor', 'ok', 'other', 'nofor', 'nofor'] punteggio 1.89
-  cella 22 58909307 ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'other', 'nofor'] punteggio 0.88
-  cella 23 77cf6ffe ['nofor', 'nofor', 'nofor', 'other', 'nofor', 'nofor', 'ok', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 1.84
-  cella 24 6256cc9a ['nofor', 'nofor', 'nofor', 'ok', 'ok', 'nofor', 'nofor'] punteggio 1.93
-  cella 25 dee8dee5 ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 0.88
-  cella 26 460e0556 ['nofor', 'ok', 'nofor', 'ok', 'nofor', 'nofor', 'ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'nofor', 'ok', 'nofor', 'ok', 'nofor'] punteggio 1.83
-  cella 27 1f6c6b21 ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 0.94
-  cella 28 25a0e67f ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'ok', 'other', 'other', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'other', 'ok', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'other', 'nofor'] punteggio 1.71
-  cella 29 cbf162d7 ['nofor', 'nofor', 'nofor'] punteggio 0.97
-  cella 30 1b62aedc ['nofor', 'ok', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 1.89
-  cella 31 9de70d70 ['nofor', 'nofor', 'nofor', 'nofor', 'other', 'nofor', 'nofor', 'nofor', 'ok', 'other', 'nofor', 'nofor', 'nofor'] punteggio 1.87
-  cella 32 b66e2a47 ['ok', 'ok', 'other', 'nofor', 'nofor', 'other', 'nofor', 'nofor', 'nofor'] punteggio 1.91
-  cella 33 93cdc897 ['ok', 'nofor', 'nofor', 'nofor', 'ok', 'ok'] punteggio 1.94
-  cella 34 4131e63d ['nofor', 'ok', 'nofor', 'nofor', 'nofor', 'nofor'] punteggio 1.94
-  cella 35 a8103733 ['nofor', 'nofor', 'other', 'ok', 'other', 'other', 'nofor', 'other', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'other', 'nofor', 'other'] punteggio 1.83
-  cella 36 ed3b7509 ['nofor', 'nofor', 'nofor', 'nofor', 'nofor', 'ok', 'nofor', 'nofor'] punteggio 1.92
-  cella 37 5b3102ea ['ok', 'risk', 'nofor', 'ok', 'ok'] punteggio 4.95
-  esiti: {'ok': 3, 'risk': 1, 'nofor': 1} altri: 0
-cocoa → hero [('GHA-001', 'ok'), ('GHA-002', 'risk'), ('GHA-003', 'nofor')] esempio [('GHA-001', 'ok'), ('GHA-002', 'risk'), ('GHA-003', 'nofor'), ('GHA-004', 'ok')]
