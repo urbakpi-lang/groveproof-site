@@ -41,7 +41,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/gp.css?v=20261201">
+<link rel="stylesheet" href="assets/gp.css?v=20261202">
 <script src="assets/gp.js"></script>
 <style>
 :root{{--canopy:#10382A;--leaf:#1E6A48;--contour:#CBD7CA;--signal:#A8322A;
