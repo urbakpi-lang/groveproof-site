@@ -244,7 +244,7 @@ def wood():
             if len(teak) >= 40:
                 break
     country, iso3 = ISO[code]
-    plots = candidates(teak, 90, 2, 40)
+    plots = candidates(teak, 400, 1, 60)   # tutte: servono tre esiti diversi vicini tra loro
     for i, p in enumerate(plots):
         p["id"] = "T%04d" % (i + 1)
     plots = check(plots, country)
@@ -262,7 +262,7 @@ def wood():
 
 
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["wood", "cocoa"]
+    which = sys.argv[1:] or [w for w in os.getenv("WHICH", "wood cocoa").split()]
     for w in which:
         try:
             {"cocoa": cocoa, "wood": wood}[w]()
