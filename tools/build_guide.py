@@ -146,7 +146,7 @@ for k,d in L.items():
 <meta property="og:title" content="{H.escape(d['ogt'])}">
 <meta property="og:description" content="{H.escape(d['ogd'])}">
 <meta property="og:url" content="https://eudrzy.com/{d['file']}">
-<meta property="og:image" content="https://eudrzy.com/assets/og-2026-12.jpg">
+<meta property="og:image" content="https://eudrzy.com/assets/og-eudrzy.jpg">
 <meta property="og:locale" content="{d['loc']}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts/fonts.css">

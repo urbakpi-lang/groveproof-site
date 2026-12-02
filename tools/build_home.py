@@ -25,7 +25,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://eudrzy.com/">
-<meta property="og:image" content="https://eudrzy.com/assets/og-2026-12.jpg">
+<meta property="og:image" content="https://eudrzy.com/assets/og-eudrzy.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
