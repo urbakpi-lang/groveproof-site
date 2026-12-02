@@ -92,7 +92,7 @@
 
 
   // ---------- menu e piè di pagina ----------
-  var LEAF = '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-35 50 50)"><ellipse cx="50" cy="50" rx="31" ry="42" style="fill:var(--accent,#1E6A48)"/><path d="M50 8C38 28 62 40 50 50C38 60 62 72 50 92" fill="none" style="stroke:var(--ground,#F6F7F4)" stroke-width="7"/></g></svg>';
+  var LEAF = '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(40 50 50)"><path d="M50 6C84 26 84 68 50 90C16 68 16 26 50 6Z" style="fill:var(--accent,#1E6A48)"/><path d="M50 89V96" style="stroke:var(--accent,#1E6A48)" stroke-width="7" stroke-linecap="round"/></g><path d="M32 53L45 66L69 39" fill="none" style="stroke:var(--ground,#F6F7F4)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var NAV = {
     en: { check: "Free check", geo: "GeoJSON check", pricing: "Free & contact", importers: "For importers", app: "My account", impressum: "Legal notice", privacy: "Privacy", terms: "Terms", method: "Methodology" },
     de: { check: "Gratis-Check", geo: "GeoJSON-Prüfung", pricing: "Kostenlos & Kontakt", importers: "Für Importeure", app: "Mein Konto", impressum: "Impressum", privacy: "Datenschutz", terms: "AGB", method: "Methodik" },
