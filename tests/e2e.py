@@ -120,7 +120,7 @@ def main():
             pg.click("#loadEx")
             try:
                 pg.wait_for_function("""(()=>{const r=document.querySelectorAll('#reslist .resrow');
-                    return r.length>=5 && ![...r].some(x=>/Checking|Waking|pending|Not checked/i.test(x.innerText));})()""",
+                    return r.length>=5 && ![...r].some(x=>/Checking|Waking|pending|Not checked/i.test((x.querySelector('.tier')||x).innerText));})()""",
                                      timeout=240000)
             except Exception:
                 fail("'Load example': i risultati non sono arrivati entro 4 minuti")
