@@ -1,0 +1,20 @@
+name: Server sveglio
+
+# Il server gratuito di Render si addormenta dopo 15 minuti senza richieste e poi impiega fino a un minuto
+# a ripartire. Questo controllo lo chiama ogni 5 minuti dalle 6 alle 23 (ora di Berlino), così chi arriva
+# sul sito trova la verifica subito pronta. Di notte lo lasciamo dormire per restare dentro le ore gratuite
+# di Render (750 al mese). Le chiamate a /health non contano nelle statistiche.
+on:
+  schedule:
+    - cron: "*/5 5-21 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Sveglia il motore
+        run: curl -fsS --retry 3 --retry-delay 10 --max-time 90 https://geo-engine-eu.onrender.com/health -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n"
