@@ -821,7 +821,7 @@
   // Classificazione ufficiale UE (Reg. di esecuzione 2025/1093): alto = 4 paesi, standard = elenco, basso = tutti gli altri.
   var RISK_HIGH=['belarus','north korea','myanmar','burma','russia','russian federation'];
   var RISK_STD=['angola','argentina','belize','benin','bolivia','botswana','brazil','brasil','brasilien','burkina faso','cambodia','cameroon','kamerun','chad','colombia','kolumbien',"cote d'ivoire","côte d'ivoire",'ivory coast','dr congo','democratic republic of the congo','ecuador','el salvador','equatorial guinea','eritrea','ethiopia','äthiopien','gambia','guatemala','guinea','guinea-bissau','haiti','honduras','indonesia','indonesien','israel','liberia','malawi','malaysia','mauritania','mexico','mexiko','mozambique','namibia','nicaragua','niger','nigeria','pakistan','panama','paraguay','peru','perú','senegal','sierra leone','somalia','sudan','tanzania','tansania','uganda','venezuela','zambia','zimbabwe'];
-  function countryRisk(c){ var k=(c||'').toLowerCase().trim(); if(!k) return null; if(RISK_HIGH.indexOf(k)>=0) return 'alto'; if(RISK_STD.indexOf(k)>=0) return 'standard'; return 'basso'; }
+  function countryRisk(c){ var k=(c||'').toLowerCase().trim(); if(!k) return null; if(RISK_HIGH.indexOf(k)>=0) return 'alto'; if(RISK_STD.indexOf(k)>=0) return 'standard'; return null; } // «basso» lo dice solo il motore, che riconosce tutti i paesi
   function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];}); }
 
   var EXAMPLE = [
@@ -1008,7 +1008,7 @@
           var warns=(r.issues||[]).filter(function(i){return i.level==='avviso';}).map(function(i){return i.msg;});
           if(seenId[p.id]>1) warns.unshift(L('dup'));
           return {id:p.id,c:p.c,lat:(r.lat!=null?r.lat:p.lat),lng:(r.lon!=null?r.lon:p.lng),geom:p.geom,cls:cls,label:label,
-                  conf:r.confidence,risk:r.country_risk||countryRisk(p.c),reasons:r.reasons,warns:warns,ns:r.next_steps};
+                  conf:r.confidence,risk:(r.verdict?r.country_risk:countryRisk(p.c)),reasons:r.reasons,warns:warns,ns:r.next_steps};
         }).concat(incomplete.map(function(p){return {id:p.id,c:p.c,lat:p.lat,lng:p.lng,cls:'miss',label:L('miss'),reasons:[{de:'Grundstücks-ID oder Koordinaten fehlen.',it:'Mancano codice dell\'appezzamento o coordinate.',fr:'Code de la parcelle ou coordonnées manquants.',es:'Faltan el código de la parcela o las coordenadas.',pl:'Brak kodu działki lub współrzędnych.'}[lang]||'Plot ID or coordinates missing.']};}));
         render(rows);
       }catch(err){ console.warn('[EUDRzy] backend:',err); lastApi=null; render(offlineRows(plots)); }
