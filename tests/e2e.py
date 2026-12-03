@@ -152,18 +152,20 @@ def main():
                 ok("verifica dell'esempio: %d risultati, %d forme sulla mappa" % (len(rows), n))
             # PDF subito dai risultati: report salvato con esiti firmati, PDF reale scaricato
             try:
-                with pg.context.expect_page(timeout=90000) as np:
+                # la nuova scheda si apre vuota e poi va al PDF (in headless il PDF può diventare un download):
+                # si intercetta la richiesta del PDF e lo si scarica a parte
+                with pg.context.expect_event("request", predicate=lambda r: "/reports/" in r.url and "/pdf" in r.url,
+                                             timeout=120000) as rq:
                     pg.click("#pdfBtn")
-                pp = np.value
-                pp.wait_for_load_state("load", timeout=90000)
-                purl = pp.url
+                purl = rq.value.url
                 resp = pg.request.get(purl, timeout=90000)
                 body = resp.body()
                 if resp.status == 200 and body[:4] == b"%PDF":
                     ok("PDF dai risultati: %d KB" % (len(body) // 1024))
                 else:
                     fail("PDF dai risultati: risposta %s, inizio %r" % (resp.status, body[:20]))
-                pp.close()
+                for extra in pg.context.pages[1:]:
+                    extra.close()
             except Exception as e:
                 fail("PDF dai risultati non scaricato: %s" % str(e)[:160])
             vis = pg.eval_on_selector_all("#map .leaflet-tooltip.plot-label",
