@@ -61,7 +61,7 @@
     <div class="kpis" id="kpis"></div>
 
     <div class="card"><h3 style="margin-top:0">Visitatori unici al giorno</h3><div class="chart" id="chVisitors"></div></div>
-    <div class="card"><h3 style="margin-top:0">Verifiche gratuite al giorno</h3><div class="chart" id="chChecks"></div></div>
+    <div class="card"><h3 style="margin-top:0">Verifiche con dati propri al giorno</h3><div class="chart" id="chChecks"></div></div>
 
     <div class="card">
       <h3 style="margin-top:0">Imbuto: dalla visita al cliente</h3>
@@ -84,7 +84,7 @@
     <div class="card">
       <h3 style="margin-top:0">Impostazioni</h3>
       <label class="f"><input type="checkbox" id="notrack"> Non contare le mie visite da questo browser</label>
-      <p class="faint">Spuntalo sui tuoi dispositivi, così le tue prove non gonfiano i numeri. Le verifiche che fai tu vengono comunque contate.</p>
+      <p class="faint">Si attiva da solo la prima volta che entri da un browser: da quel browser non contano più né le pagine viste né le verifiche, i report, i PDF e le stampe. Entra una volta da ogni tuo dispositivo (computer e telefono).</p>
       <div class="row" style="margin-top:.6rem"><button class="btn sm ghost" id="sendWeekly">Invia ora il report settimanale</button><span class="faint" id="weeklyMsg"></span></div>
       <p class="faint">Il report arriva da solo ogni lunedì mattina su info@eudrzy.com.</p>
     </div>
@@ -156,7 +156,7 @@
   function render(){
     var c=data.current, p=data.previous, t=data.totals;
     $("period").textContent="Dal "+c.start.split("-").reverse().join("/")+" al "+c.end.split("-").reverse().join("/");
-    var K=[["Visitatori unici","visitors"],["Pagine viste","pageviews"],["Verifiche gratuite","checks"],["Appezzamenti verificati","plots_checked"],["Report salvati","reports"],["PDF scaricati","pdfs"],["Nuovi account","signups"],["Contatti ricevuti","leads"]];
+    var K=[["Visitatori unici","visitors"],["Pagine viste","pageviews"],["Verifiche con dati propri","checks"],["Verifiche dell'esempio","checks_example"],["Appezzamenti verificati","plots_checked"],["Report salvati","reports"],["PDF scaricati","pdfs"],["Stampe dei risultati","prints"],["Nuovi account","signups"],["Contatti ricevuti","leads"]];
     $("kpis").innerHTML=K.map(function(k){ return '<div class="card kpi"><div class="n">'+fmt(c[k[1]])+'</div><div class="k">'+k[0]+'</div>'+delta(c[k[1]],p[k[1]])+'</div>'; }).join("");
     barChart($("chVisitors"), data.daily, "visitors", "#2E7D52", "visitatori");
     barChart($("chChecks"), data.daily, "checks", "#8A5A2B", "verifiche");
@@ -174,7 +174,9 @@
       :'<tr><td class="faint">Ancora nessun contatto.</td></tr>';
   }
 
-  $("go").onclick=async function(){ try{ sessionStorage.setItem("gp_admin",$("tok").value.trim()); }catch(e){} $("loginMsg").innerHTML=""; await load(); };
+  $("go").onclick=async function(){ try{ sessionStorage.setItem("gp_admin",$("tok").value.trim()); }catch(e){} $("loginMsg").innerHTML=""; var ok=await load();
+    // la prima volta che entri da questo browser le tue visite smettono di contare (puoi cambiarlo sotto)
+    try{ if(ok!==false&&localStorage.getItem("gp_notrack")===null){ localStorage.setItem("gp_notrack","1"); $("notrack").checked=true; } }catch(e){} };
   $("tok").addEventListener("keydown",function(e){ if(e.key==="Enter") $("go").click(); });
   $("out").onclick=function(){ try{ sessionStorage.removeItem("gp_admin"); }catch(e){} data=null; show("login"); };
   document.querySelectorAll("#seg button").forEach(function(b){ b.onclick=function(){ days=+b.getAttribute("data-d");
@@ -186,7 +188,7 @@
       $("weeklyMsg").textContent=j.sent?("Inviato a "+j.to):"Invio non riuscito"; }catch(e){ $("weeklyMsg").textContent="Errore: "+e.message; }
     b.disabled=false; };
   GP.nav();
-  if(tok()) load(); else show("login");
+  if(tok()) load().then(function(ok){ try{ if(ok&&localStorage.getItem("gp_notrack")===null){ localStorage.setItem("gp_notrack","1"); $("notrack").checked=true; } }catch(e){} }); else show("login");
 })();
 </script>
 </body>
