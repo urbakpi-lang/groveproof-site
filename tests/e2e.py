@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXPECTED = json.load(open(os.path.join(HERE, "example_expected.json")))
-LABEL = {"ok": "No forest loss detected", "risk": "At risk", "nofor": "No forest (clear)"}
+LABEL = {"ok": "No forest loss detected", "risk": "At risk", "nofor": "No forest in 2020"}
 PAGES = ["/", "/de/", "/it/", "/fr/", "/es/", "/pl/", "/coffee.html", "/de/coffee.html", "/it/coffee.html", "/fr/wood.html", "/es/cocoa.html", "/pl/wood.html", "/geojson-validator.html", "/de/geojson-validator.html",
          "/method.html", "/de/method.html", "/importers.html", "/eudr-kaffee-roesterei.html",
          "/eudr-coffee-roasters.html", "/eudr-checkliste.html", "/eudr-checklist.html",
@@ -115,12 +115,24 @@ def main():
             if not bad:
                 ok("esiti dell'esempio in homepage coerenti con example_expected.json")
 
+        # 2b) dati propri: senza accettare i termini la verifica non parte
+        if pg.query_selector("#accChk"):
+            pg.evaluate("localStorage.removeItem('gp_terms'); document.getElementById('accChk').checked=false")
+            pg.click("#runBtn")
+            pg.wait_for_timeout(400)
+            if pg.inner_text("#accNeed").strip():
+                ok("verifica con dati propri bloccata finché non si accettano i termini")
+            else:
+                fail("la verifica con dati propri parte senza accettare i termini")
+        else:
+            fail("casella di accettazione dei termini mancante")
+
         # 3) verifica reale col motore su "Load example"
         if not a.no_api:
             pg.click("#loadEx")
             try:
                 pg.wait_for_function("""(()=>{const r=document.querySelectorAll('#reslist .resrow');
-                    return r.length>=5 && ![...r].some(x=>/Checking|Waking|pending|Not checked/i.test((x.querySelector('.tier')||x).innerText));})()""",
+                    return r.length>=5 && ![...r].some(x=>/Checking|Waking|pending|Not checked|failed/i.test((x.querySelector('.tier')||x).innerText));})()""",
                                      timeout=240000)
             except Exception:
                 fail("'Load example': i risultati non sono arrivati entro 4 minuti")
@@ -138,6 +150,22 @@ def main():
                 fail("la mappa dei risultati disegna %d forme invece di almeno %d" % (n, len(EXPECTED)))
             else:
                 ok("verifica dell'esempio: %d risultati, %d forme sulla mappa" % (len(rows), n))
+            # PDF subito dai risultati: report salvato con esiti firmati, PDF reale scaricato
+            try:
+                with pg.context.expect_page(timeout=90000) as np:
+                    pg.click("#pdfBtn")
+                pp = np.value
+                pp.wait_for_load_state("load", timeout=90000)
+                purl = pp.url
+                resp = pg.request.get(purl, timeout=90000)
+                body = resp.body()
+                if resp.status == 200 and body[:4] == b"%PDF":
+                    ok("PDF dai risultati: %d KB" % (len(body) // 1024))
+                else:
+                    fail("PDF dai risultati: risposta %s, inizio %r" % (resp.status, body[:20]))
+                pp.close()
+            except Exception as e:
+                fail("PDF dai risultati non scaricato: %s" % str(e)[:160])
             vis = pg.eval_on_selector_all("#map .leaflet-tooltip.plot-label",
                                           "e=>e.filter(x=>getComputedStyle(x).display!=='none'&&x.getBoundingClientRect().width>0).length")
             if vis < len(EXPECTED):
