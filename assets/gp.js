@@ -94,12 +94,12 @@
   // ---------- menu e piè di pagina ----------
   var LEAF = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 26L47 11L66 19L90 13L87 45C80 60 93 73 86 90L52 86L30 94L8 74L16 52Z" style="fill:#1E6A48;stroke:#1E6A48" stroke-width="5" stroke-linejoin="round"/><path d="M30 52L45 66L71 36" fill="none" style="stroke:var(--ground,#F6F7F4)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var NAV = {
-    en: { check: "Free check", geo: "GeoJSON check", pricing: "Free & contact", importers: "For importers", app: "My account", impressum: "Legal notice", privacy: "Privacy", terms: "Terms", method: "Methodology" },
-    de: { check: "Gratis-Check", geo: "GeoJSON-Prüfung", pricing: "Kostenlos & Kontakt", importers: "Für Importeure", app: "Mein Konto", impressum: "Impressum", privacy: "Datenschutz", terms: "AGB", method: "Methodik" },
-    it: { check: "Controllo gratuito", geo: "Verifica GeoJSON", pricing: "Gratis e contatti", importers: "Per importatori", app: "Il mio account", impressum: "Note legali", privacy: "Privacy", terms: "Termini", method: "Metodologia" },
-    fr: { check: "Vérification gratuite", geo: "Vérification GeoJSON", pricing: "Gratuit & contact", importers: "Pour les importateurs", app: "Mon compte", impressum: "Mentions légales", privacy: "Confidentialité", terms: "Conditions", method: "Méthodologie" },
-    es: { check: "Verificación gratuita", geo: "Validador GeoJSON", pricing: "Gratis y contacto", importers: "Para importadores", app: "Mi cuenta", impressum: "Aviso legal", privacy: "Privacidad", terms: "Condiciones", method: "Metodología" },
-    pl: { check: "Bezpłatna weryfikacja", geo: "Walidator GeoJSON", pricing: "Za darmo i kontakt", importers: "Dla importerów", app: "Moje konto", impressum: "Nota prawna", privacy: "Prywatność", terms: "Regulamin", method: "Metodologia" }
+    en: { cta: "Free check", login: "Sign in", check: "Free check", geo: "GeoJSON check", pricing: "Free & contact", importers: "For importers", app: "My account", impressum: "Legal notice", privacy: "Privacy", terms: "Terms", method: "Methodology" },
+    de: { cta: "Gratis-Check", login: "Anmelden", check: "Gratis-Check", geo: "GeoJSON-Prüfung", pricing: "Kostenlos & Kontakt", importers: "Für Importeure", app: "Mein Konto", impressum: "Impressum", privacy: "Datenschutz", terms: "AGB", method: "Methodik" },
+    it: { cta: "Verifica gratis", login: "Accedi", check: "Controllo gratuito", geo: "Verifica GeoJSON", pricing: "Gratis e contatti", importers: "Per importatori", app: "Il mio account", impressum: "Note legali", privacy: "Privacy", terms: "Termini", method: "Metodologia" },
+    fr: { cta: "Vérification gratuite", login: "Connexion", check: "Vérification gratuite", geo: "Vérification GeoJSON", pricing: "Gratuit & contact", importers: "Pour les importateurs", app: "Mon compte", impressum: "Mentions légales", privacy: "Confidentialité", terms: "Conditions", method: "Méthodologie" },
+    es: { cta: "Verificación gratuita", login: "Acceder", check: "Verificación gratuita", geo: "Validador GeoJSON", pricing: "Gratis y contacto", importers: "Para importadores", app: "Mi cuenta", impressum: "Aviso legal", privacy: "Privacidad", terms: "Condiciones", method: "Metodología" },
+    pl: { cta: "Bezpłatna weryfikacja", login: "Zaloguj", check: "Bezpłatna weryfikacja", geo: "Walidator GeoJSON", pricing: "Za darmo i kontakt", importers: "Dla importerów", app: "Moje konto", impressum: "Nota prawna", privacy: "Prywatność", terms: "Regulamin", method: "Metodologia" }
   };
   // il nome non va mai da solo: sempre con la frase che spiega cosa fa
   var TAG = { en: "Easy EUDR check: coffee, cocoa, wood", de: "EUDR-Prüfung leicht gemacht: Kaffee, Kakao, Holz", it: "Verifica EUDR facile: caffè, cacao, legno",
@@ -123,8 +123,10 @@
   GP.nav = function () {
     var n = NAV[GP.lang] || NAV.en, el = document.getElementById("gpnav"), ft = document.getElementById("gpfoot");
     if (el) el.innerHTML = '<div class="in"><a class="logo" href="' + GP.url("index.html") + '">' + LEAF + '<span class="nm">EUDRzy<small class="tg">' + GP.tagline() + '</small></span></a>' +
-      '<a class="l" href="' + GP.url("index.html#choose") + '">' + n.check + '</a><a class="l" href="' + GP.url("pricing.html") + '">' + n.pricing + '</a>' +
-      '<a class="l" href="' + GP.url("geojson-validator.html") + '">' + n.geo + '</a>' + '<a class="l" href="' + GP.url("importers.html") + '">' + n.importers + '</a><a class="btn sm" href="/app.html">' + n.app + '</a>' +
+      // stessa barra delle pagine caffè/cacao/legno: link, «Accedi», pulsante verde «Verifica gratis», lingua
+      '<a class="l" href="' + GP.url("pricing.html") + '">' + n.pricing + '</a>' +
+      '<a class="l" href="' + GP.url("geojson-validator.html") + '">' + n.geo + '</a>' + '<a class="l" href="' + GP.url("importers.html") + '">' + n.importers + '</a>' +
+      '<a class="l" href="/app.html">' + n.login + '</a><a class="btn sm" href="' + GP.url("index.html#choose") + '">' + n.cta + '</a>' +
       '<select class="langsel" aria-label="Language">' + GP.LANGS.map(function (l) { return '<option value="' + l + '">' + LANGNAME[l] + '</option>'; }).join("") + '</select></div>';
     if (ft) ft.innerHTML = '<div class="wrap">© EUDRzy · <a href="/impressum.html">' + n.impressum + '</a><a href="/privacy.html">' + n.privacy +
       '</a><a href="/terms.html">' + n.terms + '</a><a href="' + GP.url("method.html") + '">' + n.method + '</a>' +

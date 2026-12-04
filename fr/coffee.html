@@ -62,16 +62,17 @@
   a{color:var(--accent-ink);}
   .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;}
   nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 88%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
-  .nav{display:flex;align-items:center;gap:.8rem;max-width:1120px;margin:0 auto;padding:.7rem clamp(16px,4vw,32px);}
-  .logo{display:flex;align-items:center;gap:.5rem;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:1.15rem;margin-right:auto;}
+  .nav{display:flex;align-items:center;gap:1rem;max-width:1080px;margin:0 auto;padding:.7rem clamp(16px,4vw,32px);}
+  .logo{display:flex;align-items:center;gap:.45rem;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:1.15rem;margin-right:auto;}
   .logo .leaf{width:24px;height:24px;}
-  .logo .nm{display:flex;flex-direction:column;line-height:1.1;font-size:1.2rem;letter-spacing:-.02em;}
-  .logo .tg{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.74rem;letter-spacing:0;white-space:nowrap;font-weight:500;text-transform:none;color:var(--accent-ink);margin-top:.15rem;}
+  .logo .nm{display:flex;flex-direction:column;line-height:1.05;}
+  .logo .tg{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.74rem;letter-spacing:0;white-space:nowrap;font-weight:500;text-transform:none;color:var(--ink);margin-top:.15rem;}
   .logo{text-decoration:none;color:var(--ink);}
-  .nav a.lnk{font-size:.85rem;color:var(--ink-soft);text-decoration:none;}
+  .nav a.lnk{font-size:.86rem;color:var(--ink-soft);text-decoration:none;}
   .nav a.lnk:hover{color:var(--ink);}
   .langsel{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.74rem;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:.38rem .5rem;cursor:pointer;max-width:9.5rem}
   .nav a.lnk,.nav .btn{white-space:nowrap;}
+  .nav .btn.sm{padding:.45rem .75rem;font-size:.8rem;line-height:1.25;box-shadow:none;}  /* come la barra delle altre pagine */
   .nav a.lnk[href^="#"]{display:none;}  /* menu troppo largo in IT/FR/PL: le ancore interne restano nei bottoni della pagina */
   @media(max-width:1100px){.nav a.lnk[href*="importers"],.nav a.lnk[href*="geojson"]{display:none;}}
   @media(max-width:920px){.nav a.lnk[href*="pricing"]{display:none;}}
@@ -210,6 +211,10 @@
   /* ===== look per materia prima (caffè, cacao, legno): stesso strumento, materiale diverso =====
      il verde/rosso degli esiti non cambia: ha un significato (a posto / a rischio) */
   body{overflow-x:hidden;}
+  /* barra in alto identica su tutte le pagine: verde EUDRzy, mai il colore della materia prima */
+  nav .nav{--accent:#1E6A48;--accent-soft:#E2EFE7;--accent-ink:#17583B}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav .nav{--accent:#5CC28E;--accent-soft:#16301F;--accent-ink:#86D6AC}}
+  :root[data-theme="dark"] nav .nav{--accent:#5CC28E;--accent-soft:#16301F;--accent-ink:#86D6AC}
   :root[data-commodity="coffee"]{--accent:#6F3B22;--accent-soft:#F2E6DC;--accent-ink:#5A2F1B;--cm-bg:#F4EBE2;--cm-line:#E2CDBB;--cm-motif:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22 viewBox=%220 0 140 140%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22%3E%3Cg transform=%22rotate%28-30 40 40%29%22%3E%3Cellipse cx=%2240%22 cy=%2240%22 rx=%2217%22 ry=%2224%22/%3E%3Cpath d=%22M45 17 C33 30 47 50 35 63%22/%3E%3C/g%3E%3Cg transform=%22rotate%2825 104 102%29%22%3E%3Cellipse cx=%22104%22 cy=%22102%22 rx=%2215%22 ry=%2221%22/%3E%3Cpath d=%22M108 82 C98 94 110 110 100 122%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");--cm-size:140px 140px;}
   :root[data-commodity="cocoa"]{--accent:#9A5418;--accent-soft:#F6E8D3;--accent-ink:#7D430F;--cm-bg:#F7EEDD;--cm-line:#EAD5AE;--cm-motif:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22170%22 viewBox=%220 0 170 170%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22%3E%3Cg transform=%22rotate%28-35 50 60%29%22%3E%3Cpath d=%22M50 18 C72 30 76 92 50 104 C24 92 28 30 50 18 Z%22/%3E%3Cpath d=%22M50 22 V100%22/%3E%3Cpath d=%22M40 28 C33 50 34 80 42 98%22/%3E%3Cpath d=%22M60 28 C67 50 66 80 58 98%22/%3E%3C/g%3E%3Cg transform=%22rotate%2840 128 128%29%22%3E%3Cpath d=%22M128 96 C144 104 146 150 128 158 C110 150 112 104 128 96 Z%22/%3E%3Cpath d=%22M128 100 V154%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");--cm-size:170px 170px;}
   :root[data-commodity="wood"]{--accent:#7A5530;--accent-soft:#EFE6D8;--accent-ink:#5E4123;--cm-bg:#F1EBE1;--cm-line:#DDD0BA;--cm-motif:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22 viewBox=%220 0 260 260%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22%3E%3Cellipse cx=%22130%22 cy=%22130%22 rx=%22118%22 ry=%22106%22/%3E%3Cellipse cx=%22127%22 cy=%22132%22 rx=%2296%22 ry=%2285%22/%3E%3Cellipse cx=%22125%22 cy=%22134%22 rx=%2276%22 ry=%2266%22/%3E%3Cellipse cx=%22123%22 cy=%22135%22 rx=%2257%22 ry=%2249%22/%3E%3Cellipse cx=%22121%22 cy=%22136%22 rx=%2239%22 ry=%2233%22/%3E%3Cellipse cx=%22120%22 cy=%22137%22 rx=%2222%22 ry=%2218%22/%3E%3Cellipse cx=%22119%22 cy=%22137%22 rx=%228%22 ry=%227%22/%3E%3C/g%3E%3C/svg%3E");--cm-size:260px 260px;}
@@ -326,8 +331,8 @@
     <a class="lnk" href="/fr/geojson-validator.html" data-i18n="nav_geo">Vérification GeoJSON</a>
     <a class="lnk" href="/fr/importers.html" data-i18n="nav_imp">Pour les importateurs</a>
     <a class="lnk" href="/app.html" data-i18n="nav_login">Connexion</a>
-    <select class="langsel" id="langSel" aria-label="Language"><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option selected value="fr">FR · Français</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pl">PL · Polski</option></select>
     <a class="btn sm" href="#tool" data-i18n="nav_cta">Vérification gratuite</a>
+    <select class="langsel" id="langSel" aria-label="Language"><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option selected value="fr">FR · Français</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pl">PL · Polski</option></select>
   </div>
 </nav>
 

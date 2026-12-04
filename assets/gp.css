@@ -72,7 +72,11 @@ footer.ft a{color:var(--ink-soft);margin-right:1rem}
 .leaflet-tooltip.plot-label{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;font-weight:600;color:#15211B;background:rgba(255,255,255,.92);border:1px solid #C7B9A1;border-radius:4px;padding:1px 5px;box-shadow:none}
 .leaflet-tooltip.plot-label::before{display:none}
 .logo .nm{display:flex;flex-direction:column;line-height:1.05}
-.logo .tg{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.74rem;letter-spacing:0;white-space:nowrap;font-weight:500;text-transform:none;color:var(--accent-ink);margin-top:.15rem}
+.logo .tg{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:.74rem;letter-spacing:0;white-space:nowrap;font-weight:500;text-transform:none;color:var(--ink);margin-top:.15rem}
+nav.top .in{flex-wrap:nowrap}
+nav.top .btn{white-space:nowrap;line-height:1.25}
+@media(max-width:1100px){nav.top a.l[href*="importers"],nav.top a.l[href*="geojson"]{display:none}}
+@media(max-width:920px){nav.top a.l[href*="pricing"]{display:none}}
 @media(max-width:760px){nav.top a.l{display:none}nav.top .in{flex-wrap:nowrap}}
 @media(max-width:560px){nav.top .btn.sm{display:none}nav.top .langsel{max-width:8.5rem}}
 .grid>.card+.card{margin-top:0}

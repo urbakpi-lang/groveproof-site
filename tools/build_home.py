@@ -48,8 +48,8 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/gp.css?v=20261202">
-<script src="assets/gp.js"></script>
+<link rel="stylesheet" href="assets/gp.css?v=20261204">
+<script src="assets/gp.js?v=20261204"></script>
 <style>
 :root{{--canopy:#10382A;--leaf:#1E6A48;--contour:#CBD7CA;--signal:#A8322A;
   --coffee:#9E2F24;--coffee-d:#3B2418;--cocoa:#C07A1C;--cocoa-d:#3A2113;--wood:#9A6B3A;--wood-d:#2E2A20}}
