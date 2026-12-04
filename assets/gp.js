@@ -92,7 +92,7 @@
 
 
   // ---------- menu e piè di pagina ----------
-  var LEAF = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 26L47 11L66 19L90 13L87 45C80 60 93 73 86 90L52 86L30 94L8 74L16 52Z" style="fill:var(--accent,#1E6A48);stroke:var(--accent,#1E6A48)" stroke-width="5" stroke-linejoin="round"/><path d="M30 52L45 66L71 36" fill="none" style="stroke:var(--ground,#F6F7F4)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var LEAF = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 26L47 11L66 19L90 13L87 45C80 60 93 73 86 90L52 86L30 94L8 74L16 52Z" style="fill:#1E6A48;stroke:#1E6A48" stroke-width="5" stroke-linejoin="round"/><path d="M30 52L45 66L71 36" fill="none" style="stroke:var(--ground,#F6F7F4)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var NAV = {
     en: { check: "Free check", geo: "GeoJSON check", pricing: "Free & contact", importers: "For importers", app: "My account", impressum: "Legal notice", privacy: "Privacy", terms: "Terms", method: "Methodology" },
     de: { check: "Gratis-Check", geo: "GeoJSON-Prüfung", pricing: "Kostenlos & Kontakt", importers: "Für Importeure", app: "Mein Konto", impressum: "Impressum", privacy: "Datenschutz", terms: "AGB", method: "Methodik" },
