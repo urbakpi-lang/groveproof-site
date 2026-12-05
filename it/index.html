@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Il regolamento UE sulla deforestazione spiegato in modo semplice e una verifica satellitare gratuita dei tuoi appezzamenti per caffè, cacao e legno. Prove di legalità dei fornitori, registro e documenti DDS.">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/gp.css?v=20261204">
+<link rel="stylesheet" href="/assets/gp.css?v=20261205b">
 <script src="/assets/gp.js?v=20261204"></script>
 <style>
 :root{--canopy:#10382A;--leaf:#1E6A48;--contour:#CBD7CA;--signal:#A8322A;
@@ -94,7 +94,7 @@ main.home{max-width:none;padding:0}
 /* linea del tempo */
 .tl-p{max-width:44rem;color:var(--ink-soft);margin:.2rem 0 0;font-size:1.05rem}
 .dts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.6rem;align-items:stretch}
-.dt{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.4rem 1.3rem;display:flex;flex-direction:column}
+.dt{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.4rem 1.3rem;display:flex;flex-direction:column}
 .dt .k{font-size:.82rem;font-weight:600;color:var(--leaf);margin:0 0 .5rem}
 .dt .d{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:2.4rem;line-height:1;letter-spacing:-.02em;font-weight:750;color:var(--canopy);margin:0 0 .7rem;font-variant-numeric:tabular-nums}
 .dt h3{font-size:1.15rem;line-height:1.25;margin:0 0 .8rem}
@@ -105,12 +105,20 @@ main.home{max-width:none;padding:0}
 .dt.ref .d{color:var(--ink-soft)}
 .dt.now{background:var(--canopy);border-color:var(--canopy);color:#EEF3EE;box-shadow:0 18px 40px -24px rgba(16,56,42,.7)}
 .dt.now .k{color:#8FD3AE}.dt.now .d,.dt.now h3{color:#fff}.dt.now li{color:#C9D8CE}.dt.now li::before{background:#F0B44C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dt:not(.now) .k{color:var(--accent-ink)}}
+:root[data-theme="dark"] .dt:not(.now) .k{color:var(--accent-ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dt:not(.now) .d{color:var(--ink)}}
+:root[data-theme="dark"] .dt:not(.now) .d{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dt.ref .d{color:var(--ink-soft)}}
+:root[data-theme="dark"] .dt.ref .d{color:var(--ink-soft)}
 .dt .nx{position:absolute;top:-.75rem;right:1.1rem;background:#F0B44C;color:#10382A;font-weight:700;font-size:.78rem;border-radius:999px;padding:.25rem .7rem}
 .fine{margin-top:1.4rem;color:var(--ink-faint);font-size:.92rem}
 /* come funziona: una sequenza vera */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
 .steps div{padding:1.4rem 1.2rem 0 0}
 .steps .n{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:2.2rem;color:var(--leaf);line-height:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .steps .n{color:var(--accent-ink)}}
+:root[data-theme="dark"] .steps .n{color:var(--accent-ink)}
 .steps h3{margin:.6rem 0 .4rem;font-size:1.05rem}.steps p{margin:0;color:var(--ink-soft);line-height:1.5;font-size:.95rem}
 /* domande */
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:0 2rem;margin:0}

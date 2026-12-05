@@ -150,7 +150,7 @@ for k,d in L.items():
 <meta property="og:locale" content="{d['loc']}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/gp.css?v=20261204">
+<link rel="stylesheet" href="assets/gp.css?v=20261205b">
 <script src="assets/gp.js?v=20261204"></script>
 {style}
 <script type="application/ld+json">
