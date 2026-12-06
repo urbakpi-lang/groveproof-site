@@ -54,12 +54,16 @@
       <div><h1 style="margin:0">Statistiche</h1><div class="faint" id="period"></div></div>
       <div class="row">
         <div class="seg" id="seg"><button data-d="7">7 giorni</button><button data-d="30" class="on">30 giorni</button><button data-d="90">90 giorni</button><button data-d="365">1 anno</button></div>
+        <label class="faint" style="display:flex;gap:.35rem;align-items:center;font-size:.85rem;white-space:nowrap"><input type="checkbox" id="euOnly"> Solo Europa</label>
         <button class="btn sm ghost" id="out">Esci</button>
       </div>
     </div>
     <div id="msg"></div>
     <div class="kpis" id="kpis"></div>
 
+    <div class="card" id="goalsCard"><h3 style="margin-top:0">Test di validazione: obiettivi entro il 31/01/2027</h3>
+      <p class="faint" style="margin:.2rem 0 .8rem;font-size:.85rem">Valori nel periodo scelto in alto (per tutto il test usa «90 giorni»), solo Europa se la casella è spuntata. La lista d'attesa è il totale.</p>
+      <div class="funnel" id="goals"></div></div>
     <div class="card"><h3 style="margin-top:0">Visitatori unici al giorno</h3><div class="chart" id="chVisitors"></div></div>
     <div class="card"><h3 style="margin-top:0">Verifiche con dati propri al giorno</h3><div class="chart" id="chChecks"></div></div>
 
@@ -76,6 +80,14 @@
       <div class="kpis" id="totals" style="margin:0"></div>
     </div>
 
+    <div class="card">
+      <h3 style="margin-top:0">Lista d'attesa del piano a pagamento</h3>
+      <div class="scroll"><table class="t leads" id="waitlist"></table></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Commenti dopo la verifica («Ti è stato utile?»)</h3>
+      <div class="scroll"><table class="t leads" id="fb"></table></div>
+    </div>
     <div class="card">
       <h3 style="margin-top:0">Ultimi contatti</h3>
       <div class="scroll"><table class="t leads" id="leads"></table></div>
@@ -96,6 +108,7 @@
   var $=function(id){return document.getElementById(id);}, esc=GP.esc, days=30, data=null;
   var COUNTRY={DE:"Germania",AT:"Austria",CH:"Svizzera",IT:"Italia",FR:"Francia",ES:"Spagna",PL:"Polonia",NL:"Paesi Bassi",BE:"Belgio",LU:"Lussemburgo",PT:"Portogallo",IE:"Irlanda",GB:"Regno Unito",DK:"Danimarca",SE:"Svezia",NO:"Norvegia",FI:"Finlandia",CZ:"Cechia",SK:"Slovacchia",HU:"Ungheria",SI:"Slovenia",HR:"Croazia",GR:"Grecia",RO:"Romania",BG:"Bulgaria",EE:"Estonia",LV:"Lettonia",LT:"Lituania",MT:"Malta",CY:"Cipro",US:"Stati Uniti",CA:"Canada",CO:"Colombia",BR:"Brasile",PE:"Perù",MX:"Messico",GT:"Guatemala",HN:"Honduras",CR:"Costa Rica",ET:"Etiopia",KE:"Kenya",UG:"Uganda",RW:"Ruanda",VN:"Vietnam",ID:"Indonesia",IN:"India"};
   var LANG={en:"Inglese",de:"Tedesco",it:"Italiano",fr:"Francese",es:"Spagnolo",pl:"Polacco"};
+  function euOn(){ try{ return localStorage.getItem("gp_eu")!=="0"; }catch(e){ return true; } }
   function tok(){ try{ return sessionStorage.getItem("gp_admin")||""; }catch(e){ return ""; } }
   function show(v){ $("vLogin").classList.toggle("hide",v!=="login"); $("vApp").classList.toggle("hide",v!=="app"); }
   function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
@@ -105,7 +118,7 @@
     $("msg").innerHTML='<div class="notice info">Caricamento… (se il server dorme serve fino a un minuto)</div>';
     var r;
     for(var i=0;i<6;i++){
-      try{ r=await fetch(GP.API+"/admin/analytics?days="+days,{headers:{"X-Admin-Token":tok()}}); }catch(e){ r=null; }
+      try{ r=await fetch(GP.API+"/admin/analytics?days="+days+"&eu="+(euOn()?1:0),{headers:{"X-Admin-Token":tok()}}); }catch(e){ r=null; }
       if(r && r.status!==502 && r.status!==503) break;
       await new Promise(function(z){ setTimeout(z,12000); });
     }
@@ -156,7 +169,7 @@
   function render(){
     var c=data.current, p=data.previous, t=data.totals;
     $("period").textContent="Dal "+c.start.split("-").reverse().join("/")+" al "+c.end.split("-").reverse().join("/");
-    var K=[["Visitatori unici","visitors"],["Pagine viste","pageviews"],["Verifiche con dati propri","checks"],["Verifiche dell'esempio","checks_example"],["Appezzamenti verificati","plots_checked"],["Report salvati","reports"],["PDF scaricati","pdfs"],["Stampe dei risultati","prints"],["Nuovi account","signups"],["Contatti ricevuti","leads"]];
+    var K=[["Visitatori unici","visitors"],["Pagine viste","pageviews"],["Verifiche con dati propri","checks"],["Verifiche dell'esempio","checks_example"],["Appezzamenti verificati","plots_checked"],["Report salvati","reports"],["PDF scaricati","pdfs"],["Stampe dei risultati","prints"],["Lista d'attesa (nel periodo)","waitlist"],["«Utile»: sì","fb_yes"],["«Utile»: no","fb_no"],["Nuovi account","signups"],["Contatti ricevuti","leads"]];
     $("kpis").innerHTML=K.map(function(k){ return '<div class="card kpi"><div class="n">'+fmt(c[k[1]])+'</div><div class="k">'+k[0]+'</div>'+delta(c[k[1]],p[k[1]])+'</div>'; }).join("");
     barChart($("chVisitors"), data.daily, "visitors", "#2E7D52", "visitatori");
     barChart($("chChecks"), data.daily, "checks", "#8A5A2B", "verifiche");
@@ -169,6 +182,17 @@
     var plans=t.plans||{};
     $("totals").innerHTML=[["Account",t.orgs],["Piano Pro",plans.pro||0],["Piano Business",plans.business||0],["Appezzamenti salvati",t.plots],["Report salvati (totale)",t.reports],["Contatti (totale)",t.leads],["Pagine pubbliche attive",t.public_pages],["Badge mostrati nel periodo",c.badge_views]]
       .map(function(k){ return '<div class="card kpi" style="margin:0"><div class="n" style="font-size:1.5rem">'+fmt(k[1]||0)+'</div><div class="k">'+k[0]+'</div></div>'; }).join("");
+    var G=[["Persone che verificano i propri appezzamenti",c.check_visitors,30],["PDF scaricati",c.pdfs,15],["Iscritti alla lista d'attesa (totale)",t.waitlist||0,10],["Risposte «utile: sì»",c.fb_yes,10]];
+    $("goals").innerHTML=G.map(function(g){ var pct=Math.min(100,Math.round(g[1]*100/g[2]));
+      return '<div class="row"><div>'+esc(g[0])+'</div><div class="track"><div class="fill" style="width:'+pct+'%;'+(pct>=100?'background:var(--good,#2E7D52)':'')+'"></div></div><div class="num">'+fmt(g[1])+' <span>/ '+g[2]+'</span></div></div>'; }).join("");
+    var wl=data.waitlist||[];
+    $("waitlist").innerHTML=wl.length?'<tr><th>Data</th><th>Email</th><th>Azienda</th><th>Dettagli</th></tr>'+wl.map(function(l){
+      return '<tr><td class="mono">'+esc((l.at||"").slice(0,10))+'</td><td><a href="mailto:'+esc(l.email)+'">'+esc(l.email)+'</a></td><td>'+esc(l.company)+'</td><td>'+esc(l.message)+'</td></tr>'; }).join("")
+      :'<tr><td class="faint">Ancora nessun iscritto.</td></tr>';
+    var fb=data.feedback||[];
+    $("fb").innerHTML=fb.length?'<tr><th>Data</th><th>Utile</th><th>Commento</th><th>Pagina</th><th>Appezzamenti</th></tr>'+fb.map(function(f){
+      return '<tr><td class="mono">'+esc((f.at||"").slice(0,10))+'</td><td>'+(f.useful?'👍 sì':'👎 no')+'</td><td>'+esc(f.text||"—")+'</td><td>'+esc(f.page)+'</td><td class="mono">'+fmt(f.n)+(f.example?' <span class="faint">(esempio)</span>':'')+'</td></tr>'; }).join("")
+      :'<tr><td class="faint">Ancora nessuna risposta.</td></tr>';
     $("leads").innerHTML=data.leads.length?'<tr><th>Data</th><th>Email</th><th>Azienda</th><th>Da dove</th><th>Messaggio</th></tr>'+data.leads.map(function(l){
       return '<tr><td class="mono">'+esc((l.at||"").slice(0,10))+'</td><td><a href="mailto:'+esc(l.email)+'">'+esc(l.email)+'</a></td><td>'+esc(l.company)+'</td><td>'+esc([l.source,l.kind].filter(Boolean).join(" · "))+'</td><td>'+esc(l.message)+'</td></tr>'; }).join("")
       :'<tr><td class="faint">Ancora nessun contatto.</td></tr>';
@@ -181,6 +205,8 @@
   $("out").onclick=function(){ try{ sessionStorage.removeItem("gp_admin"); }catch(e){} data=null; show("login"); };
   document.querySelectorAll("#seg button").forEach(function(b){ b.onclick=function(){ days=+b.getAttribute("data-d");
     document.querySelectorAll("#seg button").forEach(function(x){ x.classList.toggle("on",x===b); }); load(); }; });
+  $("euOnly").checked=euOn();
+  $("euOnly").onchange=function(){ try{ localStorage.setItem("gp_eu",this.checked?"1":"0"); }catch(e){} load(); };
   try{ $("notrack").checked=localStorage.getItem("gp_notrack")==="1"; }catch(e){}
   $("notrack").onchange=function(){ try{ if(this.checked) localStorage.setItem("gp_notrack","1"); else localStorage.removeItem("gp_notrack"); }catch(e){} };
   $("sendWeekly").onclick=async function(){ var b=this; b.disabled=true; $("weeklyMsg").textContent="Invio…";
