@@ -1,0 +1,92 @@
+/* EUDRzy — verifica rapida nella home (scheda della testata, tabella, confronto 2020/oggi) */
+.qc{position:relative;margin:0}
+.qc .map{height:230px}
+.qc .lmap{position:absolute;inset:0;display:none;z-index:1}
+.qc .map.live .lmap{display:block}
+.qc .map.live .topo,.qc .map.live svg.plots{display:none}
+.qc .map .cap{z-index:2}
+.qc .map.live .cap{display:none}
+.qbody{padding:1rem 1.1rem 1.05rem}
+.qsub{margin:0 0 .8rem;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+.qcom{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin:0 0 .85rem;font-size:.82rem;color:var(--ink-faint)}
+.qcom span{margin-right:.2rem}
+.qcom button{font:600 .8rem "Bricolage Grotesque",system-ui,sans-serif;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:.28rem .7rem;cursor:pointer}
+.qcom button[aria-pressed="true"]{background:var(--canopy,#10382A);border-color:var(--canopy,#10382A);color:#fff}
+.qacts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.qlink{background:none;border:0;padding:.3rem .2rem;font:600 .88rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--accent-ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.qfmt{margin:.8rem 0 0;font-size:.8rem;color:var(--ink-faint);line-height:1.45}
+.qquota a{margin-left:auto}
+.qquota{margin:.85rem 0 0;padding-top:.75rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-soft);display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .4rem}
+.qquota:empty{display:none}
+.qdots{display:inline-flex;gap:3px;margin-right:.2rem}
+.qdot{width:8px;height:8px;border-radius:50%;background:var(--line-strong);display:inline-block}
+.qdot.on{background:var(--leaf,#1E6A48)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qdot.on{background:var(--accent)}}
+:root[data-theme="dark"] .qdot.on{background:var(--accent)}
+.qc textarea{width:100%;min-height:118px;font:400 .85rem "IBM Plex Mono",ui-monospace,monospace;background:var(--ground);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;padding:.6rem .7rem;margin:.4rem 0 .7rem;resize:vertical}
+.qc textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.qhelp{margin:.1rem 0 0;font-size:.82rem;color:var(--ink-soft)}
+.qc h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.1rem;margin:0 0 .3rem}
+.qsteps{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.qsteps li{display:grid;grid-template-columns:22px 1fr;gap:.15rem .6rem;align-items:start;color:var(--ink-faint)}
+.qsteps li::before{content:"";grid-row:span 2;width:16px;height:16px;margin-top:.15rem;border-radius:50%;border:2px solid var(--line-strong)}
+.qsteps li.run{color:var(--ink)}
+.qsteps li.run::before{border-color:var(--leaf,#1E6A48);border-right-color:transparent;animation:qspin .9s linear infinite}
+.qsteps li.done{color:var(--ink)}
+.qsteps li.done::before{background:var(--good,#2F8D5E) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--good,#2F8D5E)}
+.qsteps .l{font-weight:600;font-size:.92rem}
+.qsteps .d{font-size:.82rem;color:var(--ink-soft)}
+.qsteps .d:empty{display:none}
+@keyframes qspin{to{transform:rotate(360deg)}}
+.qerr{color:var(--bad,#A8322A);font-size:.88rem;margin:.8rem 0 .6rem}
+.qc .res{padding:0;margin:0 0 .8rem}
+.qc .res li{padding:0;display:block}
+.qrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:.6rem;width:100%;padding:.55rem .2rem;cursor:pointer;font-size:.92rem}
+.qrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.qrow i{width:10px;height:10px;border-radius:50%;flex:none}
+.qrow .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto}
+.qrow .vd{color:var(--ink-soft);font-size:.85rem;white-space:nowrap}
+.qrow .see{color:var(--accent-ink);font-size:.8rem;font-weight:600;white-space:nowrap}
+.qrow:hover .see{text-decoration:underline}
+.qc .res li.more{padding:.55rem .2rem;font-size:.85rem}
+.qdrop{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;border-radius:22px;border:3px dashed var(--leaf,#1E6A48);background:color-mix(in srgb,var(--surface) 88%,transparent);font:700 1.1rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink)}
+.qc.over .qdrop{display:flex}
+/* tabella completa */
+.qres{padding:3.2rem 0 0;scroll-margin-top:64px}
+.qres .qhead{display:flex;align-items:end;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;margin-bottom:1rem}
+.qres h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0}
+.qsum{display:flex;gap:.6rem;flex-wrap:wrap}
+.qs{display:flex;align-items:baseline;gap:.4rem;padding:.45rem .75rem;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.qs b{font:800 1.3rem "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.qs span{font-size:.82rem;color:var(--ink-soft)}
+.qs.ok b{color:var(--good)}.qs.risk b{color:var(--bad)}.qs.miss b{color:var(--warn)}.qs.err b{color:var(--ink-faint)}
+.qdl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0 .5rem}
+.qt td.n{color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.qt td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.qt .qsee{margin-left:.3rem;margin-top:.2rem}
+.qiss{margin:.3rem 0 0;padding-left:1rem;font-size:.8rem;color:var(--ink-soft);max-width:44ch}
+/* confronto 2020 / oggi */
+.qcmp{width:min(760px,94vw);border:0;border-radius:18px;padding:0;background:var(--surface);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.qcmp::backdrop{background:rgba(8,20,14,.62)}
+.qcmp-h{display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:1rem 1.1rem .8rem}
+.qcmp-h p{margin:0}.qcmp-h h3{margin:.15rem 0 .35rem;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.25rem}
+.qcw{--x:50%;position:relative;aspect-ratio:1/1;max-height:70vh;margin:0 auto;background:#0f1a14;overflow:hidden;touch-action:none}
+.qcw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.qcw img.b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.qcw.one img.b{clip-path:none}
+.qcw .bar{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.qcw .bar::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l-5 6 5 6M15 6l5 6-5 6' fill='none' stroke='%2310382A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.qcw.one .bar,.qcw.one input{display:none}
+.qcw input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.qcw input[type=range]:focus-visible+.ring{display:block}
+.qcw .ring{display:none;position:absolute;inset:4px;border:3px solid #F0B44C;border-radius:4px;pointer-events:none}
+.qcw .tag{position:absolute;top:10px;background:rgba(10,24,17,.82);color:#fff;font:600 .78rem "Bricolage Grotesque",system-ui,sans-serif;padding:.28rem .55rem;border-radius:7px;pointer-events:none}
+.qcw .tag.l{left:10px}.qcw .tag.r{right:10px}
+.qcw .spin{display:none;position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:qspin .9s linear infinite}
+.qcw.loading .spin{display:block}.qcw.loading .bar,.qcw.loading .tag{display:none}
+.qcmp .qnotes{padding:.7rem 1.1rem 1rem;display:grid;gap:.35rem}
+.qcmp .qnotes p{margin:0}
+#qcCmpMsg:empty{display:none}
+@media (max-width:560px){.qrow{flex-wrap:wrap;row-gap:.1rem}.qrow .nm{flex:1 1 60%}.qrow .vd{order:3;flex-basis:100%;padding-left:1.25rem;white-space:normal}}
+@media (max-width:900px){.qc .map{height:200px}.qcmp-h h3{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){.qsteps li.run::before,.qcw .spin{animation:none}}
