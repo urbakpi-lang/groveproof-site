@@ -50,7 +50,7 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/gp.css?v=20261205b">
 <script src="assets/gp.js?v=20261204"></script>
-<link rel="stylesheet" href="/assets/quick.css?v=20261207">
+<link rel="stylesheet" href="/assets/quick.css?v=20261207c">
 <style>
 :root{{--canopy:#10382A;--leaf:#1E6A48;--contour:#CBD7CA;--signal:#A8322A;
   --coffee:#9E2F24;--coffee-d:#3B2418;--cocoa:#C07A1C;--cocoa-d:#3A2113;--wood:#9A6B3A;--wood-d:#2E2A20}}
@@ -181,6 +181,7 @@ main.home{{max-width:none;padding:0}}
             <g font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="20" fill="currentColor"><text x="104" y="108">A</text><text x="262" y="132">B</text><text x="156" y="205">C</text></g>
           </svg>
           <div class="lmap" id="qcMap"></div>
+          <div class="qbusy" id="qcBusy" hidden aria-live="polite"><b id="qcBusyN"></b><span id="qcBusyL"></span><div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="qcBusyBar"></span></div></div>
           <figcaption class="cap" data-q="title">Check your plots now</figcaption>
         </div>
         <div class="qbody">
@@ -323,7 +324,8 @@ GP.strings = {strings};
 <script src="/assets/gjmsg.js?v=20261207"></script>
 <script src="/assets/xlsx-lite.js?v=20261207"></script>
 <script src="/assets/tables.js?v=20261207"></script>
-<script src="/assets/quick.js?v=20261207b"></script>
+<script src="/assets/stream.js?v=20261207"></script>
+<script src="/assets/quick.js?v=20261207c"></script>
 </body>
 </html>
 """
