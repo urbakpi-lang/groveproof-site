@@ -49,6 +49,7 @@
     var h = Object.assign({}, opts.headers || {});
     if (opts.body && typeof opts.body !== "string") { opts.body = JSON.stringify(opts.body); h["Content-Type"] = "application/json"; }
     var s = GP.session(); if (s) h.Authorization = "Bearer " + s;
+    try { var adm = sessionStorage.getItem("gp_admin"); if (adm) h["X-Admin-Token"] = adm; } catch (e) { }
     var r, tries = opts.retry === false ? 1 : 4, last;
     for (var i = 0; i < tries; i++) {
       try { r = await fetch(GP.API + path, Object.assign({}, opts, { headers: h })); if (r.status !== 502 && r.status !== 503) break; }

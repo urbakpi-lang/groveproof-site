@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
 <script src="/assets/leaflet/leaflet.js"></script>
 <script src="/assets/map.js"></script>
+<script src="/assets/quota.js?v=20261207"></script>
 <style>
   :root{
     --ground:#F6F7F4;--surface:#FFFFFF;--surface-2:#EDF0EA;--panel:#13201A;--ink:#15211B;--ink-soft:#4A574F;--ink-faint:#7D887F;
@@ -419,6 +420,8 @@
         </div>
         <label class="acc" id="accBox"><input type="checkbox" id="accChk"> <span id="accTxt">I use EUDRzy for my business and accept the <a href="/terms.html" target="_blank" rel="noopener">terms of use</a>. Results are a preliminary satellite screening, not proof or certification.</span></label>
         <div class="acc-need" id="accNeed" role="alert"></div>
+        <p class="faint" id="quotaLine" style="font-size:.82rem;margin:.4rem 0 0" aria-live="polite"></p>
+        <div class="notice err" id="quotaMsg" role="alert" hidden style="margin:.6rem 0"></div>
         <div class="toolbar">
           <span class="note mono" data-i18n="tip" style="font-size:.8rem;color:var(--ink-faint)">Consejo: polígonos a partir de 4 ha, coordenadas de punto por debajo de 4 ha (norma EUDR). Grados decimales, 6 decimales. Suba un GeoJSON o KML para verificar polígonos reales.</span>
         </div>
@@ -850,6 +853,7 @@
   });
   function setLang(l){
     lang=['en','de','fr','it','es','pl'].indexOf(l)>=0?l:'en';
+    try{ GPQ.init(API_URL, lang, document.getElementById('quotaLine')); }catch(e){}
     try{ localStorage.setItem('gp_lang',lang); }catch(e){}
     document.getElementById('langSel').value=lang;
     applyLang();
@@ -1041,9 +1045,11 @@
         for(var attempt=0; attempt<4 && !data; attempt++){
           if(attempt>0){ btn.textContent=({de:'Server startet… ',it:'Avvio del server… ',fr:'Démarrage du serveur… ',es:'Iniciando el servidor… ',pl:'Uruchamianie serwera… '}[lang]||'Waking server… ')+attempt+'/3'; await new Promise(function(r){setTimeout(r,15000);}); }
           try{
-            var res=await fetch(API_URL.replace(/\/$/,'')+'/check',{method:'POST',headers:NT({'Content-Type':'application/json'}),body:body});
+            var res=await fetch(API_URL.replace(/\/$/,'')+'/check',{method:'POST',headers:GPQ.h(NT({'Content-Type':'application/json'})),body:body});
+            if(res.status===429||res.status===413){ var qd=await res.json().catch(function(){return null;}), qm=GPQ.handle(res,qd);
+              if(qm){ var qb=document.getElementById('quotaMsg'); qb.innerHTML=qm; qb.hidden=false; qb.scrollIntoView({behavior:'smooth',block:'center'}); return; } }
             if(!res.ok) throw new Error('HTTP '+res.status);
-            data=await res.json();
+            data=await res.json(); GPQ.handle(res,data); document.getElementById('quotaMsg').hidden=true;
           }catch(e){ lastErr=e; }
         }
         if(!data) throw lastErr||new Error('no response');
