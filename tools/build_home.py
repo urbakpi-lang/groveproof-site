@@ -169,7 +169,7 @@ main.home{{max-width:none;padding:0}}
         <p class="kick" data-t="eye">{eye}</p>
         <h1 data-t="h">{h}</h1>
         <p class="lead" data-t="p">{p}</p>
-        <div class="acts"><a class="btn lg" href="#choose" data-t="cta1">{cta1}</a><a class="btn lg ghost" href="#eudr" data-t="cta2">{cta2}</a></div>
+        <div class="acts"><a class="btn lg" href="#qc" data-t="cta1">{cta1}</a><a class="btn lg ghost" href="#eudr" data-t="cta2">{cta2}</a></div>
       </div>
       <figure class="plotcard qc" id="qc">
         <div class="map" id="qcMapBox">
@@ -300,7 +300,7 @@ main.home{{max-width:none;padding:0}}
   <section class="band"><div class="topo"></div><div class="in">
     <h2 data-t="band_h">{band_h}</h2>
     <p data-t="band_p">{band_p}</p>
-    <a class="btn lg" href="#choose" data-t="cta1">{cta1}</a>
+    <a class="btn lg" href="#qc" data-t="cta1">{cta1}</a>
   </div></section>
 </main>
 <footer class="ft" id="gpfoot"></footer>
