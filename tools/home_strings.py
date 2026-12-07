@@ -1,6 +1,6 @@
 # Testi della home del portale EUDRzy (index.html) in 6 lingue.
 # Genera con: python3 tools/build_home.py  e poi  node tools/build-lang.mjs <sito>
-# Fonti: Reg. (UE) 2023/1115 modificato dal Reg. (UE) 2025/2650 (date verificate 01–02/12/2026, vedi groveproof/portale-eudr.md).
+# Fonti: Reg. (UE) 2023/1115 modificato dal Reg. (UE) 2025/2650 (date verificate 01–02/12/2026, vedi il doc di progetto portale-eudr.md).
 
 HOME = {
  "en": {

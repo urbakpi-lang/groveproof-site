@@ -1,6 +1,6 @@
 # Testi delle pagine per materia prima (cacao, legno) in 6 lingue.
 # Le pagine si generano con: python3 tools/build_commodity.py  e poi  node tools/build-lang.mjs <sito>
-# Fonti: Reg. (UE) 2023/1115 modificato dal 2025/2650; date verificate il 01–02/12/2026 (vedi groveproof/portale-eudr.md).
+# Fonti: Reg. (UE) 2023/1115 modificato dal 2025/2650; date verificate il 01–02/12/2026 (vedi il doc di progetto portale-eudr.md).
 
 COMMON = {
   "en": {"c_lbl": "Raw material:", "c_coffee": "Coffee", "c_cocoa": "Cocoa", "c_wood": "Wood",
