@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://eudrzy.com/</loc><lastmod>2026-11-24</lastmod><priority>1.0</priority></url>
-  <url><loc>https://eudrzy.com/eudr-kaffee-roesterei.html</loc><lastmod>2026-11-24</lastmod><priority>0.9</priority>
+  <url><loc>https://eudrzy.com/eudr-kaffee-roesterei.html</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://eudrzy.com/eudr-kaffee-roesterei.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eudrzy.com/eudr-coffee-roasters.html"/></url>
-  <url><loc>https://eudrzy.com/eudr-coffee-roasters.html</loc><lastmod>2026-11-24</lastmod><priority>0.9</priority>
+  <url><loc>https://eudrzy.com/eudr-coffee-roasters.html</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://eudrzy.com/eudr-coffee-roasters.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://eudrzy.com/eudr-kaffee-roesterei.html"/></url>
   <url><loc>https://eudrzy.com/eudr-checkliste.html</loc><lastmod>2026-11-24</lastmod><priority>0.8</priority></url>
@@ -48,6 +48,12 @@
   <url><loc>https://eudrzy.com/geojson-traces-guide.html</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://eudrzy.com/geojson-traces-guide.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://eudrzy.com/geojson-traces-anleitung.html"/></url>
+  <url><loc>https://eudrzy.com/referenznummer-sorgfaltserklaerung.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eudrzy.com/referenznummer-sorgfaltserklaerung.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eudrzy.com/dds-reference-number.html"/></url>
+  <url><loc>https://eudrzy.com/dds-reference-number.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eudrzy.com/dds-reference-number.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eudrzy.com/referenznummer-sorgfaltserklaerung.html"/></url>
   <url><loc>https://eudrzy.com/cocoa.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://eudrzy.com/wood.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://eudrzy.com/de/cocoa.html</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
