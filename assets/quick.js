@@ -18,6 +18,7 @@
       p_ph: "Finca La Esperanza, 4.531234, -75.681234\nSidama 07; 6,733300; 38,416700", p_go: "Check", cancel: "Cancel",
       s_read: "Reading the file", s_read_ok: "%n plot(s) read · %f fixed automatically · %e with errors",
       s_sat: "Satellite check (2020 baseline and forest loss since)", s_wake: "The server is starting up, this can take up to a minute…",
+      prog: "%d of %t plots checked", prog0: "Starting the satellite check…", busy: "Check in progress", 
       s_sat_ok: "Done", res_h: "Results", res_all: "Full table and downloads", res_new: "Check another file",
       res_more: "+%n more in the table", see: "2020 vs today",
       err_file: "The file could not be read:", err_none: "No plot with valid coordinates was found.",
@@ -51,6 +52,7 @@
       p_ph: "Finca La Esperanza, 4.531234, -75.681234\nSidama 07; 6,733300; 38,416700", p_go: "Prüfen", cancel: "Abbrechen",
       s_read: "Datei wird gelesen", s_read_ok: "%n Grundstück(e) gelesen · %f automatisch korrigiert · %e mit Fehlern",
       s_sat: "Satellitenprüfung (Stand 2020 und Waldverlust seitdem)", s_wake: "Der Server startet, das kann bis zu einer Minute dauern…",
+      prog: "%d von %t Grundstücken geprüft", prog0: "Satellitenprüfung startet…", busy: "Prüfung läuft", 
       s_sat_ok: "Fertig", res_h: "Ergebnis", res_all: "Ganze Tabelle und Downloads", res_new: "Weitere Datei prüfen",
       res_more: "+%n weitere in der Tabelle", see: "2020 vs. heute",
       err_file: "Die Datei konnte nicht gelesen werden:", err_none: "Kein Grundstück mit gültigen Koordinaten gefunden.",
@@ -84,6 +86,7 @@
       p_ph: "Finca La Esperanza, 4.531234, -75.681234\nSidama 07; 6,733300; 38,416700", p_go: "Verifica", cancel: "Annulla",
       s_read: "Lettura del file", s_read_ok: "%n appezzamento/i letti · %f corretti in automatico · %e con errori",
       s_sat: "Verifica satellitare (situazione 2020 e perdita di foresta da allora)", s_wake: "Il server si sta avviando, può servire fino a un minuto…",
+      prog: "%d di %t appezzamenti verificati", prog0: "Avvio della verifica satellitare…", busy: "Verifica in corso", 
       s_sat_ok: "Fatto", res_h: "Risultati", res_all: "Tabella completa e download", res_new: "Verifica un altro file",
       res_more: "+%n altri nella tabella", see: "2020 e oggi",
       err_file: "Il file non si può leggere:", err_none: "Nessun appezzamento con coordinate valide.",
@@ -117,6 +120,7 @@
       p_ph: "Finca La Esperanza, 4.531234, -75.681234\nSidama 07; 6,733300; 38,416700", p_go: "Vérifier", cancel: "Annuler",
       s_read: "Lecture du fichier", s_read_ok: "%n parcelle(s) lue(s) · %f corrigée(s) automatiquement · %e avec erreurs",
       s_sat: "Vérification satellite (situation 2020 et perte de forêt depuis)", s_wake: "Le serveur démarre, cela peut prendre jusqu'à une minute…",
+      prog: "%d parcelles vérifiées sur %t", prog0: "Démarrage de la vérification satellite…", busy: "Vérification en cours", 
       s_sat_ok: "Terminé", res_h: "Résultats", res_all: "Tableau complet et téléchargements", res_new: "Vérifier un autre fichier",
       res_more: "+%n autres dans le tableau", see: "2020 et aujourd'hui",
       err_file: "Le fichier n'a pas pu être lu :", err_none: "Aucune parcelle avec des coordonnées valides.",
@@ -150,6 +154,7 @@
       p_ph: "Finca La Esperanza, 4.531234, -75.681234\nSidama 07; 6,733300; 38,416700", p_go: "Verificar", cancel: "Cancelar",
       s_read: "Lectura del archivo", s_read_ok: "%n parcela(s) leída(s) · %f corregida(s) automáticamente · %e con errores",
       s_sat: "Verificación satelital (situación 2020 y pérdida de bosque desde entonces)", s_wake: "El servidor se está iniciando, puede tardar hasta un minuto…",
+      prog: "%d de %t parcelas verificadas", prog0: "Iniciando la verificación satelital…", busy: "Verificación en curso", 
       s_sat_ok: "Hecho", res_h: "Resultados", res_all: "Tabla completa y descargas", res_new: "Verificar otro archivo",
       res_more: "+%n más en la tabla", see: "2020 y hoy",
       err_file: "No se pudo leer el archivo:", err_none: "No se encontró ninguna parcela con coordenadas válidas.",
@@ -183,6 +188,7 @@
       p_ph: "Finca La Esperanza, 4.531234, -75.681234\nSidama 07; 6,733300; 38,416700", p_go: "Sprawdź", cancel: "Anuluj",
       s_read: "Odczyt pliku", s_read_ok: "Odczytano działki: %n · poprawiono automatycznie: %f · z błędami: %e",
       s_sat: "Weryfikacja satelitarna (stan z 2020 r. i utrata lasu od tego czasu)", s_wake: "Serwer się uruchamia, to może potrwać do minuty…",
+      prog: "Sprawdzono %d z %t działek", prog0: "Uruchamianie weryfikacji satelitarnej…", busy: "Weryfikacja w toku", 
       s_sat_ok: "Gotowe", res_h: "Wyniki", res_all: "Pełna tabela i pliki do pobrania", res_new: "Sprawdź inny plik",
       res_more: "+%n w tabeli", see: "2020 i dziś",
       err_file: "Nie udało się odczytać pliku:", err_none: "Nie znaleziono działki z prawidłowymi współrzędnymi.",
@@ -340,22 +346,37 @@
     st.busy = true;
     try { await runSat2(ok, opts); } finally { st.busy = false; }
   }
+  function busy(on, done, total, text) {
+    card.classList.toggle("busy", !!on); $("qcBusy").hidden = !on;
+    if (!on) return;
+    $("qcBusyN").textContent = total ? done + " / " + total : "";
+    $("qcBusyL").textContent = text || T("busy");
+    var pct = total ? Math.round(100 * done / total) : 0;
+    $("qcBusyBar").style.width = Math.max(3, pct) + "%";
+    $("qcBusyBar").parentNode.setAttribute("aria-valuenow", pct);
+  }
   async function runSat2(ok, opts) {
-    step("qs2", "run", "");
-    GP.onWaking = function () { step("qs2", "run", T("s_wake")); };
+    step("qs2", "run", T("prog0")); busy(true, 0, ok.length, T("prog0"));
     var body = { plots: ok.map(function (p) { var o = { plot_id: p.plot_id, origine: p.origine, lat: p.lat, lng: p.lng, area_ha: p.area_ha }; if (p.geometry) o.geometry = p.geometry; return o; }),
       lang: GP.lang, commodity: st.commodity };
     var path = opts.example ? "/check" : "/quick/check";
     if (opts.example) body.example = true;
-    var r, data;
-    try { r = await GP.api(path, { method: "POST", body: body, raw: true }); data = await r.json().catch(function () { return null; }); }
-    catch (e) { GP.onWaking = null; return fail(T("err_net")); }
-    GP.onWaking = null;
+    var hd = {}; var s = GP.session(); if (s) hd.Authorization = "Bearer " + s;
+    try { var adm = sessionStorage.getItem("gp_admin"); if (adm) hd["X-Admin-Token"] = adm; } catch (e) { }
+    var res;
+    try {
+      res = await window.GPStream.check(GP.API + path, body, hd, {
+        onWaking: function () { step("qs2", "run", T("s_wake")); busy(true, 0, ok.length, T("s_wake")); },
+        onItem: function (d, n) { var m = F("prog", { d: d, t: n }); step("qs2", "run", m); busy(true, d, n, m); }
+      });
+    } catch (e) { busy(false); return fail(T("err_net")); }
+    busy(false);
+    var r = res, data = res.data;
     if (r.status === 429 && data && data.detail && data.detail.code === "quota") { if (st.quota) st.quota.left = 0; quotaLine(); return showQuota(); }
     if (r.status === 413 && data && data.detail && data.detail.max) { if (st.quota) st.quota.max_plots = data.detail.max; return start(st.file, st._content, opts); }
-    if (!r.ok || !data) return fail(T("err_net"));
+    if (!r.ok || !data || !data.results) return fail(T("err_net"));
     if (data.quota) { st.quota = data.quota; quotaLine(); }
-    var byId = {}; ok.forEach(function (p, k) { p.res = data.results[k]; byId[p.i] = p; });
+    ok.forEach(function (p, k) { p.res = data.results[k]; });
     st.results = data.results;
     step("qs2", "done", T("s_sat_ok"));
     showResults();

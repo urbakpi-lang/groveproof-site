@@ -32,6 +32,20 @@
 <script src="/assets/leaflet/leaflet.js"></script>
 <script src="/assets/map.js"></script>
 <script src="/assets/quota.js?v=20261207"></script>
+<script src="/assets/stream.js?v=20261207"></script>
+<style>
+.chk{position:sticky;top:70px;z-index:20;margin:0 0 .9rem;padding:1rem 1.1rem;border-radius:14px;background:#10382A;color:#fff;box-shadow:0 0 0 3px #F0B44C}
+.chk[hidden]{display:none}
+.chk-t{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.chk-t b{font:800 1.9rem/1 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.chk-t span{font-weight:600}
+.chk .qbar{width:100%;height:10px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:.7rem}
+.chk .qbar span{display:block;height:100%;width:3%;border-radius:999px;background:#F0B44C;transition:width .4s ease;background-image:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;animation:chkshine 1.4s linear infinite}
+@keyframes chkshine{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.chk .qbar span{animation:none;transition:none}}
+@media print{.chk{display:none!important}}
+#runBtn.busy{opacity:1;color:#fff;background:linear-gradient(90deg,#1E6A48 var(--p,3%),#10382A var(--p,3%));box-shadow:0 0 0 3px #F0B44C;cursor:progress}
+</style>
 <style>
   :root{
     --ground:#F6F7F4;--surface:#FFFFFF;--surface-2:#EDF0EA;--panel:#13201A;--ink:#15211B;--ink-soft:#4A574F;--ink-faint:#7D887F;
@@ -415,6 +429,7 @@
         <button class="btn sm" id="runBtn" data-i18n="btn_run">Uruchom bezpłatną weryfikację</button>
       </div>
       <div class="body">
+        <div class="chk" id="chkBox" hidden role="status" aria-live="polite"><div class="chk-t"><b id="chkN"></b><span id="chkL"></span></div><div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="chkBar"></span></div></div>
         <div class="scroll">
           <table class="plots">
             <thead><tr>
@@ -833,18 +848,29 @@
       var body=JSON.stringify({plots:complete.map(function(p){var o={plot_id:p.id,origine:p.c,area_ha:isNaN(p.a)?null:p.a};
         if(!isNaN(p.lat)) o.lat=p.lat; if(!isNaN(p.lng)) o.lng=p.lng; if(p.geom) o.geometry=p.geom; return o;}), lang:lang, commodity:(document.documentElement.getAttribute('data-commodity')||'coffee'), example:fromExample});
       try{
-        // Render free si addormenta: la prima chiamata può fallire (502/503) mentre si sveglia → riprova.
-        var data=null, lastErr=null;
-        for(var attempt=0; attempt<4 && !data; attempt++){
-          if(attempt>0){ btn.textContent=({de:'Server startet… ',it:'Avvio del server… ',fr:'Démarrage du serveur… ',es:'Iniciando el servidor… ',pl:'Uruchamianie serwera… '}[lang]||'Waking server… ')+attempt+'/3'; await new Promise(function(r){setTimeout(r,15000);}); }
-          try{
-            var res=await fetch(API_URL.replace(/\/$/,'')+'/check',{method:'POST',headers:GPQ.h(NT({'Content-Type':'application/json'})),body:body});
-            if(res.status===429||res.status===413){ var qd=await res.json().catch(function(){return null;}), qm=GPQ.handle(res,qd);
-              if(qm){ var qb=document.getElementById('quotaMsg'); qb.innerHTML=qm; qb.hidden=false; qb.scrollIntoView({behavior:'smooth',block:'center'}); return; } }
-            if(!res.ok) throw new Error('HTTP '+res.status);
-            data=await res.json(); GPQ.handle(res,data); document.getElementById('quotaMsg').hidden=true;
-          }catch(e){ lastErr=e; }
-        }
+        // risposta in streaming: un esito per appezzamento appena pronto → avanzamento vero («12 di 41»)
+        var PT={en:['Check in progress','%d of %t plots checked','Starting the satellite check…','The server is starting up, this can take up to a minute…'],
+          de:['Prüfung läuft','%d von %t Grundstücken geprüft','Satellitenprüfung startet…','Der Server startet, das kann bis zu einer Minute dauern…'],
+          it:['Verifica in corso','%d di %t appezzamenti verificati','Avvio della verifica satellitare…','Il server si sta avviando, può servire fino a un minuto…'],
+          fr:['Vérification en cours','%d parcelles vérifiées sur %t','Démarrage de la vérification satellite…','Le serveur démarre, cela peut prendre jusqu\'à une minute…'],
+          es:['Verificación en curso','%d de %t parcelas verificadas','Iniciando la verificación satelital…','El servidor se está iniciando, puede tardar hasta un minuto…'],
+          pl:['Weryfikacja w toku','Sprawdzono %d z %t działek','Uruchamianie weryfikacji satelitarnej…','Serwer się uruchamia, to może potrwać do minuty…']}[lang]||null;
+        PT=PT||['Check in progress','%d of %t plots checked','Starting the satellite check…','The server is starting up, this can take up to a minute…'];
+        var cb=document.getElementById('chkBox'), total=complete.length;
+        function prog(d,n,txt){ cb.hidden=false; document.getElementById('chkN').textContent=n?d+' / '+n:''; document.getElementById('chkL').textContent=txt||PT[1].replace('%d',d).replace('%t',n);
+          var pc=n?Math.round(100*d/n):0; document.getElementById('chkBar').style.width=Math.max(3,pc)+'%'; cb.querySelector('.qbar').setAttribute('aria-valuenow',pc);
+          btn.textContent=PT[0]+'… '+(n?d+'/'+n:''); btn.classList.add('busy'); btn.style.setProperty('--p',Math.max(3,pc)+'%'); }
+        prog(0,total,PT[2]); cb.scrollIntoView({behavior:'smooth',block:'nearest'});
+        var data=null, lastErr=null, sres=null;
+        try{
+          sres=await GPStream.check(API_URL.replace(/\/$/,'')+'/check', JSON.parse(body), GPQ.h(NT({})),
+            {onWaking:function(){ prog(0,total,PT[3]); }, onItem:function(d,n){ prog(d,n); }});
+        }catch(e){ lastErr=e; }
+        cb.hidden=true; btn.classList.remove('busy');
+        if(sres&&(sres.status===429||sres.status===413)){ var qm=GPQ.handle({status:sres.status},sres.data);
+          if(qm){ var qb=document.getElementById('quotaMsg'); qb.innerHTML=qm; qb.hidden=false; qb.scrollIntoView({behavior:'smooth',block:'center'}); return; } }
+        if(sres&&sres.ok&&sres.data){ data=sres.data; GPQ.handle({status:200},data); document.getElementById('quotaMsg').hidden=true; }
+        else if(sres&&!lastErr) lastErr=new Error('HTTP '+sres.status);
         if(!data) throw lastErr||new Error('no response');
         lastApi=(data.results||[]).filter(function(r){return r&&!r.error;}); lastApiLang=lang; lastReport=null; fbReset();
         // esiti per posizione, non per codice: due appezzamenti con lo stesso codice non devono mai scambiarsi l'esito
