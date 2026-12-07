@@ -322,6 +322,7 @@ GP.strings = {strings};
 <script src="/assets/geojson-tool.js"></script>
 <script src="/assets/gjmsg.js?v=20261207"></script>
 <script src="/assets/xlsx-lite.js?v=20261207"></script>
+<script src="/assets/tables.js?v=20261207"></script>
 <script src="/assets/quick.js?v=20261207"></script>
 </body>
 </html>

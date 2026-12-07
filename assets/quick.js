@@ -271,7 +271,12 @@
 
   async function readInput(name, content) {
     await isoReady();
-    var r = window.GPV.read(name, content);
+    var r = null;
+    if (/\.(csv|txt|tsv)$/i.test(name) && window.GPTables) {
+      var tb = window.GPTables.toFc(content);
+      if (tb) r = { fc: tb.fc, notes: tb.notes };
+    }
+    if (!r) r = window.GPV.read(name, content);
     if (r.fatal) return { fatal: r.fatal };
     var bytes = new Blob([typeof content === "string" ? content : ""]).size;
     return window.GPV.validate(r.fc, bytes, r.notes);
