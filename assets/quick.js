@@ -419,7 +419,13 @@
   }
   function base() { return (st.file || "plots").replace(/\.[a-z0-9]+$/i, "").replace(/[^\w.-]+/g, "-").slice(0, 60) || "plots"; }
   function dlGeo() {
-    var feats = st.plots.filter(function (p) { return !p.errors.length; }).map(function (p) { return st.v.fc.features[p.i]; });
+    // solo le 4 proprietà del formato TRACES (ProducerName, ProducerCountry, ProductionPlace, Area)
+    var KEEP = ["ProducerName", "ProducerCountry", "ProductionPlace", "Area"];
+    var feats = st.plots.filter(function (p) { return !p.errors.length; }).map(function (p) {
+      var f = st.v.fc.features[p.i], pr = {};
+      KEEP.forEach(function (k) { if (f.properties && f.properties[k] != null && f.properties[k] !== "") pr[k] = f.properties[k]; });
+      return { type: "Feature", properties: pr, geometry: f.geometry };
+    });
     save(base() + "-traces.geojson", JSON.stringify({ type: "FeatureCollection", features: feats }), "application/geo+json");
   }
   function csvCell(v) { v = v == null ? "" : String(v); return /[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
