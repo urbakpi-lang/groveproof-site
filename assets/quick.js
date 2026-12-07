@@ -310,7 +310,7 @@
   }
   async function start(name, content, opts) {
     opts = opts || {};
-    st.file = name; st.example = !!opts.example; st.results = []; $("qres").classList.add("hide");
+    st.file = name; st.example = !!opts.example; st.results = []; $("qres").classList.add("hide"); $("qPdfMsg").innerHTML = "";
     panel("qcWork"); $("qcWorkErr").innerHTML = "";
     step("qs1", "run", ""); step("qs2", "", ""); $("qs1").querySelector(".l").textContent = T("s_read"); $("qs2").querySelector(".l").textContent = T("s_sat");
     var v;
@@ -328,7 +328,7 @@
       $("qcWorkErr").innerHTML = '<p class="qerr">' + esc(F("err_cap", { m: cap, n: ok.length })) + '</p><div class="qacts"><button class="btn sm" id="qcCap">' +
         esc(F("cap_first", { m: cap })) + '</button><a class="btn sm ghost" href="/app.html">' + esc(T("signup")) + '</a></div>';
       step("qs2", "", "");
-      $("qcCap").onclick = function () { opts.capped = true; runSat(ok.slice(0, cap), opts); };
+      $("qcCap").onclick = function () { $("qcWorkErr").innerHTML = ""; opts.capped = true; runSat(ok.slice(0, cap), opts); };
       return;
     }
     runSat(ok, opts);
@@ -336,6 +336,11 @@
   function fail(msg) { $("qcWorkErr").innerHTML = '<p class="qerr">' + esc(msg) + '</p><button class="btn sm ghost" id="qcBack">' + esc(T("res_new")) + '</button>'; $("qcBack").onclick = reset; step("qs2", "", ""); }
 
   async function runSat(ok, opts) {
+    if (st.busy) return;                       // un solo invio per file: un doppio clic non consuma due verifiche
+    st.busy = true;
+    try { await runSat2(ok, opts); } finally { st.busy = false; }
+  }
+  async function runSat2(ok, opts) {
     step("qs2", "run", "");
     GP.onWaking = function () { step("qs2", "run", T("s_wake")); };
     var body = { plots: ok.map(function (p) { var o = { plot_id: p.plot_id, origine: p.origine, lat: p.lat, lng: p.lng, area_ha: p.area_ha }; if (p.geometry) o.geometry = p.geometry; return o; }),

@@ -323,7 +323,7 @@ GP.strings = {strings};
 <script src="/assets/gjmsg.js?v=20261207"></script>
 <script src="/assets/xlsx-lite.js?v=20261207"></script>
 <script src="/assets/tables.js?v=20261207"></script>
-<script src="/assets/quick.js?v=20261207"></script>
+<script src="/assets/quick.js?v=20261207b"></script>
 </body>
 </html>
 """
