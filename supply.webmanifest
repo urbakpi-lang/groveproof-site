@@ -1,0 +1,14 @@
+{
+  "name": "EUDRzy — plot coordinates",
+  "short_name": "EUDRzy",
+  "description": "Send the coordinates of your plots for the EUDR: draw them, walk them with GPS or upload a file. Works offline.",
+  "start_url": "/supply.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F7F4",
+  "theme_color": "#10382A",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

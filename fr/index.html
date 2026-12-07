@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/gp.css?v=20261205b">
 <script src="/assets/gp.js?v=20261204"></script>
+<link rel="stylesheet" href="/assets/quick.css?v=20261207">
 <style>
 :root{--canopy:#10382A;--leaf:#1E6A48;--contour:#CBD7CA;--signal:#A8322A;
   --coffee:#9E2F24;--coffee-d:#3B2418;--cocoa:#C07A1C;--cocoa-d:#3A2113;--wood:#9A6B3A;--wood-d:#2E2A20}
@@ -149,8 +150,8 @@ main.home{max-width:none;padding:0}
         <p class="lead" data-t="p">Nous vérifions par satellite chaque parcelle de vos fournisseurs, rassemblons les preuves de légalité et préparons les données de votre déclaration de diligence raisonnée. Gratuit, sans abonnement.</p>
         <div class="acts"><a class="btn lg" href="#choose" data-t="cta1">Choisir la matière première</a><a class="btn lg ghost" href="#eudr" data-t="cta2">Ce que l'EUDR exige</a></div>
       </div>
-      <figure class="plotcard" style="margin:0">
-        <div class="map">
+      <figure class="plotcard qc" id="qc">
+        <div class="map" id="qcMapBox">
           <div class="topo"></div>
           <svg class="plots" viewBox="0 0 400 250" aria-hidden="true">
             <path d="M52 82 L98 50 L156 58 L172 112 L140 146 L80 152 Z" fill="rgba(30,106,72,.22)" stroke="#1E6A48" stroke-width="2.5" stroke-linejoin="round" />
@@ -158,16 +159,63 @@ main.home{max-width:none;padding:0}
             <path d="M112 176 L150 160 L204 170 L210 214 L170 234 L122 224 Z" fill="rgba(30,106,72,.22)" stroke="#1E6A48" stroke-width="2.5" stroke-linejoin="round" />
             <g font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="20" fill="currentColor"><text x="104" y="108">A</text><text x="262" y="132">B</text><text x="156" y="205">C</text></g>
           </svg>
-          <figcaption class="cap" data-t="m_cap">Exemple de résultat</figcaption>
+          <div class="lmap" id="qcMap"></div>
+          <figcaption class="cap" data-q="title">Check your plots now</figcaption>
         </div>
-        <ul class="res">
-          <li><i style="background:#1E6A48"></i><span data-t="m_a">Aucune perte forestière après 2020</span><span class="pl"><span data-t="plot">Parcelle</span> A</span></li>
-          <li><i style="background:#A8322A"></i><span data-t="m_b">À risque, à revoir</span><span class="pl"><span data-t="plot">Parcelle</span> B</span></li>
-          <li><i style="background:#1E6A48"></i><span data-t="m_c">Pas de forêt en 2020</span><span class="pl"><span data-t="plot">Parcelle</span> C</span></li>
-        </ul>
+        <div class="qbody">
+          <div id="qcIdle">
+            <p class="qsub" data-q="sub">Drop a file here or paste coordinates. Results in about a minute.</p>
+            <div class="qcom" role="group"><span data-q="com">Product</span><button type="button" data-c="coffee" aria-pressed="true" data-q="coffee">Coffee</button><button type="button" data-c="cocoa" aria-pressed="false" data-q="cocoa">Cocoa</button><button type="button" data-c="wood" aria-pressed="false" data-q="wood">Wood</button></div>
+            <div class="qacts"><button type="button" class="btn" id="qcPick" data-q="choose">Choose file</button><button type="button" class="btn ghost" id="qcPasteBtn" data-q="paste">Paste coordinates</button><button type="button" class="qlink" id="qcEx" data-q="example">Try an example</button></div>
+            <input type="file" id="qcFile" hidden accept=".geojson,.json,.kml,.csv,.txt,.xlsx">
+            <p class="qfmt" data-q="formats">GeoJSON, KML, CSV or Excel. The file is read in your browser; only the plots go to the satellite check.</p>
+          </div>
+          <div id="qcPaste" class="hide">
+            <label for="qcTxt"><h3 data-q="p_h">Paste coordinates</h3></label>
+            <p class="qhelp" data-q="p_help"></p>
+            <textarea id="qcTxt" data-qp="p_ph" spellcheck="false"></textarea>
+            <div class="qacts"><button type="button" class="btn" id="qcPasteGo" data-q="p_go">Check</button><button type="button" class="btn ghost" id="qcPasteNo" data-q="cancel">Cancel</button></div>
+          </div>
+          <div id="qcWork" class="hide" aria-live="polite">
+            <ol class="qsteps"><li id="qs1"><span class="l"></span><span class="d"></span></li><li id="qs2"><span class="l"></span><span class="d"></span></li></ol>
+            <div id="qcWorkErr"></div>
+          </div>
+          <div id="qcRes" class="hide">
+            <ul class="res" id="qcList"></ul>
+            <div class="qacts"><a class="btn sm" href="#qres" data-q="res_all">Full table and downloads</a><button type="button" class="btn sm ghost" id="qcAgain" data-q="res_new">Check another file</button></div>
+          </div>
+          <div id="qcQuota" class="hide">
+            <h3 id="qcQuotaH"></h3>
+            <p class="qsub" data-q="quota_p"></p>
+            <div class="qacts"><a class="btn" href="/app.html" data-q="quota_btn">Create a free account</a><button type="button" class="btn ghost" id="qcQuotaBack" data-q="cancel">Cancel</button></div>
+            <p class="qfmt" data-q="quota_when"></p>
+          </div>
+          <p class="qquota" id="qcQuota1" aria-live="polite"></p>
+        </div>
+        <div class="qdrop" aria-hidden="true"><span data-q="drop">Drop the file to check it</span></div>
       </figure>
     </div>
   </header>
+
+  <section class="qres hide" id="qres"><div class="in">
+    <div class="qhead"><h2 data-q="t_h">All plots</h2><div class="qsum" id="qSum"></div></div>
+    <div class="qdl"><button type="button" class="btn" id="qGeo"></button><button type="button" class="btn ghost" id="qCsv" data-q="dl_csv"></button><button type="button" class="btn ghost" id="qPdf" data-q="dl_pdf"></button><span class="faint" id="qPdfMsg" aria-live="polite"></span></div>
+    <p class="faint"><span data-q="geo_note"></span> <a href="/geojson-validator.html" data-q="validator"></a>.</p>
+    <div class="scroll"><table class="t qt"><thead><tr><th>#</th><th data-q="t_plot"></th><th data-q="t_country"></th><th data-q="t_area"></th><th data-q="t_type"></th><th data-q="t_file"></th><th data-q="t_sat"></th></tr></thead><tbody id="qBody"></tbody></table></div>
+    <p class="faint" data-q="disc"></p>
+  </div></section>
+
+  <dialog class="qcmp" id="qcCmp" aria-labelledby="qcCmpT">
+    <div class="qcmp-h"><div><p class="faint" data-q="cmp_h"></p><h3 id="qcCmpT"></h3><div id="qcCmpV"></div></div><button type="button" class="btn sm ghost" id="qcCmpX" data-q="close">Close</button></div>
+    <div class="qcw" id="qcCmpWrap">
+      <img id="qcImgA" alt=""><img id="qcImgB" class="b" alt="">
+      <span class="tag l" id="qcDateB"></span><span class="tag r" id="qcDateA"></span>
+      <div class="bar"></div>
+      <input type="range" id="qcSlider" min="0" max="100" value="50"><span class="ring"></span>
+      <div class="spin"></div>
+    </div>
+    <div class="qnotes"><p class="faint" id="qcCmpMsg"></p><p class="faint" data-q="cmp_tip"></p><p class="faint" data-q="cmp_note"></p><p class="faint">Contains modified Copernicus Sentinel data (Sentinel-2 L2A, Element 84 Earth Search).</p></div>
+  </dialog>
 
   <div class="cd" id="cd"><div class="in"><b id="cdN">28</b><span id="cdL" data-t="cd_label">jours avant le 30 décembre 2026, date de l'obligation pour les grandes et moyennes entreprises</span><span id="cdDone" hidden data-t="cd_done">L'EUDR s'applique aux grandes et moyennes entreprises depuis le 30 décembre 2026.</span></div></div>
 
@@ -250,5 +298,10 @@ GP.strings = {"en": {"eye": "EUDR compliance for coffee, cocoa and wood", "h": "
   GP.nav(); render();
 })();
 </script>
+<script src="/assets/geojson-tool.js"></script>
+<script src="/assets/gjmsg.js?v=20261207"></script>
+<script src="/assets/xlsx-lite.js?v=20261207"></script>
+<script src="/assets/tables.js?v=20261207"></script>
+<script src="/assets/quick.js?v=20261207"></script>
 </body>
 </html>

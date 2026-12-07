@@ -6,7 +6,7 @@ Basi: § 5 DDG, § 18(2) MStV, § 36 VSBG; GDPR art. 6, 7, 13, 14, 21, 22, 28, 4
 import os, re
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-PRIV_VERSION = {"en": "6 December 2026", "de": "6. Dezember 2026", "it": "6 dicembre 2026", "fr": "6 décembre 2026", "es": "6 de diciembre de 2026", "pl": "6 grudnia 2026"}
+PRIV_VERSION = {"en": "7 December 2026", "de": "7. Dezember 2026", "it": "7 dicembre 2026", "fr": "7 décembre 2026", "es": "7 de diciembre de 2026", "pl": "7 grudnia 2026"}
 VERSION = {"en": "2 December 2026", "de": "2. Dezember 2026", "it": "2 dicembre 2026", "fr": "2 décembre 2026", "es": "2 de diciembre de 2026", "pl": "2 grudnia 2026 r."}
 ADDR = "Pietro Bigi<br>Bergmannstraße 68, 10961 Berlin"
 MAIL = '<a href="mailto:info@eudrzy.com">info@eudrzy.com</a>'
@@ -54,6 +54,7 @@ P["en"] = dict(
  h_tab="What we process, why and for how long", th=("Purpose", "Data", "Legal basis", "Storage"),
  rows=[
   ("Free check", "coordinates and polygons you upload, to compute the result. Not linked to you unless you save a report.", "Art. 6(1)(b) and (f) GDPR", "cache up to 24 hours"),
+  ("Limit of free checks without an account", "a code computed from your IP address with a secret key (the IP address itself is not stored) and the time and number of plots of each check, to allow 5 checks without an account every 30 days.", "Art. 6(1)(f) GDPR (legitimate interest in preventing abuse of a free service)", "30 days, then deleted automatically"),
   ("Account", "email, company name, country, sign-in times; your register (suppliers, lots, DDS numbers), plots, documents and check history.", "Art. 6(1)(b) GDPR (contract)", "while the account exists, then deleted within 30 days"),
   ("Saved reports", "the results you choose to save and, if you give it, your email. Anyone with the link can open a report.", "Art. 6(1)(b) and (a) GDPR", "until you ask us to delete them"),
   ("Contact forms and emails", "email, name, company and your message, to reply to you.", "Art. 6(1)(b) and (f) GDPR", "until the request is settled, at most 2 years after the last contact, unless commercial or tax law requires longer"),
@@ -72,7 +73,7 @@ P["en"] = dict(
  h_tr="Transfers outside the EU",
  tr="Some providers are US companies or may access data from the US. Transfers rely on the EU-US Data Privacy Framework adequacy decision where the provider is certified, otherwise on the European Commission's standard contractual clauses (Art. 46(2)(c) GDPR).",
  h_ck="Cookies and local storage",
- ck="We set no cookies. Your browser's local storage keeps your language, your sign-in session if you sign in, and the progress of the checklist. This is strictly necessary for the features you use (§ 25(2) no. 2 TDDDG).",
+ ck="We set no cookies. Your browser's local storage keeps your language, your sign-in session if you sign in, and the progress of the checklist. This is strictly necessary for the features you use (§ 25(2) no. 2 TDDDG). On the page for suppliers it also keeps, only on your device, the plots you draw and any submission made without an internet connection, until it is sent.",
  h_misc="Other information",
  misc="You are not obliged to give us data; without an email address you cannot create an account. The satellite check is automated, but it assesses plots, not people: we make no decisions about you with legal or similarly significant effects (Art. 22 GDPR).",
  h_rights="Your rights",
@@ -84,6 +85,7 @@ P["de"] = dict(
  h_tab="Was wir verarbeiten, warum und wie lange", th=("Zweck", "Daten", "Rechtsgrundlage", "Speicherdauer"),
  rows=[
   ("Gratis-Check", "Koordinaten und Polygone, die Sie hochladen, zur Berechnung des Ergebnisses. Nicht mit Ihnen verknüpft, außer Sie speichern einen Bericht.", "Art. 6 Abs. 1 lit. b und f DSGVO", "Cache bis zu 24 Stunden"),
+  ("Grenze der kostenlosen Prüfungen ohne Konto", "ein mit einem geheimen Schlüssel aus Ihrer IP-Adresse berechneter Code (die IP-Adresse selbst wird nicht gespeichert) sowie Zeitpunkt und Anzahl der Grundstücke jeder Prüfung, um 5 Prüfungen ohne Konto alle 30 Tage zu ermöglichen.", "Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, Missbrauch eines kostenlosen Dienstes zu verhindern)", "30 Tage, dann automatisch gelöscht"),
   ("Konto", "E-Mail, Firmenname, Land, Anmeldezeiten; Ihr Register (Lieferanten, Chargen, DDS-Nummern), Grundstücke, Dokumente und Prüfverlauf.", "Art. 6 Abs. 1 lit. b DSGVO (Vertrag)", "solange das Konto besteht, danach Löschung innerhalb von 30 Tagen"),
   ("Gespeicherte Berichte", "die Ergebnisse, die Sie speichern, und, wenn Sie sie angeben, Ihre E-Mail. Jeder mit dem Link kann einen Bericht öffnen.", "Art. 6 Abs. 1 lit. b und a DSGVO", "bis Sie die Löschung verlangen"),
   ("Kontaktformulare und E-Mails", "E-Mail, Name, Firma und Ihre Nachricht, um Ihnen zu antworten.", "Art. 6 Abs. 1 lit. b und f DSGVO", "bis die Anfrage erledigt ist, höchstens 2 Jahre nach dem letzten Kontakt, außer handels- oder steuerrechtliche Pflichten verlangen länger"),
@@ -102,7 +104,7 @@ P["de"] = dict(
  h_tr="Übermittlungen außerhalb der EU",
  tr="Einige Anbieter sind US-Unternehmen oder können aus den USA auf Daten zugreifen. Übermittlungen stützen sich auf den Angemessenheitsbeschluss zum EU-US Data Privacy Framework, wenn der Anbieter zertifiziert ist, sonst auf die Standardvertragsklauseln der Europäischen Kommission (Art. 46 Abs. 2 lit. c DSGVO).",
  h_ck="Cookies und lokaler Speicher",
- ck="Wir setzen keine Cookies. Der lokale Speicher Ihres Browsers enthält Ihre Sprache, bei Anmeldung Ihre Sitzung und den Fortschritt der Checkliste. Das ist für die von Ihnen genutzten Funktionen unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).",
+ ck="Wir setzen keine Cookies. Der lokale Speicher Ihres Browsers enthält Ihre Sprache, bei Anmeldung Ihre Sitzung und den Fortschritt der Checkliste. Das ist für die von Ihnen genutzten Funktionen unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Auf der Seite für Lieferanten speichert er außerdem, nur auf Ihrem Gerät, die gezeichneten Grundstücke und ohne Internetverbindung abgeschickte Daten, bis sie gesendet sind.",
  h_misc="Weitere Informationen",
  misc="Sie sind nicht verpflichtet, uns Daten zu geben; ohne E-Mail-Adresse können Sie kein Konto anlegen. Die Satellitenprüfung ist automatisiert, bewertet aber Grundstücke, nicht Personen: Wir treffen keine Entscheidungen über Sie mit rechtlicher oder ähnlich erheblicher Wirkung (Art. 22 DSGVO).",
  h_rights="Ihre Rechte",
@@ -114,6 +116,7 @@ P["it"] = dict(
  h_tab="Cosa trattiamo, perché e per quanto tempo", th=("Finalità", "Dati", "Base giuridica", "Conservazione"),
  rows=[
   ("Verifica gratuita", "coordinate e poligoni che carichi, per calcolare l'esito. Non collegati a te, salvo se salvi un report.", "art. 6(1)(b) e (f) GDPR", "cache fino a 24 ore"),
+  ("Limite delle verifiche gratuite senza account", "un codice calcolato dal tuo indirizzo IP con una chiave segreta (l'indirizzo IP non viene salvato) e ora e numero di appezzamenti di ogni verifica, per consentire 5 verifiche senza account ogni 30 giorni.", "art. 6, par. 1, lett. f GDPR (legittimo interesse a evitare abusi di un servizio gratuito)", "30 giorni, poi cancellati automaticamente"),
   ("Account", "email, nome dell'azienda, paese, orari di accesso; il tuo registro (fornitori, lotti, numeri DDS), appezzamenti, documenti e cronologia delle verifiche.", "art. 6(1)(b) GDPR (contratto)", "finché l'account esiste, poi cancellati entro 30 giorni"),
   ("Report salvati", "gli esiti che scegli di salvare e, se la indichi, la tua email. Chiunque abbia il link può aprire un report.", "art. 6(1)(b) e (a) GDPR", "finché non chiedi di cancellarli"),
   ("Moduli di contatto ed email", "email, nome, azienda e il tuo messaggio, per risponderti.", "art. 6(1)(b) e (f) GDPR", "fino alla chiusura della richiesta, al massimo 2 anni dall'ultimo contatto, salvo obblighi civilistici o fiscali più lunghi"),
@@ -132,7 +135,7 @@ P["it"] = dict(
  h_tr="Trasferimenti fuori dall'UE",
  tr="Alcuni fornitori sono società statunitensi o possono accedere ai dati dagli Stati Uniti. I trasferimenti si basano sulla decisione di adeguatezza sull'EU-US Data Privacy Framework se il fornitore è certificato, altrimenti sulle clausole contrattuali tipo della Commissione europea (art. 46(2)(c) GDPR).",
  h_ck="Cookie e memoria locale",
- ck="Non usiamo cookie. La memoria locale del tuo browser conserva la lingua, la sessione se accedi e i progressi della checklist. È strettamente necessario per le funzioni che usi (§ 25(2) n. 2 TDDDG).",
+ ck="Non usiamo cookie. La memoria locale del tuo browser conserva la lingua, la sessione se accedi e i progressi della checklist. È strettamente necessario per le funzioni che usi (§ 25(2) n. 2 TDDDG). Nella pagina per i fornitori conserva inoltre, solo sul tuo dispositivo, gli appezzamenti che disegni e gli invii fatti senza connessione, finché non vengono spediti.",
  h_misc="Altre informazioni",
  misc="Non sei obbligato a fornirci dati; senza un indirizzo email non puoi creare un account. La verifica satellitare è automatica, ma valuta appezzamenti, non persone: non prendiamo decisioni che ti riguardano con effetti giuridici o simili (art. 22 GDPR).",
  h_rights="I tuoi diritti",
@@ -144,6 +147,7 @@ P["fr"] = dict(
  h_tab="Ce que nous traitons, pourquoi et pendant combien de temps", th=("Finalité", "Données", "Base juridique", "Conservation"),
  rows=[
   ("Vérification gratuite", "coordonnées et polygones que vous téléversez, pour calculer le résultat. Non liés à vous, sauf si vous enregistrez un rapport.", "art. 6(1)(b) et (f) RGPD", "cache jusqu'à 24 heures"),
+  ("Limite des vérifications gratuites sans compte", "un code calculé à partir de votre adresse IP avec une clé secrète (l'adresse IP elle-même n'est pas enregistrée) ainsi que l'heure et le nombre de parcelles de chaque vérification, pour permettre 5 vérifications sans compte tous les 30 jours.", "art. 6, par. 1, point f RGPD (intérêt légitime à prévenir les abus d'un service gratuit)", "30 jours, puis suppression automatique"),
   ("Compte", "e-mail, nom de l'entreprise, pays, heures de connexion ; votre registre (fournisseurs, lots, numéros DDS), parcelles, documents et historique des vérifications.", "art. 6(1)(b) RGPD (contrat)", "tant que le compte existe, puis suppression sous 30 jours"),
   ("Rapports enregistrés", "les résultats que vous choisissez d'enregistrer et, si vous l'indiquez, votre e-mail. Toute personne ayant le lien peut ouvrir un rapport.", "art. 6(1)(b) et (a) RGPD", "jusqu'à ce que vous demandiez leur suppression"),
   ("Formulaires de contact et e-mails", "e-mail, nom, entreprise et votre message, pour vous répondre.", "art. 6(1)(b) et (f) RGPD", "jusqu'au traitement de la demande, au plus 2 ans après le dernier contact, sauf obligation commerciale ou fiscale plus longue"),
@@ -162,7 +166,7 @@ P["fr"] = dict(
  h_tr="Transferts hors de l'UE",
  tr="Certains prestataires sont des sociétés américaines ou peuvent accéder aux données depuis les États-Unis. Les transferts reposent sur la décision d'adéquation relative au cadre de protection des données UE-États-Unis lorsque le prestataire est certifié, sinon sur les clauses contractuelles types de la Commission européenne (art. 46(2)(c) RGPD).",
  h_ck="Cookies et stockage local",
- ck="Nous ne déposons aucun cookie. Le stockage local de votre navigateur conserve votre langue, votre session si vous vous connectez et la progression de la checklist. C'est strictement nécessaire aux fonctions que vous utilisez (§ 25(2) n° 2 TDDDG).",
+ ck="Nous ne déposons aucun cookie. Le stockage local de votre navigateur conserve votre langue, votre session si vous vous connectez et la progression de la checklist. C'est strictement nécessaire aux fonctions que vous utilisez (§ 25(2) n° 2 TDDDG). Sur la page destinée aux fournisseurs, il conserve aussi, uniquement sur votre appareil, les parcelles que vous dessinez et les envois faits sans connexion, jusqu'à leur envoi.",
  h_misc="Autres informations",
  misc="Vous n'êtes pas obligé de nous fournir des données ; sans adresse e-mail, vous ne pouvez pas créer de compte. La vérification satellitaire est automatisée, mais elle évalue des parcelles, pas des personnes : nous ne prenons aucune décision vous concernant produisant des effets juridiques ou similaires (art. 22 RGPD).",
  h_rights="Vos droits",
@@ -174,6 +178,7 @@ P["es"] = dict(
  h_tab="Qué tratamos, por qué y durante cuánto tiempo", th=("Finalidad", "Datos", "Base jurídica", "Conservación"),
  rows=[
   ("Verificación gratuita", "coordenadas y polígonos que subes, para calcular el resultado. No vinculados a ti, salvo que guardes un informe.", "art. 6(1)(b) y (f) RGPD", "caché hasta 24 horas"),
+  ("Límite de verificaciones gratuitas sin cuenta", "un código calculado a partir de su dirección IP con una clave secreta (la dirección IP no se guarda) y la hora y el número de parcelas de cada verificación, para permitir 5 verificaciones sin cuenta cada 30 días.", "art. 6.1.f RGPD (interés legítimo en evitar abusos de un servicio gratuito)", "30 días, después se borran automáticamente"),
   ("Cuenta", "email, nombre de la empresa, país, horas de acceso; tu registro (proveedores, lotes, números DDS), parcelas, documentos e historial de verificaciones.", "art. 6(1)(b) RGPD (contrato)", "mientras exista la cuenta; después se eliminan en 30 días"),
   ("Informes guardados", "los resultados que decides guardar y, si lo indicas, tu email. Cualquiera con el enlace puede abrir un informe.", "art. 6(1)(b) y (a) RGPD", "hasta que pidas eliminarlos"),
   ("Formularios de contacto y emails", "email, nombre, empresa y tu mensaje, para responderte.", "art. 6(1)(b) y (f) RGPD", "hasta resolver la solicitud, como máximo 2 años desde el último contacto, salvo obligaciones mercantiles o fiscales más largas"),
@@ -192,7 +197,7 @@ P["es"] = dict(
  h_tr="Transferencias fuera de la UE",
  tr="Algunos proveedores son empresas estadounidenses o pueden acceder a los datos desde EE. UU. Las transferencias se basan en la decisión de adecuación del Marco de Privacidad de Datos UE-EE. UU. cuando el proveedor está certificado; si no, en las cláusulas contractuales tipo de la Comisión Europea (art. 46(2)(c) RGPD).",
  h_ck="Cookies y almacenamiento local",
- ck="No usamos cookies. El almacenamiento local de tu navegador guarda tu idioma, tu sesión si accedes y el progreso de la checklist. Es estrictamente necesario para las funciones que usas (§ 25(2) n.º 2 TDDDG).",
+ ck="No usamos cookies. El almacenamiento local de tu navegador guarda tu idioma, tu sesión si accedes y el progreso de la checklist. Es estrictamente necesario para las funciones que usas (§ 25(2) n.º 2 TDDDG). En la página para proveedores también guarda, solo en su dispositivo, las parcelas que dibuja y los envíos hechos sin conexión, hasta que se envían.",
  h_misc="Otra información",
  misc="No estás obligado a darnos datos; sin una dirección de email no puedes crear una cuenta. La verificación satelital es automática, pero evalúa parcelas, no personas: no tomamos decisiones sobre ti con efectos jurídicos o similares (art. 22 RGPD).",
  h_rights="Tus derechos",
@@ -204,6 +209,7 @@ P["pl"] = dict(
  h_tab="Co przetwarzamy, dlaczego i jak długo", th=("Cel", "Dane", "Podstawa prawna", "Okres przechowywania"),
  rows=[
   ("Bezpłatna weryfikacja", "współrzędne i poligony, które przesyłasz, do obliczenia wyniku. Niepowiązane z Tobą, chyba że zapiszesz raport.", "art. 6 ust. 1 lit. b i f RODO", "pamięć podręczna do 24 godzin"),
+  ("Limit bezpłatnych weryfikacji bez konta", "kod obliczony z Twojego adresu IP przy użyciu tajnego klucza (sam adres IP nie jest zapisywany) oraz czas i liczba działek każdej weryfikacji, aby umożliwić 5 weryfikacji bez konta co 30 dni.", "art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes w zapobieganiu nadużyciom bezpłatnej usługi)", "30 dni, potem automatyczne usunięcie"),
   ("Konto", "e-mail, nazwa firmy, kraj, czasy logowania; Twój rejestr (dostawcy, partie, numery DDS), działki, dokumenty i historia weryfikacji.", "art. 6 ust. 1 lit. b RODO (umowa)", "dopóki konto istnieje, potem usunięcie w ciągu 30 dni"),
   ("Zapisane raporty", "wyniki, które zapisujesz, i, jeśli go podasz, Twój e-mail. Każdy, kto ma link, może otworzyć raport.", "art. 6 ust. 1 lit. b i a RODO", "do czasu, gdy poprosisz o usunięcie"),
   ("Formularze kontaktowe i e-maile", "e-mail, imię i nazwisko, firma i Twoja wiadomość, aby Ci odpowiedzieć.", "art. 6 ust. 1 lit. b i f RODO", "do załatwienia sprawy, najwyżej 2 lata od ostatniego kontaktu, chyba że przepisy handlowe lub podatkowe wymagają dłużej"),
@@ -222,7 +228,7 @@ P["pl"] = dict(
  h_tr="Przekazywanie danych poza UE",
  tr="Niektórzy dostawcy to firmy amerykańskie lub mogą mieć dostęp do danych z USA. Przekazywanie opiera się na decyzji stwierdzającej odpowiedni stopień ochrony w ramach EU-US Data Privacy Framework, jeśli dostawca jest certyfikowany, w przeciwnym razie na standardowych klauzulach umownych Komisji Europejskiej (art. 46 ust. 2 lit. c RODO).",
  h_ck="Pliki cookie i pamięć lokalna",
- ck="Nie stosujemy plików cookie. Pamięć lokalna przeglądarki przechowuje Twój język, sesję po zalogowaniu i postęp checklisty. Jest to niezbędne dla funkcji, z których korzystasz (§ 25 ust. 2 pkt 2 TDDDG).",
+ ck="Nie stosujemy plików cookie. Pamięć lokalna przeglądarki przechowuje Twój język, sesję po zalogowaniu i postęp checklisty. Jest to niezbędne dla funkcji, z których korzystasz (§ 25 ust. 2 pkt 2 TDDDG). Na stronie dla dostawców przechowuje też, wyłącznie na Twoim urządzeniu, narysowane działki i dane wysłane bez połączenia z internetem, dopóki nie zostaną wysłane.",
  h_misc="Inne informacje",
  misc="Nie masz obowiązku podawania nam danych; bez adresu e-mail nie możesz założyć konta. Weryfikacja satelitarna jest automatyczna, ale ocenia działki, nie osoby: nie podejmujemy wobec Ciebie decyzji wywołujących skutki prawne lub podobnie istotne (art. 22 RODO).",
  h_rights="Twoje prawa",

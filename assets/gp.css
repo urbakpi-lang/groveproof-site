@@ -103,3 +103,4 @@ nav.top .btn{white-space:nowrap;line-height:1.25}
   tr,.resrow{break-inside:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+@media (max-width:480px){.langsel{max-width:5.4rem}}

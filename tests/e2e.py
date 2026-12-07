@@ -195,6 +195,54 @@ def main():
         if pg.errors:
             fail("validatore: errore JavaScript: %s" % pg.errors[0][:200])
         pg.context.close()
+
+        # 5) home: verifica rapida (motore simulato: si controlla l'interfaccia, non i dati satellitari)
+        def fake_engine(route):
+            req = route.request
+            path = req.url.split(".onrender.com")[1].split("?")[0]
+            hd = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*"}
+            if req.method == "OPTIONS":
+                return route.fulfill(status=204, headers=dict(hd, **{"Access-Control-Allow-Methods": "*"}))
+            if path == "/quick/quota":
+                body = {"logged_in": False, "limit": 5, "used": 0, "left": 5, "max_plots": 25, "window_days": 30}
+            elif path in ("/check", "/quick/check"):
+                plots = json.loads(req.post_data)["plots"]
+                body = {"results": [{"plot_id": x["plot_id"], "verdict": "OK", "confidence": "alta", "sig": "t"} for x in plots]}
+            else:
+                body = {"ok": True}
+            route.fulfill(status=200, content_type="application/json", headers=hd, body=json.dumps(body))
+        pg = new_page(b)
+        pg.route("**/*.onrender.com/**", fake_engine)
+        pg.goto(base + "/it/", wait_until="load", timeout=60000)
+        try:
+            pg.wait_for_function("document.getElementById('qcQuota1').textContent.indexOf('5')>=0", timeout=15000)
+            pg.click("#qcEx")
+            pg.wait_for_selector("#qcRes:not(.hide)", timeout=20000)
+            rows = pg.locator("#qBody tr").count()
+            fixed = pg.inner_text("#qBody tr >> nth=0")
+            if rows == 4 and "corrett" in fixed:
+                ok("home: verifica rapida dell'esempio (4 appezzamenti, correzioni del file mostrate)")
+            else:
+                fail("home: verifica rapida, righe %d, prima riga %r" % (rows, fixed[:120]))
+        except Exception as e:
+            fail("home: la verifica rapida non mostra risultati (%s)" % str(e)[:120])
+        if pg.errors:
+            fail("home verifica rapida: errore JavaScript: %s" % pg.errors[0][:200])
+        pg.context.close()
+
+        # 6) pagina per i produttori: disegno sulla mappa e portoghese
+        pg = new_page(b)
+        pg.route("**/*.onrender.com/**", lambda r: r.fulfill(status=200, content_type="application/json",
+                 headers={"Access-Control-Allow-Origin": "*"}, body=json.dumps({"org": "Test", "supplier": "", "note": ""})))
+        pg.goto(base + "/supply.html?t=test&lang=pt", wait_until="load", timeout=60000)
+        pg.wait_for_timeout(800)
+        if pg.is_visible("#fWalk") and "GPS" in pg.inner_text("#fWalk") and "Desenhe" in pg.inner_text("#fieldCard"):
+            ok("produttori: scheda «disegna o percorri» presente, testi in portoghese")
+        else:
+            fail("produttori: scheda di disegno o portoghese mancanti")
+        if pg.errors:
+            fail("produttori: errore JavaScript: %s" % pg.errors[0][:200])
+        pg.context.close()
         b.close()
 
     print("\n%d controllo/i fallito/i" % len(fails) if fails else "\ntutti i controlli superati")

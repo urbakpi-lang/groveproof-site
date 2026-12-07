@@ -1,0 +1,19 @@
+/* EUDRzy — scheda «disegna o percorri l'appezzamento» (supply.html) */
+.fcard .fhead{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.fcard .fhead h3{margin:0}
+.fmap{scroll-margin-top:70px;height:min(52vh,420px);border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:.8rem 0;background:#17221C}
+.fmap.idle{display:none}
+.fmap.tapping{cursor:crosshair}
+.fmodes{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.fmodes .btn{min-height:48px}
+.ftip{margin:.2rem 0;font-size:.92rem}
+.fstat{margin:.2rem 0;font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.fsave label{display:block}.fsave .f{display:block;font-size:.78rem;font-weight:600;color:var(--ink-soft);margin:.4rem 0 .25rem}
+.fl-h{font-weight:600;margin:1rem 0 .3rem}
+.flist{list-style:none;margin:0 0 .6rem;padding:0}
+.flist li{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.flist li button{margin-left:auto}
+.plot-label{background:rgba(16,56,42,.85)!important;color:#fff!important;border:0!important;box-shadow:none!important;font:600 12px "Bricolage Grotesque",system-ui,sans-serif}
+.plot-label::before{display:none}
+#fnet{background:var(--warn-soft);color:var(--warn)}
+@media (max-width:600px){.fmodes .btn{flex:1 1 100%}}

@@ -7,7 +7,7 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   GP.store = store;
   var q = new URLSearchParams(location.search);
-  GP.LANGS = ["en", "de", "fr", "it", "es", "pl"];
+  GP.LANGS = ["en", "de", "fr", "it", "es", "pl"].concat(window.GP_EXTRA_LANGS || []);   // pt solo sulle pagine per i produttori
   // pagine con una versione fissa per lingua (/de/, /it/, …): la lingua viene dall'indirizzo
   GP.LOCAL = ["index.html", "coffee.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html", "cocoa.html", "wood.html"];
   GP.page = function () { var f = location.pathname.split("/").pop(); return f || "index.html"; };
@@ -49,6 +49,7 @@
     var h = Object.assign({}, opts.headers || {});
     if (opts.body && typeof opts.body !== "string") { opts.body = JSON.stringify(opts.body); h["Content-Type"] = "application/json"; }
     var s = GP.session(); if (s) h.Authorization = "Bearer " + s;
+    try { var adm = sessionStorage.getItem("gp_admin"); if (adm) h["X-Admin-Token"] = adm; } catch (e) { }
     var r, tries = opts.retry === false ? 1 : 4, last;
     for (var i = 0; i < tries; i++) {
       try { r = await fetch(GP.API + path, Object.assign({}, opts, { headers: h })); if (r.status !== 502 && r.status !== 503) break; }
@@ -99,17 +100,20 @@
     it: { cta: "Verifica gratis", login: "Accedi", check: "Controllo gratuito", geo: "Verifica GeoJSON", pricing: "Gratis e contatti", importers: "Per importatori", app: "Il mio account", impressum: "Note legali", privacy: "Privacy", terms: "Termini", method: "Metodologia" },
     fr: { cta: "Vérification gratuite", login: "Connexion", check: "Vérification gratuite", geo: "Vérification GeoJSON", pricing: "Gratuit & contact", importers: "Pour les importateurs", app: "Mon compte", impressum: "Mentions légales", privacy: "Confidentialité", terms: "Conditions", method: "Méthodologie" },
     es: { cta: "Verificación gratuita", login: "Acceder", check: "Verificación gratuita", geo: "Validador GeoJSON", pricing: "Gratis y contacto", importers: "Para importadores", app: "Mi cuenta", impressum: "Aviso legal", privacy: "Privacidad", terms: "Condiciones", method: "Metodología" },
-    pl: { cta: "Bezpłatna weryfikacja", login: "Zaloguj", check: "Bezpłatna weryfikacja", geo: "Walidator GeoJSON", pricing: "Za darmo i kontakt", importers: "Dla importerów", app: "Moje konto", impressum: "Nota prawna", privacy: "Prywatność", terms: "Regulamin", method: "Metodologia" }
+    pl: { cta: "Bezpłatna weryfikacja", login: "Zaloguj", check: "Bezpłatna weryfikacja", geo: "Walidator GeoJSON", pricing: "Za darmo i kontakt", importers: "Dla importerów", app: "Moje konto", impressum: "Nota prawna", privacy: "Prywatność", terms: "Regulamin", method: "Metodologia" },
+    pt: { cta: "Verificação grátis", login: "Entrar", check: "Verificação grátis", geo: "Validador GeoJSON", pricing: "Grátis e contato", importers: "Para importadores", app: "Minha conta", impressum: "Aviso legal", privacy: "Privacidade", terms: "Termos", method: "Metodologia" }
   };
   // il nome non va mai da solo: sempre con la frase che spiega cosa fa
   var TAG = { en: "Easy EUDR check: coffee, cocoa, wood", de: "EUDR-Prüfung leicht gemacht: Kaffee, Kakao, Holz", it: "Verifica EUDR facile: caffè, cacao, legno",
-    fr: "Vérification EUDR facile : café, cacao, bois", es: "Verificación EUDR fácil: café, cacao, madera", pl: "Łatwa weryfikacja EUDR: kawa, kakao, drewno" };
+    fr: "Vérification EUDR facile : café, cacao, bois", es: "Verificación EUDR fácil: café, cacao, madera", pl: "Łatwa weryfikacja EUDR: kawa, kakao, drewno",
+    pt: "Verificação EUDR fácil: café, cacau, madeira" };
   // regola fissa: servizio privato, nessun legame con la Commissione europea (piè di pagina e PDF)
   var PRIV = { en: "Private service, not affiliated with the European Commission.", de: "Privater Dienst, nicht mit der Europäischen Kommission verbunden.",
     it: "Servizio privato, non collegato alla Commissione europea.", fr: "Service privé, sans lien avec la Commission européenne.",
-    es: "Servicio privado, sin vínculo con la Comisión Europea.", pl: "Usługa prywatna, niezwiązana z Komisją Europejską." };
+    es: "Servicio privado, sin vínculo con la Comisión Europea.", pl: "Usługa prywatna, niezwiązana z Komisją Europejską.",
+    pt: "Serviço privado, sem vínculo com a Comissão Europeia." };
   GP.priv = function () { return PRIV[GP.lang] || PRIV.en; };
-  var LANGNAME = { en: "EN · English", de: "DE · Deutsch", fr: "FR · Français", it: "IT · Italiano", es: "ES · Español", pl: "PL · Polski" };
+  var LANGNAME = { en: "EN · English", de: "DE · Deutsch", fr: "FR · Français", it: "IT · Italiano", es: "ES · Español", pl: "PL · Polski", pt: "PT · Português" };
   GP.tagline = function () { return TAG[GP.lang] || TAG.en; };
   var DISC = {
     en: "Automated screening on third-party satellite data – not a certificate and not legal advice. The due diligence remains with the operator. Data: UMD/Hansen tree cover loss, JRC Global Forest Cover 2020, WRI/Google DeepMind drivers, LandMark (via Global Forest Watch, CC BY 4.0); Natural Earth borders.",
@@ -117,6 +121,7 @@
     it: "Screening automatico su dati satellitari di terzi – non è un certificato né una consulenza legale. La due diligence resta dell'operatore. Dati: UMD/Hansen perdita di copertura arborea, JRC Global Forest Cover 2020, cause WRI/Google DeepMind, LandMark (via Global Forest Watch, CC BY 4.0); confini Natural Earth.",
     fr: "Analyse automatisée sur des données satellitaires de tiers – ni certificat ni conseil juridique. La diligence raisonnée reste à la charge de l'opérateur. Données : UMD/Hansen perte de couvert arboré, JRC Global Forest Cover 2020, causes WRI/Google DeepMind, LandMark (via Global Forest Watch, CC BY 4.0) ; frontières Natural Earth.",
     es: "Análisis automático con datos satelitales de terceros: no es un certificado ni asesoramiento jurídico. La diligencia debida corresponde al operador. Datos: UMD/Hansen pérdida de cobertura arbórea, JRC Global Forest Cover 2020, causas WRI/Google DeepMind, LandMark (vía Global Forest Watch, CC BY 4.0); fronteras Natural Earth.",
+    pt: "Triagem automática com dados de satélite de terceiros – não é um certificado nem aconselhamento jurídico. A diligência devida cabe ao operador. Dados: UMD/Hansen perda de cobertura arbórea, JRC Global Forest Cover 2020, causas WRI/Google DeepMind, LandMark (via Global Forest Watch, CC BY 4.0); fronteiras Natural Earth.",
     pl: "Automatyczna analiza danych satelitarnych stron trzecich – nie jest certyfikatem ani poradą prawną. Obowiązek należytej staranności spoczywa na podmiocie. Dane: UMD/Hansen utrata pokrywy drzewnej, JRC Global Forest Cover 2020, przyczyny WRI/Google DeepMind, LandMark (przez Global Forest Watch, CC BY 4.0); granice Natural Earth."
   };
   GP.disclaimer = function () { return DISC[GP.lang] || DISC.en; };
@@ -143,6 +148,7 @@
     it: { OK: "Nessuna perdita forestale rilevata", OK_NO_FOREST_2020: "Nessuna foresta nel 2020", A_RISCHIO: "A rischio — da rivedere", DATI_MANCANTI: "Dati mancanti", none: "Non verificato", alta: "confidenza alta", media: "confidenza media", bassa: "confidenza bassa" },
     fr: { OK: "Aucune perte forestière détectée", OK_NO_FOREST_2020: "Pas de forêt en 2020", A_RISCHIO: "À risque — à examiner", DATI_MANCANTI: "Données manquantes", none: "Non vérifiée", alta: "confiance élevée", media: "confiance moyenne", bassa: "confiance faible" },
     es: { OK: "Sin pérdida forestal detectada", OK_NO_FOREST_2020: "Sin bosque en 2020", A_RISCHIO: "En riesgo — revisar", DATI_MANCANTI: "Faltan datos", none: "No verificada", alta: "confianza alta", media: "confianza media", bassa: "confianza baja" },
+    pt: { OK: "Nenhuma perda florestal detectada", OK_NO_FOREST_2020: "Sem floresta em 2020", A_RISCHIO: "Em risco — revisar", DATI_MANCANTI: "Faltam dados", none: "Não verificada", alta: "confiança alta", media: "confiança média", bassa: "confiança baixa" },
     pl: { OK: "Nie wykryto utraty lasu", OK_NO_FOREST_2020: "Brak lasu w 2020 r.", A_RISCHIO: "Ryzyko — do weryfikacji", DATI_MANCANTI: "Brak danych", none: "Niezweryfikowana", alta: "wysoka pewność", media: "średnia pewność", bassa: "niska pewność" }
   };
   GP.vtext = function (v) { var d = V[GP.lang] || V.en; return d[v || "none"] || v; };
