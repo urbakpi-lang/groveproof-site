@@ -431,7 +431,7 @@
   async function dlPdf() {
     var msg = $("qPdfMsg"); msg.textContent = T("pdf_wait"); $("qPdf").disabled = true;
     try {
-      var r = await GP.api("/reports", { method: "POST", body: { results: st.results.filter(function (x) { return x && x.sig; }), lang: GP.lang, title: (st.file && !st.example ? st.file : "EUDR screening") } });
+      var r = await GP.api("/reports", { method: "POST", body: { results: st.results.filter(function (x) { return x && x.sig; }), lang: GP.lang, title: "EUDR screening" + (st.file && !st.example && !/^pasted\./.test(st.file) ? " — " + base() : "") } });
       var pdf = GP.API + r.pdf, page = "/r.html?id=" + encodeURIComponent(r.id);
       msg.innerHTML = esc(T("pdf_ok")) + ' <a href="' + esc(pdf) + '" target="_blank" rel="noopener">PDF</a> · <a href="' + esc(page) + '" target="_blank" rel="noopener">' + esc(T("pdf_page")) + '</a>';
       window.open(pdf, "_blank", "noopener");

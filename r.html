@@ -70,7 +70,7 @@ GP.strings = {
     if(!rep) return; GP.applyI18n();
     var R=rep.results||[];
     document.getElementById("box").innerHTML =
-      '<h1>'+esc(rep.title||t("h"))+'</h1><p class="faint">'+esc(t("created"))+' '+esc((rep.created_at||"").slice(0,10))+' · ID <span class="mono">'+esc(rep.id)+'</span></p>'+
+      '<h1>'+esc(rep.title||t("h"))+'</h1><p class="faint">'+esc(t("created"))+' '+esc((rep.created_at||"").slice(0,10))+' · ID <span class="mono">'+esc(rep.id)+'</span></p>'+(rep.fingerprint?'<p class="faint" style="font-size:.78rem;word-break:break-all">SHA-256: <span class="mono">'+esc(rep.fingerprint)+'</span></p>':'')+
       '<div class="notice" style="background:#FDF3E2;color:#6E460A;border-radius:8px;padding:.7rem .9rem;margin:.6rem 0;font-size:.9rem;line-height:1.45">'+esc(t("disc"))+' <a href="terms.html">'+esc(t("terms"))+'</a></div>'+
       '<div class="row" style="margin:.6rem 0 1rem"><a class="btn sm" href="'+esc(GP.API+"/reports/"+encodeURIComponent(rep.id)+"/pdf")+'" target="_blank" rel="noopener">'+esc(t("pdf"))+'</a><button class="btn sm ghost" id="cp">'+esc(t("copy"))+'</button></div>'+
       '<div class="card"><div class="map" id="rmap"></div><div class="scroll" style="margin-top:.8rem"><table class="t"><tr><th>'+esc(t("plot"))+'</th><th>'+esc(t("origin"))+'</th><th>'+esc(t("result"))+'</th><th>'+esc(t("forest"))+'</th><th>'+esc(t("loss"))+'</th></tr>'+
