@@ -131,7 +131,7 @@
       // stessa barra delle pagine caffè/cacao/legno: link, «Accedi», pulsante verde «Verifica gratis», lingua
       '<a class="l" href="' + GP.url("pricing.html") + '">' + n.pricing + '</a>' +
       '<a class="l" href="' + GP.url("geojson-validator.html") + '">' + n.geo + '</a>' + '<a class="l" href="' + GP.url("importers.html") + '">' + n.importers + '</a>' +
-      '<a class="l" href="/app.html">' + n.login + '</a><a class="btn sm" href="' + GP.url("index.html#choose") + '">' + n.cta + '</a>' +
+      '<a class="l" href="/app.html">' + n.login + '</a><a class="btn sm" href="' + GP.url("index.html#qc") + '">' + n.cta + '</a>' +
       '<select class="langsel" aria-label="Language">' + GP.LANGS.map(function (l) { return '<option value="' + l + '">' + LANGNAME[l] + '</option>'; }).join("") + '</select></div>';
     if (ft) ft.innerHTML = '<div class="wrap">© EUDRzy · <a href="/impressum.html">' + n.impressum + '</a><a href="/privacy.html">' + n.privacy +
       '</a><a href="/terms.html">' + n.terms + '</a><a href="' + GP.url("method.html") + '">' + n.method + '</a>' +

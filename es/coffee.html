@@ -44,6 +44,11 @@
 @keyframes chkshine{from{background-position:200% 0}to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.chk .qbar span{animation:none;transition:none}}
 @media print{.chk{display:none!important}}
+.cmsel{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;order:10;flex-basis:100%;margin:.6rem 0 0;font-size:.85rem;color:var(--ink-soft)}
+.cmsel span{margin:0 .25rem 0 0;font-weight:600}
+.cmsel button{font:600 .8rem "Bricolage Grotesque",system-ui,sans-serif;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:.3rem .7rem;cursor:pointer}
+.cmsel button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media print{.cmsel{display:none}}
 #runBtn.busy{opacity:1;color:#fff;background:linear-gradient(90deg,#1E6A48 var(--p,3%),#10382A var(--p,3%));box-shadow:0 0 0 3px #F0B44C;cursor:progress}
 </style>
 <style>
@@ -376,7 +381,6 @@
 </nav>
 
 <div class="wrap">
-  <section class="pick" aria-labelledby="pkQ"><h2 id="pkQ" data-i18n="pk_q">¿Qué materia prima quieres poner en regla con el EUDR?</h2><nav class="pk-row"><a class="pk" href="/es/coffee.html" data-cm="coffee"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-30 24 24)"><ellipse cx="24" cy="24" rx="13" ry="18" fill="currentColor" /><path d="M24 7C19 15 29 20 24 25C19 30 28 35 24 41" fill="none" stroke="var(--pk-cut)" stroke-width="3" stroke-linecap="round" /></g></svg><span><b data-i18n="c_coffee">Café</b><small data-i18n="pk_coffee">Café verde, tostado y descafeinado, cáscaras. El soluble desde el 30/12/2027</small></span></a><a class="pk" href="/es/cocoa.html" data-cm="cocoa"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(30 24 24)"><path d="M24 3C36 10 37 36 24 45C11 36 12 10 24 3Z" fill="currentColor" /><path d="M19 11C17 19 17 29 19 37M29 11C31 19 31 29 29 37M24 8V40" fill="none" stroke="var(--pk-cut)" stroke-width="2.4" stroke-linecap="round" /></g></svg><span><b data-i18n="c_cocoa">Cacao</b><small data-i18n="pk_cocoa">Granos, pasta, manteca, polvo, chocolate</small></span></a><a class="pk" href="/es/wood.html" data-cm="wood"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="currentColor" /><circle cx="24" cy="24" r="13" fill="none" stroke="var(--pk-cut)" stroke-width="2.4" /><circle cx="24" cy="24" r="7" fill="none" stroke="var(--pk-cut)" stroke-width="2.4" /><path d="M24 24L36 12" stroke="var(--pk-cut)" stroke-width="2.4" stroke-linecap="round" /></svg><span><b data-i18n="c_wood">Madera</b><small data-i18n="pk_wood">Madera aserrada, palés, muebles, pasta y papel</small></span></a></nav></section>
   <header class="hero">
     <div>
     <div class="dl" id="dl"><b class="dl-n" id="dlN">28</b><span class="dl-t"><span class="dl-l" data-i18n="dl_lbl">días hasta el 30 de diciembre de 2026</span><span class="dl-s" data-i18n="dl_sub">Desde ese día el EUDR se aplica a las empresas grandes y medianas. Las micro y pequeñas empresas que importan o producen, si estaban constituidas el 31/12/2024, tienen hasta el 30 de junio de 2027 (no para la madera ya sujeta al EUTR).</span></span></div>
@@ -417,6 +421,7 @@
     <div class="tool">
       <div class="thead">
         <span class="t" data-i18n="tool_title">Cadena de suministro</span>
+        <span class="cmsel" role="group" aria-labelledby="cmLbl"><span id="cmLbl" data-i18n="c_lbl">Materia prima:</span><button type="button" data-cm="coffee" data-i18n="c_coffee">Café</button><button type="button" data-cm="cocoa" data-i18n="c_cocoa">Cacao</button><button type="button" data-cm="wood" data-i18n="c_wood">Madera</button></span>
         <button class="btn ghost sm" id="loadEx" data-i18n="btn_example">Cargar ejemplo</button>
         <button class="btn ghost sm" id="addRow" data-i18n="btn_add">+ Parcela</button>
         <label class="btn ghost sm upl"><span data-i18n="btn_upload">Subir GeoJSON / KML / CSV</span><input type="file" id="fileIn" accept=".geojson,.json,.kml,.csv,application/json,text/csv"></label>
@@ -866,6 +871,11 @@
     var l=this.value; try{ localStorage.setItem('gp_lang',l); }catch(e){}
     location.href=(l==='en'?'/':'/'+l+'/')+PF+location.hash;
   });
+  // materia prima scelta nella verifica (niente clic in più prima): cambia i testi degli esiti e i colori della pagina
+  (function(){ var root=document.documentElement, bs=document.querySelectorAll('.cmsel button');
+    function mark(){ var c=root.getAttribute('data-commodity')||'coffee'; bs.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-cm')===c?'true':'false'); }); }
+    bs.forEach(function(b){ b.addEventListener('click',function(){ root.setAttribute('data-commodity', b.getAttribute('data-cm')); mark(); }); });
+    mark(); })();
   function setLang(l){
     lang=['en','de','fr','it','es','pl'].indexOf(l)>=0?l:'en';
     try{ GPQ.init(API_URL, lang, document.getElementById('quotaLine')); }catch(e){}

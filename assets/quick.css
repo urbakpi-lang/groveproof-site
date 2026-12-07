@@ -1,5 +1,5 @@
 /* EUDRzy — verifica rapida nella home (scheda della testata, tabella, confronto 2020/oggi) */
-.qc{position:relative;margin:0}
+.qc{position:relative;margin:0;scroll-margin-top:80px}
 .qc .map{height:230px}
 .qc .lmap{position:absolute;inset:0;display:none;z-index:1}
 .qc .map.live .lmap{display:block}
