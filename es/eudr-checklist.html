@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Checklist EUDR para tostadores — EUDRzy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Checklist EUDR interactiva para tostadores: encuentre su rol, marque los pasos y guarde en digital los números de referencia. Gratis, sin cuenta.">
+<link rel="canonical" href="https://eudrzy.com/es/eudr-checklist.html">
+<link rel="alternate" hreflang="en" href="https://eudrzy.com/eudr-checklist.html">
+<link rel="alternate" hreflang="de" href="https://eudrzy.com/eudr-checkliste.html">
+<link rel="alternate" hreflang="it" href="https://eudrzy.com/it/eudr-checklist.html">
+<link rel="alternate" hreflang="fr" href="https://eudrzy.com/fr/eudr-checklist.html">
+<link rel="alternate" hreflang="es" href="https://eudrzy.com/es/eudr-checklist.html">
+<link rel="alternate" hreflang="pl" href="https://eudrzy.com/pl/eudr-checklist.html">
+<link rel="alternate" hreflang="x-default" href="https://eudrzy.com/eudr-checklist.html">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#2E7D52">
+<meta property="og:title" content="Checklist EUDR para tostadores">
+<meta property="og:description" content="Checklist EUDR interactiva para tostadores: encuentre su rol, marque los pasos y guarde en digital los números de referencia. Gratis, sin cuenta.">
+<meta property="og:image" content="https://eudrzy.com/assets/og-eudrzy.jpg">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/gp.css?v=20261205b">
+<script>window.GP_LANG_URLS={"en": "/eudr-checklist.html", "de": "/eudr-checkliste.html", "it": "/it/eudr-checklist.html", "fr": "/fr/eudr-checklist.html", "es": "/es/eudr-checklist.html", "pl": "/pl/eudr-checklist.html"};</script>
+<script src="/assets/gp.js?v=20261204"></script>
+<style>
+.cl{max-width:760px}
+.cl h1{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:720;font-size:clamp(1.9rem,4.5vw,2.5rem);line-height:1.08;margin:.4rem 0 .6rem}
+.cl h2{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;font-size:1.35rem;margin:2rem 0 .5rem}
+.cl .meta{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink-faint);text-transform:none;letter-spacing:.05em}
+.cl .intro{background:var(--accent-soft);border-radius:14px;padding:.9rem 1.1rem;line-height:1.55}
+.role{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:.8rem;margin:.5rem 0;cursor:pointer;background:var(--surface)}
+.role small{display:none;margin-top:.35rem;color:var(--ink-soft);line-height:1.5;font-size:.9rem}
+.role:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.role:has(input:checked) small{display:block}
+.role span{display:block}
+.it{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:.8rem;margin:.5rem 0;cursor:pointer;background:var(--surface);line-height:1.5}
+.it span,.role span>b{font-weight:600;font-size:1rem;line-height:1.5}
+.it:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.it input,.role input{appearance:none;-webkit-appearance:none;width:1.3rem;height:1.3rem;margin:.12rem 0 0;flex:none;border:1.6px solid var(--line-strong,#B9C2BC);border-radius:50%;background:var(--surface,#fff) center/72% no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s}
+.it input:hover,.role input:hover{border-color:var(--accent)}
+.it input:focus-visible,.role input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.it input:checked{background-color:var(--accent);border-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.role input:checked{border-color:var(--accent);background-image:radial-gradient(circle,var(--accent) 0 42%,transparent 46%)}
+@media print{.it input,.role input{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.it:has(input:checked) span{text-decoration:line-through;color:var(--ink-soft)}
+.it.hide{display:none}
+.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:.4rem 0 .2rem}.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.prog{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.78rem;color:var(--ink-soft)}
+.box2{border:1px solid var(--line);border-radius:14px;padding:1.1rem;margin:1rem 0}
+.tools{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:1.5rem;font-size:.9rem}
+.tools button{background:none;border:1px solid var(--line-strong);border-radius:8px;padding:.35rem .7rem;font:inherit;color:var(--ink);cursor:pointer}
+@media print{nav.top,footer,.tools,.box2 .btn{display:none!important}.role small{display:block}.it.hide{display:flex}}
+</style>
+</head>
+<body>
+<nav class="top" id="gpnav"></nav>
+<main class="wrap cl" style="padding-top:2rem">
+<div class="meta">Checklist · Actualizada el 2 de diciembre de 2026 · <a href="/eudr-checklist.html" hreflang="en" lang="en">English</a> · <a href="/eudr-checkliste.html" hreflang="de" lang="de">Deutsch</a> · <a href="/it/eudr-checklist.html" hreflang="it" lang="it">Italiano</a> · <a href="/fr/eudr-checklist.html" hreflang="fr" lang="fr">Français</a> · <a href="/pl/eudr-checklist.html" hreflang="pl" lang="pl">Polski</a></div>
+<h1>Checklist EUDR para tostadores</h1>
+<p class="intro">Se aplica desde el 30 de diciembre de 2026 (grandes y medianas empresas, y tostadores que compran a un importador de la UE) y desde el 30 de junio de 2027 (micro y pequeñas empresas que importan directamente, si se constituyeron a más tardar el 31/12/2024). Fecha límite de deforestación: 31 de diciembre de 2020. Su progreso se guarda solo en este navegador.</p>
+<h2>1. Su rol</h2><p>¿Cómo compra su café verde? Si usa varias vías, elija la más exigente.</p>
+<div id="roles"><label class="role"><input type="radio" name="role" value="op"><span><b>Directamente en origen – lo introduzco yo en la UE</b><small>Usted es un <b>operador</b>: geolocalización de cada parcela, evaluación de riesgos y declaración de diligencia debida en el sistema de información de la UE antes de importar.</small></span></label><label class="role"><input type="radio" name="role" value="ds"><span><b>A un importador de la UE</b><small>Usted es el <b>primer operador posterior</b>: no presenta declaración propia. Recoge y conserva el número de referencia de la declaración de diligencia debida de su importador.</small></span></label><label class="role"><input type="radio" name="role" value="tr"><span><b>A un comerciante o a otro tostador</b><small>Usted está <b>más abajo en la cadena</b>: conserva la información sobre sus socios comerciales directos.</small></span></label></div>
+<h2>2. Marque</h2>
+<div class="bar"><i id="bar"></i></div><div class="prog" id="prog"></div>
+<div id="items"><label class="it" data-r="all"><input type="checkbox" data-i="0"><span>Defina el rol de cada proveedor (importación directa o importador de la UE).</span></label><label class="it" data-r="ds"><input type="checkbox" data-i="1"><span>Acuerde con cada importador que el número de referencia de la declaración acompañe cada entrega.</span></label><label class="it" data-r="ds"><input type="checkbox" data-i="2"><span>Archive los números de referencia por lote.</span></label><label class="it" data-r="op"><input type="checkbox" data-i="3"><span>Pida a los productores la geolocalización de cada parcela (punto o polígono).</span></label><label class="it" data-r="op"><input type="checkbox" data-i="4"><span>Haga la evaluación de riesgos y presente la declaración de diligencia debida antes de importar.</span></label><label class="it" data-r="all"><input type="checkbox" data-i="5"><span>Compruebe las parcelas con datos satelitales: ¿pérdida de bosque después del 31 de diciembre de 2020?</span></label><label class="it" data-r="all"><input type="checkbox" data-i="6"><span>Lleve una lista de clientes y proveedores.</span></label><label class="it" data-r="all"><input type="checkbox" data-i="7"><span>Conserve todo al menos cinco años.</span></label><label class="it" data-r="all"><input type="checkbox" data-i="8"><span>Grandes empresas (no pymes): compruebe el registro en el sistema de información de la UE.</span></label></div>
+<h2>3. Guarde en digital los números de referencia</h2>
+<div class="box2"><p style="margin-top:0">La cuenta gratuita de EUDRzy incluye el registro: proveedor, lote, número de referencia, parcelas – con verificación satelital y exportación en CSV o PDF.</p>
+<a class="btn" href="/app.html?utm_source=checklist&amp;utm_campaign=es">Cree su registro gratuito</a> &nbsp; <a href="/es/coffee.html?utm_source=checklist&amp;utm_campaign=es#tool">Verificar una parcela →</a></div>
+<div class="tools"><button onclick="window.print()">Imprimir</button><a href="/assets/eudr-checklist-roasters.pdf">Versión PDF (en inglés)</a><button id="reset">Reiniciar</button><a href="/eudr-coffee-roasters.html">Leer la guía completa (en inglés) →</a></div>
+<p class="note" style="font-size:.82rem;color:var(--ink-faint);margin-top:1.5rem">No es asesoramiento jurídico. Fuentes y explicaciones en la guía.</p>
+</main>
+<footer class="ft" id="gpfoot"></footer>
+<script>
+GP.lang="es";GP.nav();
+(function(){var K="gp_checklist",st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+var DONE="{n} de {t} hechos",boxes=[].slice.call(document.querySelectorAll("#items input")),radios=[].slice.call(document.querySelectorAll("#roles input"));
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function paint(){var role=st.role||"",vis=0,n=0;
+ document.querySelectorAll("#items .it").forEach(function(el){var r=el.getAttribute("data-r"),show=r==="all"||!role||r===role||(role==="tr"&&false);
+  if(role==="tr"&&r!=="all")show=false; el.classList.toggle("hide",!show);
+  var cb=el.querySelector("input");if(show){vis++;if(cb.checked)n++;}});
+ document.getElementById("prog").textContent=DONE.replace("{n}",n).replace("{t}",vis);
+ document.getElementById("bar").style.width=(vis?Math.round(100*n/vis):0)+"%";}
+boxes.forEach(function(b){var i=b.getAttribute("data-i");b.checked=!!(st.c&&st.c[i]);b.onchange=function(){st.c=st.c||{};st.c[i]=b.checked;save();paint();};});
+radios.forEach(function(r){r.checked=st.role===r.value;r.onchange=function(){st.role=r.value;save();paint();};});
+document.getElementById("reset").onclick=function(){st={};save();boxes.forEach(function(b){b.checked=false});radios.forEach(function(r){r.checked=false});paint();};
+paint();})();
+</script>
+</body>
+</html>

@@ -677,7 +677,7 @@
     document.getElementById('langSel').value=lang;
     applyLang();
     if(typeof drawHeroChips==='function') drawHeroChips();
-    var cl=document.getElementById('clLink'); if(cl) cl.href=lang==='de'?'/eudr-checkliste.html':'/eudr-checklist.html';
+    var cl=document.getElementById('clLink'); if(cl) cl.href={en:'/eudr-checklist.html',de:'/eudr-checkliste.html'}[lang]||('/'+lang+'/eudr-checklist.html');
   }
   (function initLang(){
     if(window.GP_FIXED_LANG){ setLang(window.GP_FIXED_LANG); return; }
