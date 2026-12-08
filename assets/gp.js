@@ -36,6 +36,8 @@
   };
   GP.setLang = function (l) {
     store("gp_lang", l);
+    // pagine con una versione per lingua a indirizzi propri (es. la checklist): si va a quella giusta
+    if (window.GP_LANG_URLS && window.GP_LANG_URLS[l] && location.pathname !== window.GP_LANG_URLS[l]) { location.href = window.GP_LANG_URLS[l]; return; }
     if (GP.LOCAL.indexOf(GP.page()) >= 0) { location.href = GP.url(GP.page(), l) + location.hash; return; }
     GP.lang = l; GP.applyI18n(); if (GP.onLang) GP.onLang(l);
   };
