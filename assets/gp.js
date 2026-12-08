@@ -89,6 +89,18 @@
       var url = GP.API + "/e";
       if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([body], { type: "text/plain" }));
       else fetch(url, { method: "POST", body: body, keepalive: true }).catch(function () { });
+      // Segnale «persona»: alla prima interazione vera (mouse, tocco, tasto, rotella) una volta per pagina.
+      // I robot che si spacciano per browser caricano la pagina ma non interagiscono: così si distinguono.
+      var EV = ["pointermove", "pointerdown", "touchstart", "keydown", "wheel"], sent = false;
+      var human = function () {
+        if (sent) return; sent = true;
+        EV.forEach(function (n) { window.removeEventListener(n, human, true); });
+        var hb = JSON.stringify({ k: "human", p: location.pathname, l: GP.lang, bl: navigator.language || "",
+          tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || "") });
+        if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([hb], { type: "text/plain" }));
+        else fetch(url, { method: "POST", body: hb, keepalive: true }).catch(function () { });
+      };
+      EV.forEach(function (n) { window.addEventListener(n, human, { capture: true, passive: true }); });
     } catch (e) { }
   };
   window.addEventListener("load", function () { GP.trackView(); });
