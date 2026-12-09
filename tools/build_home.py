@@ -48,7 +48,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/gp.css?v=20261205b">
+<link rel="stylesheet" href="assets/gp.css?v=20261209">
 <script src="assets/gp.js?v=20261208"></script>
 <link rel="stylesheet" href="/assets/quick.css?v=20261207c">
 <style>

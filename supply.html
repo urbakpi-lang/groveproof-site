@@ -17,7 +17,7 @@
 (function(){ try{ var q=new URLSearchParams(location.search); if(!q.get("t")){ var t=localStorage.getItem("gp_last_token"); if(t){ q.set("t",t); history.replaceState(null,"",location.pathname+"?"+q.toString()); } } else localStorage.setItem("gp_last_token",q.get("t")); }catch(e){} })();
 </script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/gp.css?v=20261205b">
+<link rel="stylesheet" href="/assets/gp.css?v=20261209">
 <script src="/assets/gp.js?v=20261208"></script>
 <script src="/assets/geojson-tool.js"></script>
 <link rel="stylesheet" href="/assets/field.css?v=20261207">
@@ -135,7 +135,8 @@ GP.strings = {"en": {"title": "Send plot coordinates", "h": "%org asks for the c
   async function flush(){ if(flushing||!navigator.onLine) return; var q=outbox(); if(!q.length) return; flushing=true; var left=[], n=0;
     for(var i=0;i<q.length;i++){ try{ var r=await GP.api("/public/data-requests/"+encodeURIComponent(q[i].t),{method:"POST",body:q[i].body,retry:false}); n+=(r.added||0)+(r.updated||0); }
       catch(e){ if(!e.status) left.push(q[i]); } }
-    outbox(left); flushing=false; if(n) $("outMsg").innerHTML='<div class="notice ok">'+esc(GPField.T("flushed",{n:n}))+'</div>'; }
+    outbox(left); flushing=false; if(n){ var okm='<div class="notice ok">'+esc(GPField.T("flushed",{n:n}))+'</div>'; $("outMsg").innerHTML=okm;
+      if(!left.length && !$("done").classList.contains("hide")) $("doneT").textContent=GPField.T("flushed",{n:n}); } }
   window.addEventListener("online",flush);
   if(window.GPField){ GPField.onChange=count; GPField.msg=m; }
   if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function(){});
@@ -144,7 +145,7 @@ GP.strings = {"en": {"title": "Send plot coordinates", "h": "%org asks for the c
   row(); row();
   GP.nav(); GP.applyI18n();
   function cached(v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem("gp_req_"+token)||"null"); localStorage.setItem("gp_req_"+token,JSON.stringify(v)); }catch(e){ return null; } }
-  GP.api("/public/data-requests/"+encodeURIComponent(token),{retry:navigator.onLine}).then(function(d){ info=d; cached(d);
+  (token?GP.api("/public/data-requests/"+encodeURIComponent(token),{retry:navigator.onLine}):Promise.reject({status:404})).then(function(d){ info=d; cached(d);
       render(); flush(); })
     .catch(function(e){ var c=cached(); if(c&&!e.status){ info=c; render(); return; }
       $("form").classList.add("hide"); $("bad").classList.remove("hide"); $("bad").textContent=t("bad_link").split("%org").join("EUDRzy"); });
