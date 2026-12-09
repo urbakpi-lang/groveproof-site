@@ -151,7 +151,7 @@ for k,d in L.items():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/gp.css?v=20261209">
-<script src="assets/gp.js?v=20261208"></script>
+<script src="assets/gp.js?v=20261209"></script>
 {style}
 <script type="application/ld+json">
 {json.dumps(art,ensure_ascii=False)}
