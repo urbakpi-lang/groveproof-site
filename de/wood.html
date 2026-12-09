@@ -1119,11 +1119,15 @@
   window.addEventListener('load',function(){ try{
     if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||localStorage.getItem('gp_notrack')==='1') return;
     var q=new URLSearchParams(location.search);
-    var body=JSON.stringify({k:'view',p:location.pathname||'/',l:lang,bl:navigator.language||'',
-      tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),r:document.referrer||'',u:[q.get('utm_source')||q.get('ref')||'',q.get('utm_campaign')||''].filter(Boolean).join('-')});
+    // niente fuso orario né lingua del browser: il paese lo stima il server dall'IP (§ 25 TDDDG)
+    var body=JSON.stringify({k:'view',p:location.pathname||'/',l:lang,r:document.referrer||'',u:[q.get('utm_source')||q.get('ref')||'',q.get('utm_campaign')||''].filter(Boolean).join('-')});
     var url=API_URL.replace(/\/$/,'')+'/e';
-    if(navigator.sendBeacon) navigator.sendBeacon(url,new Blob([body],{type:'text/plain'}));
-    else fetch(url,{method:'POST',body:body,keepalive:true}).catch(function(){});
+    var send=function(b){ if(navigator.sendBeacon) navigator.sendBeacon(url,new Blob([b],{type:'text/plain'})); else fetch(url,{method:'POST',body:b,keepalive:true}).catch(function(){}); };
+    send(body);
+    // segnale «persona» alla prima interazione vera (i robot non interagiscono)
+    var EV=['pointermove','pointerdown','touchstart','keydown','wheel'], done=false;
+    var human=function(){ if(done) return; done=true; EV.forEach(function(n){ window.removeEventListener(n,human,true); }); send(JSON.stringify({k:'human',p:location.pathname||'/',l:lang})); };
+    EV.forEach(function(n){ window.addEventListener(n,human,{capture:true,passive:true}); });
   }catch(e){} });
 })();
 </script>

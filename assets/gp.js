@@ -83,8 +83,8 @@
       if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
       if (localStorage.getItem("gp_notrack") === "1") return;
       var q = new URLSearchParams(location.search);
-      var body = JSON.stringify({ k: "view", p: location.pathname, l: GP.lang, bl: navigator.language || "",
-        tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ""), r: document.referrer || "",
+      // niente fuso orario né lingua del browser: il paese lo stima il server dall'IP (§ 25 TDDDG)
+      var body = JSON.stringify({ k: "view", p: location.pathname, l: GP.lang, r: document.referrer || "",
         u: [q.get("utm_source") || q.get("ref") || "", q.get("utm_campaign") || ""].filter(Boolean).join("-") });
       var url = GP.API + "/e";
       if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([body], { type: "text/plain" }));
@@ -95,8 +95,7 @@
       var human = function () {
         if (sent) return; sent = true;
         EV.forEach(function (n) { window.removeEventListener(n, human, true); });
-        var hb = JSON.stringify({ k: "human", p: location.pathname, l: GP.lang, bl: navigator.language || "",
-          tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || "") });
+        var hb = JSON.stringify({ k: "human", p: location.pathname, l: GP.lang });
         if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([hb], { type: "text/plain" }));
         else fetch(url, { method: "POST", body: hb, keepalive: true }).catch(function () { });
       };
