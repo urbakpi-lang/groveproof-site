@@ -66,7 +66,7 @@ table.t tr:last-child td{border-bottom:none}
 .reasons{font-size:.78rem;color:var(--ink-soft);margin:.25rem 0 0;padding-left:1rem}
 .reasons li.w{color:var(--warn)}
 footer.ft{border-top:1px solid var(--line);margin-top:3rem;padding:1.6rem 0;font-size:.82rem;color:var(--ink-faint)}
-footer.ft a{color:var(--ink-soft);margin-right:1rem}
+footer.ft a{color:var(--ink-soft);margin-right:1rem;display:inline-block}
 .price{display:flex;flex-direction:column}
 .price .p{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:2.1rem;font-weight:900}
 .price ul{padding-left:1.1rem;margin:.6rem 0 1rem;flex:1}
@@ -104,3 +104,5 @@ nav.top .btn{white-space:nowrap;line-height:1.25}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (max-width:480px){.langsel{max-width:5.4rem}}
+/* telefono: il motto va a capo invece di spingere il selettore della lingua fuori dallo schermo */
+@media(max-width:560px){nav .logo{min-width:0;flex:1 1 auto}nav .logo .nm{min-width:0}nav .logo .tg{white-space:normal;font-size:.68rem;line-height:1.2}nav .langsel{flex:none}}

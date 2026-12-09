@@ -4,7 +4,7 @@
 
 PICK = {
  "en": {
-  "pk_q": "Which raw material do you want to bring into EUDR compliance?",
+  "pk_q": "Which raw material do you want to check for the EUDR?",
   "pk_coffee": "Green and roasted coffee, husks, extracts",
   "pk_cocoa": "Beans, paste, butter, powder, chocolate",
   "pk_wood": "Timber, pallets, furniture, pulp and paper",
@@ -23,7 +23,7 @@ PICK = {
   "ex_cta": "Check your plots now — free",
  },
  "de": {
-  "pk_q": "Welchen Rohstoff möchten Sie EUDR-konform machen?",
+  "pk_q": "Welchen Rohstoff möchten Sie für die EUDR prüfen?",
   "pk_coffee": "Roh- und Röstkaffee, Schalen, Extrakte",
   "pk_cocoa": "Bohnen, Masse, Butter, Pulver, Schokolade",
   "pk_wood": "Schnittholz, Paletten, Möbel, Zellstoff und Papier",
@@ -42,7 +42,7 @@ PICK = {
   "ex_cta": "Grundstücke jetzt prüfen — kostenlos",
  },
  "it": {
-  "pk_q": "Quale materia prima vuoi mettere in regola con l'EUDR?",
+  "pk_q": "Quale materia prima vuoi verificare per l'EUDR?",
   "pk_coffee": "Caffè verde e tostato, bucce, estratti",
   "pk_cocoa": "Fave, pasta, burro, polvere, cioccolato",
   "pk_wood": "Legname, pallet, mobili, cellulosa e carta",
@@ -61,7 +61,7 @@ PICK = {
   "ex_cta": "Verifica subito i tuoi appezzamenti — gratis",
  },
  "fr": {
-  "pk_q": "Quelle matière première voulez-vous mettre en conformité avec l'EUDR ?",
+  "pk_q": "Quelle matière première voulez-vous vérifier pour l'EUDR ?",
   "pk_coffee": "Café vert et torréfié, coques, extraits",
   "pk_cocoa": "Fèves, pâte, beurre, poudre, chocolat",
   "pk_wood": "Bois d'œuvre, palettes, meubles, pâte et papier",
@@ -80,7 +80,7 @@ PICK = {
   "ex_cta": "Vérifiez vos parcelles maintenant — gratuit",
  },
  "es": {
-  "pk_q": "¿Qué materia prima quieres poner en regla con el EUDR?",
+  "pk_q": "¿Qué materia prima quieres verificar para el EUDR?",
   "pk_coffee": "Café verde y tostado, cáscaras, extractos",
   "pk_cocoa": "Granos, pasta, manteca, polvo, chocolate",
   "pk_wood": "Madera aserrada, palés, muebles, pasta y papel",
@@ -99,7 +99,7 @@ PICK = {
   "ex_cta": "Verifica tus parcelas ahora — gratis",
  },
  "pl": {
-  "pk_q": "Który surowiec chcesz dostosować do EUDR?",
+  "pk_q": "Który surowiec chcesz zweryfikować pod kątem EUDR?",
   "pk_coffee": "Kawa zielona i palona, łuski, ekstrakty",
   "pk_cocoa": "Ziarna, miazga, masło, proszek, czekolada",
   "pk_wood": "Tarcica, palety, meble, masa celulozowa i papier",

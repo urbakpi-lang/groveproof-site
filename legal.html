@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
 <meta name="theme-color" content="#2E7D52">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/gp.css?v=20261205b">
+<link rel="stylesheet" href="/assets/gp.css?v=20261209">
 <script src="/assets/gp.js?v=20261208"></script>
 <style>
 .areas{display:grid;gap:.6rem}.area{border-left:3px solid var(--accent);padding:.2rem 0 .2rem .8rem}
@@ -127,7 +127,7 @@
     catch(err){ note("signMsg","err",err.message); }
     $("signBtn").disabled=false; };
   GP.nav();
-  GP.api("/public/legality/"+encodeURIComponent(token)).then(function(d){ info=d; if(!S[L]) L=S[d.lang]?d.lang:"en"; $("form").classList.remove("hide"); render(); })
+  (token?GP.api("/public/legality/"+encodeURIComponent(token)):Promise.reject({status:404})).then(function(d){ info=d; if(!S[L]) L=S[d.lang]?d.lang:"en"; $("form").classList.remove("hide"); render(); })
     .catch(function(){ if(!S[L]) L=S[(navigator.language||"en").slice(0,2)]?(navigator.language||"en").slice(0,2):"en"; $("bad").classList.remove("hide"); $("bad").textContent=t("bad_link"); });
 })();
 </script>

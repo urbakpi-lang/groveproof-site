@@ -2,7 +2,7 @@
    Riguarda solo supply.html, i suoi file in /assets/ e le tessere della mappa già viste.
    Tutte le altre pagine e le chiamate al motore passano dalla rete come sempre. */
 var V = "eudrzy-field-20261208";
-var CORE = ["/supply.html", "/assets/gp.js?v=20261208", "/assets/gp.css?v=20261205b", "/assets/fonts/fonts.css", "/assets/geojson-tool.js",
+var CORE = ["/supply.html", "/assets/gp.js?v=20261208", "/assets/gp.css?v=20261209", "/assets/fonts/fonts.css", "/assets/geojson-tool.js",
   "/assets/iso-countries.json", "/assets/field.js?v=20261207", "/assets/field.css?v=20261207", "/assets/leaflet/leaflet.js", "/assets/leaflet/leaflet.css",
   "/assets/favicon.svg?v=2", "/assets/apple-touch-icon.png?v=2", "/assets/icon-192.png", "/assets/icon-512.png", "/supply.webmanifest"];
 var TILES = "eudrzy-tiles", MAX_TILES = 600;

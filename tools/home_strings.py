@@ -253,7 +253,7 @@ HOME = {
 
 # ---- Home rinnovata (02/12/2026): il sito serve a essere conformi, non a spiegare l'EUDR ----
 NEW = {
- "en": {"eye": "EUDR compliance for coffee, cocoa and wood", "h": "EUDR-ready, plot by plot.",
+ "en": {"eye": "EUDR check for coffee, cocoa and wood", "h": "EUDR-ready, plot by plot.",
         "p": "We check every supplier plot by satellite, collect legality evidence and prepare the data for your due diligence statement. Free, no subscription.",
         "cd_label": "days left until 30 December 2026, when the obligation starts for large and medium companies",
         "cd_done": "The EUDR applies to large and medium companies since 30 December 2026.",
@@ -262,7 +262,7 @@ NEW = {
         "band_h": "Start with your first plots today.", "band_p": "The check is free and needs no account. Your register comes when you want it.",
         "t0": "Cut-off date: nothing deforested after this day.", "t1": "Large and medium companies, and micro and small ones for wood products already under the EUTR.",
         "t2": "Micro and small companies."},
- "de": {"eye": "EUDR-Konformität für Kaffee, Kakao und Holz", "h": "Bereit für die EUDR, Grundstück für Grundstück.",
+ "de": {"eye": "EUDR-Prüfung für Kaffee, Kakao und Holz", "h": "Bereit für die EUDR, Grundstück für Grundstück.",
         "p": "Wir prüfen jedes Grundstück Ihrer Lieferanten per Satellit, sammeln Legalitätsnachweise und bereiten die Daten für Ihre Sorgfaltserklärung vor. Kostenlos, ohne Abo.",
         "cd_label": "Tage bis zum 30. Dezember 2026, ab dann gilt die Pflicht für große und mittlere Unternehmen",
         "cd_done": "Die EUDR gilt seit dem 30. Dezember 2026 für große und mittlere Unternehmen.",
@@ -271,7 +271,7 @@ NEW = {
         "band_h": "Prüfen Sie heute Ihre ersten Grundstücke.", "band_p": "Die Prüfung ist kostenlos und braucht kein Konto. Das Register kommt, wenn Sie es möchten.",
         "t0": "Stichtag: nichts darf nach diesem Tag entwaldet worden sein.", "t1": "Große und mittlere Unternehmen sowie Kleinst- und Kleinunternehmen bei Holzprodukten der früheren EUTR.",
         "t2": "Kleinst- und Kleinunternehmen."},
- "it": {"eye": "Conformità EUDR per caffè, cacao e legno", "h": "Pronti per l'EUDR, appezzamento per appezzamento.",
+ "it": {"eye": "Verifica EUDR per caffè, cacao e legno", "h": "Pronti per l'EUDR, appezzamento per appezzamento.",
         "p": "Verifichiamo via satellite ogni appezzamento dei tuoi fornitori, raccogliamo le prove di legalità e prepariamo i dati per la tua dichiarazione di dovuta diligenza. Gratis, senza abbonamento.",
         "cd_label": "giorni al 30 dicembre 2026, quando l'obbligo parte per le imprese grandi e medie",
         "cd_done": "L'EUDR vale per le imprese grandi e medie dal 30 dicembre 2026.",
@@ -280,7 +280,7 @@ NEW = {
         "band_h": "Verifica oggi i primi appezzamenti.", "band_p": "La verifica è gratuita e non serve un account. Il registro arriva quando lo vuoi.",
         "t0": "Data di riferimento: nulla deve essere stato deforestato dopo questo giorno.", "t1": "Imprese grandi e medie, e micro e piccole imprese per i prodotti in legno già soggetti all'EUTR.",
         "t2": "Micro e piccole imprese."},
- "fr": {"eye": "Conformité EUDR pour le café, le cacao et le bois", "h": "Prêts pour l'EUDR, parcelle par parcelle.",
+ "fr": {"eye": "Vérification EUDR pour le café, le cacao et le bois", "h": "Prêts pour l'EUDR, parcelle par parcelle.",
         "p": "Nous vérifions par satellite chaque parcelle de vos fournisseurs, rassemblons les preuves de légalité et préparons les données de votre déclaration de diligence raisonnée. Gratuit, sans abonnement.",
         "cd_label": "jours avant le 30 décembre 2026, date de l'obligation pour les grandes et moyennes entreprises",
         "cd_done": "L'EUDR s'applique aux grandes et moyennes entreprises depuis le 30 décembre 2026.",
@@ -289,7 +289,7 @@ NEW = {
         "band_h": "Vérifiez vos premières parcelles dès aujourd'hui.", "band_p": "La vérification est gratuite et sans compte. Le registre vient quand vous le souhaitez.",
         "t0": "Date butoir : rien ne doit avoir été déboisé après ce jour.", "t1": "Grandes et moyennes entreprises, ainsi que micro et petites entreprises pour les produits en bois déjà soumis au RBUE.",
         "t2": "Micro et petites entreprises."},
- "es": {"eye": "Cumplimiento del EUDR para café, cacao y madera", "h": "Listos para el EUDR, parcela por parcela.",
+ "es": {"eye": "Verificación EUDR para café, cacao y madera", "h": "Listos para el EUDR, parcela por parcela.",
         "p": "Verificamos por satélite cada parcela de sus proveedores, reunimos las pruebas de legalidad y preparamos los datos de su declaración de diligencia debida. Gratis, sin suscripción.",
         "cd_label": "días hasta el 30 de diciembre de 2026, cuando la obligación empieza para las empresas grandes y medianas",
         "cd_done": "El EUDR se aplica a las empresas grandes y medianas desde el 30 de diciembre de 2026.",
@@ -298,7 +298,7 @@ NEW = {
         "band_h": "Verifique hoy sus primeras parcelas.", "band_p": "La verificación es gratuita y no necesita cuenta. El registro llega cuando usted quiera.",
         "t0": "Fecha de corte: nada puede haberse deforestado después de este día.", "t1": "Empresas grandes y medianas, y micro y pequeñas empresas para productos de madera ya sujetos al EUTR.",
         "t2": "Micro y pequeñas empresas."},
- "pl": {"eye": "Zgodność z EUDR dla kawy, kakao i drewna", "h": "Gotowi na EUDR, działka po działce.",
+ "pl": {"eye": "Weryfikacja EUDR dla kawy, kakao i drewna", "h": "Gotowi na EUDR, działka po działce.",
         "p": "Sprawdzamy satelitarnie każdą działkę Twoich dostawców, zbieramy dowody legalności i przygotowujemy dane do oświadczenia o należytej staranności. Bezpłatnie, bez abonamentu.",
         "cd_label": "dni do 30 grudnia 2026 r., gdy obowiązek zaczyna się dla dużych i średnich firm",
         "cd_done": "EUDR obowiązuje duże i średnie firmy od 30 grudnia 2026 r.",
@@ -310,9 +310,9 @@ NEW = {
 }
 for _l, _d in NEW.items():
     HOME[_l].update(_d)
-HOME["en"]["meta"][0] = "EUDRzy — EUDR compliance for coffee, cocoa and wood"
-HOME["de"]["meta"][0] = "EUDRzy — EUDR-Konformität für Kaffee, Kakao und Holz"
-HOME["it"]["meta"][0] = "EUDRzy — Conformità EUDR per caffè, cacao e legno"
-HOME["fr"]["meta"][0] = "EUDRzy — Conformité EUDR pour le café, le cacao et le bois"
-HOME["es"]["meta"][0] = "EUDRzy — Cumplimiento del EUDR para café, cacao y madera"
-HOME["pl"]["meta"][0] = "EUDRzy — Zgodność z EUDR dla kawy, kakao i drewna"
+HOME["en"]["meta"][0] = "EUDRzy — EUDR check for coffee, cocoa and wood"
+HOME["de"]["meta"][0] = "EUDRzy — EUDR-Prüfung für Kaffee, Kakao und Holz"
+HOME["it"]["meta"][0] = "EUDRzy — Verifica EUDR per caffè, cacao e legno"
+HOME["fr"]["meta"][0] = "EUDRzy — Vérification EUDR pour le café, le cacao et le bois"
+HOME["es"]["meta"][0] = "EUDRzy — Verificación EUDR para café, cacao y madera"
+HOME["pl"]["meta"][0] = "EUDRzy — Weryfikacja EUDR dla kawy, kakao i drewna"
