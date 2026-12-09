@@ -19,6 +19,7 @@
       off: "Works without internet: plots are saved on this phone and sent automatically when you are back online. The map imagery needs a connection (open it once with Wi‑Fi).",
       offline: "You are offline. Your plots are saved on this phone.", queued: "Saved on this phone. It will be sent automatically when you are back online.",
       flushed: "Sent: %n plot(s) that were waiting on this phone.", install: "Install as an app", ios: "To install: tap Share, then “Add to Home Screen”.",
+      pv_wait: "Checking this plot with satellite data…", pv_ok: "Preliminary satellite check: no forest loss detected after 2020.", pv_nf: "Preliminary satellite check: this land was not forest in 2020.", pv_risk: "Preliminary satellite check: the satellite shows forest loss after 2020. Check that the boundary is right; your buyer will review it.", pv_na: "The satellite check is not available right now; your buyer will check this plot.", pv_note: "Each check is recorded and visible to your buyer.", ov_reg: "Warning: %p% of this plot overlaps a plot your buyer already has. Check the boundary.", ov_self: "Warning: this plot overlaps “%s”, drawn on this phone.", avg: "Stand still: averaging GPS readings… %s s", fast: "You are walking fast: slow down for an accurate boundary.", st_ok: "no loss", st_nf: "not forest 2020", st_risk: "to check", st_na: "not checked",
       sat: "Satellite", map: "Map" },
     de: { h: "Grundstück zeichnen oder ablaufen", p: "Auf dem Handy können Sie die Grenze mit GPS ablaufen oder die Ecken auf der Satellitenkarte antippen.",
       walk: "Grenze ablaufen (GPS)", tap: "Ecken antippen", here: "Mein Standort als Punkt", undo: "Rückgängig", finish: "Fertig", cancel: "Abbrechen",
@@ -32,6 +33,7 @@
       off: "Funktioniert ohne Internet: Grundstücke bleiben auf dem Handy gespeichert und werden automatisch gesendet, sobald wieder Verbindung besteht. Die Satellitenkarte braucht Verbindung (einmal mit WLAN öffnen).",
       offline: "Sie sind offline. Ihre Grundstücke sind auf diesem Handy gespeichert.", queued: "Auf diesem Handy gespeichert. Wird automatisch gesendet, sobald Sie wieder online sind.",
       flushed: "Gesendet: %n Grundstück(e), die auf diesem Handy gewartet haben.", install: "Als App installieren", ios: "Zum Installieren: Teilen antippen, dann „Zum Home-Bildschirm“.",
+      pv_wait: "Grundstück wird mit Satellitendaten geprüft…", pv_ok: "Vorläufige Satellitenprüfung: kein Waldverlust nach 2020 erkannt.", pv_nf: "Vorläufige Satellitenprüfung: Diese Fläche war 2020 kein Wald.", pv_risk: "Vorläufige Satellitenprüfung: Der Satellit zeigt Waldverlust nach 2020. Prüfen Sie, ob die Grenze stimmt; Ihr Abnehmer sieht sich das an.", pv_na: "Die Satellitenprüfung ist gerade nicht verfügbar; Ihr Abnehmer prüft dieses Grundstück.", pv_note: "Jede Prüfung wird gespeichert und ist für Ihren Abnehmer sichtbar.", ov_reg: "Achtung: %p % dieses Grundstücks überschneiden sich mit einem Grundstück, das Ihr Abnehmer schon hat. Bitte Grenze prüfen.", ov_self: "Achtung: Dieses Grundstück überschneidet sich mit „%s“ auf diesem Handy.", avg: "Bitte stillstehen: GPS-Werte werden gemittelt… %s s", fast: "Sie gehen schnell: langsamer gehen für eine genaue Grenze.", st_ok: "kein Verlust", st_nf: "2020 kein Wald", st_risk: "prüfen", st_na: "nicht geprüft",
       sat: "Satellit", map: "Karte" },
     it: { h: "Disegna o percorri l'appezzamento", p: "Dal telefono puoi camminare lungo il confine con il GPS, oppure toccare gli angoli sulla mappa satellitare.",
       walk: "Percorri il confine (GPS)", tap: "Tocca gli angoli", here: "La mia posizione come punto", undo: "Annulla ultimo", finish: "Fine", cancel: "Annulla",
@@ -45,6 +47,7 @@
       off: "Funziona senza internet: gli appezzamenti restano salvati sul telefono e partono da soli quando torna la connessione. La mappa satellitare ha bisogno di rete (aprila una volta con il Wi‑Fi).",
       offline: "Sei offline. I tuoi appezzamenti sono salvati su questo telefono.", queued: "Salvato su questo telefono. Verrà inviato da solo quando tornerai online.",
       flushed: "Inviati: %n appezzamento/i che aspettavano su questo telefono.", install: "Installa come app", ios: "Per installare: tocca Condividi, poi «Aggiungi alla schermata Home».",
+      pv_wait: "Verifica dell'appezzamento con i dati satellitari…", pv_ok: "Verifica satellitare preliminare: nessuna perdita di foresta rilevata dopo il 2020.", pv_nf: "Verifica satellitare preliminare: nel 2020 questo terreno non era foresta.", pv_risk: "Verifica satellitare preliminare: il satellite mostra una perdita di foresta dopo il 2020. Controlla che il confine sia giusto; il tuo cliente lo esaminerà.", pv_na: "La verifica satellitare ora non è disponibile; il tuo cliente controllerà questo appezzamento.", pv_note: "Ogni verifica viene registrata ed è visibile al tuo cliente.", ov_reg: "Attenzione: il %p% di questo appezzamento si sovrappone a uno che il tuo cliente ha già. Controlla il confine.", ov_self: "Attenzione: questo appezzamento si sovrappone a «%s», disegnato su questo telefono.", avg: "Resta fermo: media delle letture GPS… %s s", fast: "Stai camminando veloce: rallenta per un confine preciso.", st_ok: "nessuna perdita", st_nf: "non foresta 2020", st_risk: "da controllare", st_na: "non verificato",
       sat: "Satellite", map: "Mappa" },
     fr: { h: "Dessiner ou parcourir la parcelle", p: "Sur votre téléphone, vous pouvez marcher le long de la limite avec le GPS ou toucher les coins sur la carte satellite.",
       walk: "Parcourir la limite (GPS)", tap: "Toucher les coins", here: "Ma position comme point", undo: "Annuler", finish: "Terminer", cancel: "Annuler",
@@ -58,6 +61,7 @@
       off: "Fonctionne sans internet : les parcelles restent enregistrées sur le téléphone et partent toutes seules au retour de la connexion. La carte satellite a besoin du réseau (ouvrez-la une fois en Wi‑Fi).",
       offline: "Vous êtes hors ligne. Vos parcelles sont enregistrées sur ce téléphone.", queued: "Enregistré sur ce téléphone. L'envoi se fera tout seul dès que vous serez en ligne.",
       flushed: "Envoyé : %n parcelle(s) qui attendaient sur ce téléphone.", install: "Installer comme application", ios: "Pour installer : touchez Partager, puis « Sur l'écran d'accueil ».",
+      pv_wait: "Vérification de la parcelle avec les données satellite…", pv_ok: "Vérification satellite préliminaire : aucune perte de forêt détectée après 2020.", pv_nf: "Vérification satellite préliminaire : ce terrain n'était pas une forêt en 2020.", pv_risk: "Vérification satellite préliminaire : le satellite montre une perte de forêt après 2020. Vérifiez que la limite est juste ; votre acheteur l'examinera.", pv_na: "La vérification satellite n'est pas disponible pour le moment ; votre acheteur vérifiera cette parcelle.", pv_note: "Chaque vérification est enregistrée et visible par votre acheteur.", ov_reg: "Attention : %p % de cette parcelle chevauchent une parcelle que votre acheteur a déjà. Vérifiez la limite.", ov_self: "Attention : cette parcelle chevauche « %s », dessinée sur ce téléphone.", avg: "Ne bougez pas : moyenne des mesures GPS… %s s", fast: "Vous marchez vite : ralentissez pour une limite précise.", st_ok: "aucune perte", st_nf: "pas forêt 2020", st_risk: "à vérifier", st_na: "non vérifiée",
       sat: "Satellite", map: "Carte" },
     es: { h: "Dibuje o recorra la parcela", p: "Desde el teléfono puede caminar por el límite con el GPS o tocar las esquinas en el mapa satelital.",
       walk: "Recorrer el límite (GPS)", tap: "Tocar las esquinas", here: "Mi posición como punto", undo: "Deshacer", finish: "Terminar", cancel: "Cancelar",
@@ -71,6 +75,7 @@
       off: "Funciona sin internet: las parcelas se guardan en el teléfono y se envían solas cuando vuelve la conexión. El mapa satelital necesita conexión (ábralo una vez con Wi‑Fi).",
       offline: "Está sin conexión. Sus parcelas están guardadas en este teléfono.", queued: "Guardado en este teléfono. Se enviará solo cuando vuelva a tener conexión.",
       flushed: "Enviado: %n parcela(s) que esperaban en este teléfono.", install: "Instalar como aplicación", ios: "Para instalar: toque Compartir y luego «Añadir a pantalla de inicio».",
+      pv_wait: "Verificando la parcela con datos satelitales…", pv_ok: "Verificación satelital preliminar: no se detectó pérdida de bosque después de 2020.", pv_nf: "Verificación satelital preliminar: este terreno no era bosque en 2020.", pv_risk: "Verificación satelital preliminar: el satélite muestra pérdida de bosque después de 2020. Compruebe que el límite sea correcto; su comprador lo revisará.", pv_na: "La verificación satelital no está disponible ahora; su comprador revisará esta parcela.", pv_note: "Cada verificación queda registrada y su comprador puede verla.", ov_reg: "Atención: el %p % de esta parcela se superpone con una que su comprador ya tiene. Revise el límite.", ov_self: "Atención: esta parcela se superpone con «%s», dibujada en este teléfono.", avg: "Quédese quieto: promediando lecturas GPS… %s s", fast: "Camina rápido: vaya más despacio para un límite preciso.", st_ok: "sin pérdida", st_nf: "no bosque 2020", st_risk: "revisar", st_na: "sin verificar",
       sat: "Satélite", map: "Mapa" },
     pl: { h: "Narysuj lub obejdź działkę", p: "Na telefonie możesz obejść granicę z GPS albo dotknąć narożników na mapie satelitarnej.",
       walk: "Obejdź granicę (GPS)", tap: "Dotknij narożników", here: "Moja pozycja jako punkt", undo: "Cofnij", finish: "Zakończ", cancel: "Anuluj",
@@ -84,6 +89,7 @@
       off: "Działa bez internetu: działki zostają zapisane w telefonie i wysyłają się same po powrocie połączenia. Mapa satelitarna wymaga połączenia (otwórz ją raz przez Wi‑Fi).",
       offline: "Jesteś offline. Twoje działki są zapisane w tym telefonie.", queued: "Zapisano w tym telefonie. Wyślemy automatycznie po powrocie połączenia.",
       flushed: "Wysłano działki czekające w tym telefonie: %n.", install: "Zainstaluj jako aplikację", ios: "Aby zainstalować: dotknij Udostępnij, potem „Do ekranu początkowego”.",
+      pv_wait: "Sprawdzanie działki na danych satelitarnych…", pv_ok: "Wstępna weryfikacja satelitarna: nie wykryto utraty lasu po 2020 r.", pv_nf: "Wstępna weryfikacja satelitarna: w 2020 r. ten teren nie był lasem.", pv_risk: "Wstępna weryfikacja satelitarna: satelita pokazuje utratę lasu po 2020 r. Sprawdź, czy granica jest poprawna; kupujący to przejrzy.", pv_na: "Weryfikacja satelitarna jest teraz niedostępna; kupujący sprawdzi tę działkę.", pv_note: "Każda weryfikacja jest zapisywana i widoczna dla kupującego.", ov_reg: "Uwaga: %p% tej działki pokrywa się z działką, którą kupujący już ma. Sprawdź granicę.", ov_self: "Uwaga: ta działka pokrywa się z „%s” narysowaną na tym telefonie.", avg: "Stój w miejscu: uśrednianie odczytów GPS… %s s", fast: "Idziesz szybko: zwolnij, aby granica była dokładna.", st_ok: "bez utraty", st_nf: "nie las 2020", st_risk: "do sprawdzenia", st_na: "niesprawdzona",
       sat: "Satelita", map: "Mapa" },
     pt: { h: "Desenhe ou percorra a área", p: "No celular você pode caminhar pelo limite com o GPS ou tocar nos cantos no mapa de satélite.",
       walk: "Percorrer o limite (GPS)", tap: "Tocar nos cantos", here: "Minha posição como ponto", undo: "Desfazer", finish: "Concluir", cancel: "Cancelar",
@@ -97,12 +103,13 @@
       off: "Funciona sem internet: as áreas ficam salvas no celular e são enviadas sozinhas quando a conexão voltar. O mapa de satélite precisa de conexão (abra uma vez com Wi‑Fi).",
       offline: "Você está sem internet. Suas áreas estão salvas neste celular.", queued: "Salvo neste celular. Será enviado automaticamente quando você voltar a ficar online.",
       flushed: "Enviado: %n área(s) que estavam esperando neste celular.", install: "Instalar como aplicativo", ios: "Para instalar: toque em Compartilhar e depois em “Adicionar à Tela de Início”.",
+      pv_wait: "Verificando a área com dados de satélite…", pv_ok: "Verificação preliminar por satélite: nenhuma perda de floresta detectada após 2020.", pv_nf: "Verificação preliminar por satélite: esta terra não era floresta em 2020.", pv_risk: "Verificação preliminar por satélite: o satélite mostra perda de floresta após 2020. Confira se o limite está correto; seu comprador vai analisar.", pv_na: "A verificação por satélite não está disponível agora; seu comprador vai verificar esta área.", pv_note: "Cada verificação fica registrada e é visível para o seu comprador.", ov_reg: "Atenção: %p% desta área se sobrepõe a uma área que seu comprador já tem. Confira o limite.", ov_self: "Atenção: esta área se sobrepõe a “%s”, desenhada neste celular.", avg: "Fique parado: calculando a média das leituras de GPS… %s s", fast: "Você está andando rápido: vá mais devagar para um limite preciso.", st_ok: "sem perda", st_nf: "não floresta 2020", st_risk: "verificar", st_na: "não verificada",
       sat: "Satélite", map: "Mapa" }
   };
   function T(k, o) { var d = S[GP.lang] || S.en, s = d[k] != null ? d[k] : S.en[k]; Object.keys(o || {}).forEach(function (x) { s = s.split("%" + x).join(o[x]); }); return s; }
 
   var token = new URLSearchParams(location.search).get("t") || "";
-  var KEY = "gp_field_" + token, plots = [], mode = null, pts = [], watch = null, lastAcc = null, wake = null, map, layer, live, me, defaultCountry = "";
+  var KEY = "gp_field_" + token, lastFix = null, plots = [], mode = null, pts = [], watch = null, lastAcc = null, wake = null, map, layer, live, me, defaultCountry = "";
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
   plots = store(KEY) || [];
   var F = window.GPField = { plots: function () { return plots.slice(); }, onChange: null, clear: function () { plots = []; save(); } };
@@ -183,7 +190,10 @@
       var c = pos.coords, p = [r6(c.longitude), r6(c.latitude)], L = window.L; lastAcc = c.accuracy;
       me = L.circle([c.latitude, c.longitude], { radius: c.accuracy, color: "#2a7de1", weight: 1, fillOpacity: .12 });
       if (c.accuracy > 25) { $("fmsg").innerHTML = '<div class="notice">' + esc(T("weak", { m: Math.round(c.accuracy) })) + '</div>'; draw(); return; }
-      $("fmsg").innerHTML = "";
+      // velocità: dal GPS se c'è, altrimenti dalla distanza dall'ultima lettura
+      var now = Date.now(), v = (c.speed != null && !isNaN(c.speed)) ? c.speed : (lastFix ? dist(lastFix.p, p) / Math.max(.5, (now - lastFix.t) / 1000) : 0);
+      lastFix = { p: p, t: now };
+      $("fmsg").innerHTML = v > 1.8 ? '<div class="notice">' + esc(T("fast")) + '</div>' : "";
       if (!pts.length || dist(pts[pts.length - 1], p) >= Math.max(4, c.accuracy / 2)) pts.push(p);
       if (pts.length === 1) map.setView([c.latitude, c.longitude], 18);
       else map.panTo([c.latitude, c.longitude], { animate: true });
@@ -198,14 +208,33 @@
   }
   function stopWalk() { if (watch != null) { navigator.geolocation.clearWatch(watch); watch = null; } keepAwake(false); }
   function here() {
+    // media pesata delle letture GPS per ~20 s (o meno, se 8 letture sono già precise): sotto gli alberi una sola lettura sbaglia di 10-20 m
     if (!navigator.geolocation) { $("fmsg").innerHTML = '<div class="notice err">' + esc(T("no_gps")) + '</div>'; return; }
     $("fmsg").innerHTML = '<div class="notice">' + esc(T("wait_gps")) + '</div>';
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      var c = pos.coords; mode = "point"; pts = [[r6(c.longitude), r6(c.latitude)]]; lastAcc = c.accuracy;
-      $("fmsg").innerHTML = '<div class="notice">' + esc(T("acc", { m: Math.round(c.accuracy) }) + " · " + T("point_big")) + '</div>';
-      map.setView([c.latitude, c.longitude], 17); live.clearLayers(); window.L.circleMarker([c.latitude, c.longitude], { radius: 8, color: "#fff", weight: 2, fillColor: "#1E6A48", fillOpacity: 1 }).addTo(live);
+    var reads = [], t0 = Date.now(), SECS = 20, tick, w, ended = false;
+    function done() {
+      if (ended) return; ended = true;
+      clearInterval(tick); navigator.geolocation.clearWatch(w);
+      if (!reads.length) { $("fmsg").innerHTML = '<div class="notice err">' + esc(T("no_gps")) + '</div>'; return; }
+      var sw = 0, sx = 0, sy = 0, best = 1e9;
+      reads.forEach(function (r) { var k = 1 / Math.max(1, r.a * r.a); sw += k; sx += r.x * k; sy += r.y * k; best = Math.min(best, r.a); });
+      var lon = r6(sx / sw), lat = r6(sy / sw), acc = Math.max(1, best / Math.sqrt(reads.length));
+      mode = "point"; pts = [[lon, lat]]; lastAcc = acc;
+      $("fmsg").innerHTML = '<div class="notice">' + esc(T("acc", { m: Math.round(acc) }) + " · " + T("point_big")) + '</div>';
+      map.setView([lat, lon], 17); live.clearLayers(); window.L.circleMarker([lat, lon], { radius: 8, color: "#fff", weight: 2, fillColor: "#1E6A48", fillOpacity: 1 }).addTo(live);
       askSave();
-    }, function () { $("fmsg").innerHTML = '<div class="notice err">' + esc(T("no_gps")) + '</div>'; }, { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 });
+    }
+    w = navigator.geolocation.watchPosition(function (pos) {
+      var c = pos.coords; if (c.accuracy > 30) return;
+      reads.push({ x: c.longitude, y: c.latitude, a: c.accuracy });
+      if (reads.length >= 8 && reads.filter(function (r) { return r.a <= 6; }).length >= 8) done();
+    }, function (err) { if (err && err.code === 1) { clearInterval(tick); navigator.geolocation.clearWatch(w); $("fmsg").innerHTML = '<div class="notice err">' + esc(T("no_gps")) + '</div>'; } },
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+    tick = setInterval(function () {
+      var left = SECS - Math.floor((Date.now() - t0) / 1000);
+      if (left <= 0) return done();
+      $("fmsg").innerHTML = '<div class="notice">' + esc(T("avg", { s: left })) + '</div>';
+    }, 1000);
   }
   function finish() {
     if (pts.length < 3) { $("fmsg").innerHTML = '<div class="notice err">' + esc(T("few")) + '</div>'; return; }
@@ -227,15 +256,57 @@
     if (g.type === "Point") p = { ref: name, country: cc, lat: g.coordinates[1], lng: g.coordinates[0], area_ha: null, geometry: null };
     else { var ring = g.coordinates[0], x = 0, y = 0, n = ring.length - 1; for (var i = 0; i < n; i++) { x += ring[i][0]; y += ring[i][1]; }
       p = { ref: name, country: cc, lat: r6(y / n), lng: r6(x / n), area_ha: +areaHa(ring.slice(0, -1)).toFixed(2), geometry: g }; }
+    var self = p.geometry ? plots.filter(function (o) { return overlaps(p, o); }).map(function (o) { return o.ref; }) : [];
     p.at = new Date().toISOString(); plots.push(p); defaultCountry = cc; save(); drawSaved();
     $("fsave").classList.add("hide"); setMode(null);
-    $("fmsg").innerHTML = '<div class="notice ok">' + esc(T("added", { s: name })) + '</div>';
+    var msg = '<div class="notice ok">' + esc(T("added", { s: name })) + '</div>';
+    self.forEach(function (r) { msg += '<div class="notice">' + esc(T("ov_self", { s: r })) + '</div>'; });
+    $("fmsg").innerHTML = msg;
+    previewPlot(p);
+  }
+  // ---------- sovrapposizioni tra gli appezzamenti del telefono (vertice dentro l'altro poligono o lati che si incrociano) ----------
+  function inRing(pt, ring) {
+    var x = pt[0], y = pt[1], ins = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-12) + xi)) ins = !ins;
+    }
+    return ins;
+  }
+  function cross(a, b, c, d) {
+    function o(p, q, r) { return Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])); }
+    return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0;
+  }
+  function overlaps(a, b) {
+    if (!a.geometry) return false;
+    var A = a.geometry.coordinates[0];
+    if (!b.geometry) return inRing([b.lng, b.lat], A);
+    var B = b.geometry.coordinates[0];
+    if (A.some(function (p) { return inRing(p, B); }) || B.some(function (p) { return inRing(p, A); })) return true;
+    for (var i = 0; i < A.length - 1; i++) for (var j = 0; j < B.length - 1; j++) if (cross(A[i], A[i + 1], B[j], B[j + 1])) return true;
+    return false;
+  }
+  // ---------- anteprima satellitare (solo con rete; registrata e visibile al cliente) ----------
+  function previewPlot(p) {
+    if (!token || !navigator.onLine) return;
+    var box = document.createElement("div"); box.className = "notice"; box.textContent = T("pv_wait"); $("fmsg").appendChild(box);
+    var body = { ref: p.ref, country: p.country, lang: GP.lang };
+    if (p.geometry) body.geometry = p.geometry; else { body.lat = p.lat; body.lng = p.lng; }
+    GP.api("/public/data-requests/" + encodeURIComponent(token) + "/preview", { method: "POST", body: body, retry: false }).then(function (d) {
+      var v = d.verdict, k = v === "OK" ? "pv_ok" : v === "OK_NO_FOREST_2020" ? "pv_nf" : v === "A_RISCHIO" ? "pv_risk" : "pv_na";
+      p.pv = v === "OK" ? "ok" : v === "OK_NO_FOREST_2020" ? "nf" : v === "A_RISCHIO" ? "risk" : "na"; save();
+      var h = esc(T(k));
+      if (d.overlap && d.overlap.plots) h += '<br>' + esc(T("ov_reg", { p: Math.round(d.overlap.max_pct) }));
+      h += '<br><span class="faint">' + esc(T("pv_note")) + '</span>';
+      box.className = "notice" + (p.pv === "risk" || (d.overlap && d.overlap.plots) ? " err" : p.pv === "na" ? "" : " ok"); box.innerHTML = h;
+    }).catch(function () { box.textContent = T("pv_na"); });
   }
   function renderList() {
     var ul = $("flist"); if (!ul) return;
     $("flistH").classList.toggle("hide", !plots.length);
     ul.innerHTML = plots.map(function (p, i) {
       return '<li><b>' + esc(p.ref) + '</b> <span class="faint">' + (p.geometry ? esc(T("area", { a: p.area_ha })) : esc(p.lat + ", " + p.lng)) + (p.country ? " · " + esc(p.country) : "") +
+        (p.pv ? ' · <span class="pv pv-' + p.pv + '">' + esc(T("st_" + p.pv)) + '</span>' : "") +
         '</span> <button type="button" class="btn sm ghost" data-i="' + i + '">' + esc(T("remove")) + '</button></li>';
     }).join("");
     ul.querySelectorAll("button").forEach(function (b) { b.onclick = function () { plots.splice(+b.getAttribute("data-i"), 1); save(); drawSaved(); }; });

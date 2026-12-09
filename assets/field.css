@@ -17,3 +17,8 @@
 .plot-label::before{display:none}
 #fnet{background:var(--warn-soft);color:var(--warn)}
 @media (max-width:600px){.fmodes .btn{flex:1 1 100%}}
+/* esito dell'anteprima satellitare nella lista degli appezzamenti */
+.pv{display:inline-block;font-size:.78rem;font-weight:600;padding:.05rem .45rem;border-radius:999px;border:1px solid var(--line-strong,#cfd6d0)}
+.pv-ok,.pv-nf{color:#1E6A48;border-color:#1E6A48}
+.pv-risk{color:#9a3412;border-color:#c2410c}
+.pv-na{color:var(--ink-faint,#6b7280)}
