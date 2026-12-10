@@ -76,8 +76,16 @@
     <div class="lists" id="lists"></div>
 
     <div class="card">
-      <h3 style="margin-top:0">Situazione complessiva</h3>
+      <h3 style="margin-top:0">Situazione complessiva (da sempre)</h3>
+      <p class="faint" style="margin-top:0">Numeri totali dall'apertura del sito, non solo del periodo scelto sopra. I report salvati dai test automatici del sito non sono contati.</p>
       <div class="kpis" id="totals" style="margin:0"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Account</h3>
+      <p class="faint" style="margin-top:0">Chi ha creato un account. Da ora ogni nuovo account manda anche un'email a info@eudrzy.com.</p>
+      <div class="scroll"><table class="t leads" id="accounts"></table></div>
+      <p class="faint" id="repSplit"></p>
     </div>
 
     <div class="card">
@@ -166,7 +174,7 @@
       :'<p class="faint">Ancora nessun dato.</p>')+'</div>';
   }
 
-  function render(){
+  async function render(){
     var c=data.current, p=data.previous, t=data.totals;
     $("period").textContent="Dal "+c.start.split("-").reverse().join("/")+" al "+c.end.split("-").reverse().join("/");
     var K=[["Persone (hanno interagito)","people"],["Probabili robot","likely_bots"],["Visitatori unici","visitors"],["Pagine viste","pageviews"],["Verifiche con dati propri","checks"],["Verifiche dell'esempio","checks_example"],["Appezzamenti verificati","plots_checked"],["Report salvati","reports"],["PDF scaricati","pdfs"],["Stampe dei risultati","prints"],["Lista d'attesa (nel periodo)","waitlist"],["«Utile»: sì","fb_yes"],["«Utile»: no","fb_no"],["Nuovi account","signups"],["Contatti ricevuti","leads"]];
@@ -180,8 +188,13 @@
       list("Campagne (origine-campagna)",c.utm)+list("Pagine più viste",c.pages,null,"visitatori")+list("Dispositivi",c.devices,{mobile:"Telefono",desktop:"Computer"})+
       list("Paesi di chi fa verifiche",c.check_countries,COUNTRY);
     var plans=t.plans||{};
-    $("totals").innerHTML=[["Account",t.orgs],["Piano Pro",plans.pro||0],["Piano Business",plans.business||0],["Appezzamenti salvati",t.plots],["Report salvati (totale)",t.reports],["Contatti (totale)",t.leads],["Pagine pubbliche attive",t.public_pages],["Badge mostrati nel periodo",c.badge_views]]
+    $("totals").innerHTML=[["Account (da sempre)",t.orgs],["Piano Pro",plans.pro||0],["Piano Business",plans.business||0],["Appezzamenti salvati",t.plots],["Report salvati da persone (da sempre)",t.reports],["Contatti (totale)",t.leads],["Pagine pubbliche attive",t.public_pages],["Badge mostrati nel periodo",c.badge_views]]
       .map(function(k){ return '<div class="card kpi" style="margin:0"><div class="n" style="font-size:1.5rem">'+fmt(k[1]||0)+'</div><div class="k">'+k[0]+'</div></div>'; }).join("");
+    try{ var ra=await fetch(GP.API+"/admin/accounts",{headers:{"X-Admin-Token":tok()}}); if(ra.ok){ var A=await ra.json();
+      $("accounts").innerHTML=A.users.length?'<tr><th>Creato</th><th>Email</th><th>Ultimo accesso</th><th>Appezzamenti</th><th>Report</th></tr>'+A.users.map(function(u){
+        return '<tr><td class="mono">'+esc((u.created||"").slice(0,10))+'</td><td><a href="mailto:'+esc(u.email)+'">'+esc(u.email)+'</a></td><td class="mono">'+esc((u.last_login||"").slice(0,10))+'</td><td>'+fmt(u.plots)+'</td><td>'+fmt(u.reports)+'</td></tr>'; }).join(""):'<tr><td>Nessun account.</td></tr>';
+      var R=A.reports; $("repSplit").textContent="Report salvati in totale: "+R.total+" — da persone: "+R.people+" (con account: "+R.people_with_account+", con email: "+R.people_with_email+"), dai test automatici del sito a ogni pubblicazione: "+R.automatic_tests+".";
+    } }catch(e){}
     var G=[["Persone che verificano i propri appezzamenti",c.check_visitors,30],["PDF scaricati",c.pdfs,15],["Iscritti alla lista d'attesa (totale)",t.waitlist||0,10],["Risposte «utile: sì»",c.fb_yes,10]];
     $("goals").innerHTML=G.map(function(g){ var pct=Math.min(100,Math.round(g[1]*100/g[2]));
       return '<div class="row"><div>'+esc(g[0])+'</div><div class="track"><div class="fill" style="width:'+pct+'%;'+(pct>=100?'background:var(--good,#2E7D52)':'')+'"></div></div><div class="num">'+fmt(g[1])+' <span>/ '+g[2]+'</span></div></div>'; }).join("");
