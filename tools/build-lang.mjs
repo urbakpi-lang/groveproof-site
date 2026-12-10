@@ -12,7 +12,7 @@ const BASE = "https://eudrzy.com";
 const LANGS = ["de", "fr", "it", "es", "pl"];
 const ALL = ["en", ...LANGS];
 const LOCALE = { en: "en_GB", de: "de_DE", fr: "fr_FR", it: "it_IT", es: "es_ES", pl: "pl_PL" };
-const PAGES = ["index.html", "coffee.html", "pricing.html", "importers.html", "geojson-validator.html", "method.html", "cocoa.html", "wood.html"];
+const PAGES = ["index.html", "coffee.html", "contact.html", "importers.html", "geojson-validator.html", "method.html", "cocoa.html", "wood.html"];
 
 const META = {
   "coffee.html": {
@@ -22,7 +22,7 @@ const META = {
     es: ["EUDRzy — Verificación EUDR del café | gratuita", "Compruebe gratis por satélite si las parcelas de origen de su café se deforestaron después del 31/12/2020 y guarde en un solo lugar sus registros EUDR y números de referencia DDS."],
     pl: ["EUDRzy — Weryfikacja EUDR kawy | bezpłatna", "Sprawdź bezpłatnie przez satelitę, czy działki pochodzenia Twojej kawy zostały wylesione po 31.12.2020 r., i przechowuj w jednym miejscu rejestry EUDR i numery referencyjne DDS."],
   },
-  "pricing.html": {
+  "contact.html": {
     de: ["Kostenlos & Kontakt — EUDRzy · EUDR-Prüfung leicht gemacht", "EUDRzy ist kostenlos: EUDR-Satellitencheck, Register der Chargen und DDS-Nummern, PDF-Berichte. Kein Abo, keine Zahlungsdaten. Kontaktformular."],
     it: ["Gratis e contatti — EUDRzy · Verifica EUDR facile", "EUDRzy è gratuito: verifica satellitare EUDR, registro di lotti e numeri DDS, report PDF. Nessun abbonamento, nessun dato di pagamento. Modulo di contatto."],
     fr: ["Gratuit & contact — EUDRzy · Vérification EUDR facile", "EUDRzy est gratuit : vérification satellitaire EUDR, registre des lots et numéros DDS, rapports PDF. Sans abonnement ni données de paiement. Formulaire de contact."],

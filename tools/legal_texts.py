@@ -320,7 +320,7 @@ OTHER = {
   ("El mapa de referencia de la UE, JRC Global Forest Cover 2020 (10 m), indica", "El mapa JRC Global Forest Cover 2020 (10 m) de la Comisión Europea, una referencia útil pero no vinculante jurídicamente, indica"),
   ("Mapa referencyjna UE, JRC Global Forest Cover 2020 (10 m), pokazuje", "Mapa JRC Global Forest Cover 2020 (10 m) Komisji Europejskiej, przydatny punkt odniesienia, ale niewiążący prawnie, pokazuje"),
  ],
- "pricing.html": [
+ "contact.html": [
   ("Downstream SMEs mainly need to keep records and the DDS reference numbers for 5 years", "Downstream SMEs mainly need to keep supplier and customer records and, if they buy directly from the importer, the DDS reference numbers for at least 5 years"),
   ("Nachgelagerte KMU müssen vor allem Aufzeichnungen und DDS-Referenznummern 5 Jahre aufbewahren", "Nachgelagerte KMU müssen vor allem Lieferanten- und Kundendaten und, bei direktem Kauf beim Importeur, die DDS-Referenznummern mindestens 5 Jahre aufbewahren"),
   ("Le PMI a valle devono soprattutto conservare per 5 anni i dati e i numeri di riferimento DDS", "Le PMI a valle devono soprattutto conservare per almeno 5 anni i dati di fornitori e clienti e, se comprano direttamente dall'importatore, i numeri di riferimento DDS"),
