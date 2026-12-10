@@ -41,12 +41,12 @@ def block(l):
     def role(i):
         k = "r%d" % i
         lis = "".join("<li>%s</li>" % E(x) for x in s[k + "_do"])
-        return ('<article class="role"><h4 data-t="%s_t">%s</h4><p class="rw" data-t="%s_w">%s</p>'
-                '<p class="lb" data-t="lbl_do">%s</p><ul data-tl="%s_do">%s</ul>'
+        return ('<article class="role"><h4 data-t="%s_t">%s</h4><p class="rw"><i data-t="lbl_ex">%s</i>: <span data-t="%s_ex">%s</span></p>'
+                '<ul data-tl="%s_do">%s</ul>'
                 '<p class="rwhen"><b data-t="lbl_when">%s</b> <span data-t="%s_when">%s</span></p>'
                 '<div class="reu"><b data-t="lbl_eu">%s</b> <span data-t="%s_eu">%s</span><br>'
                 '<a class="btn sm" href="%s" data-t="%s_cta">%s</a></div></article>'
-                % (k, E(s[k + "_t"]), k, E(s[k + "_w"]), E(s["lbl_do"]), k, lis, E(s["lbl_when"]), k, E(s[k + "_when"]),
+                % (k, E(s[k + "_t"]), E(s["lbl_ex"]), k, E(s[k + "_ex"]), k, lis, E(s["lbl_when"]), k, E(s[k + "_when"]),
                    E(s["lbl_eu"]), k, E(s[k + "_eu"]), LINK[LINKS[k]], k, E(s[k + "_cta"])))
     def grp(n, ids):
         return ('<div class="grp g%d"><div class="gh"><h4 data-t="g%d_h">%s</h4><p data-t="g%d_p">%s</p></div>%s</div>'
@@ -72,6 +72,8 @@ for l, f in FILES.items():
     m = re.search(r"GP\.strings = (\{.*?\});\n", t, re.S)
     d = json.loads(m.group(1))
     for ll in d:
+        for old in ("lbl_do", "r1_w", "r2_w", "r3_w", "r4_w"):  # chiavi della versione precedente
+            d[ll].pop(old, None)
         d[ll].update(ROLES.get(ll, ROLES["en"]))
     t = t[:m.start(1)] + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + t[m.end(1):]
     open(p, "w", encoding="utf-8").write(t)
