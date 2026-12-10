@@ -2,4 +2,8 @@ User-agent: *
 Disallow: /admin.html
 Disallow: /app.html
 Disallow: /supply.html
+# Indirizzi del server (API) che Google legge nel codice delle pagine: non sono pagine
+Disallow: /feedback
+Disallow: /waitlist
+Disallow: /leads
 Sitemap: https://eudrzy.com/sitemap.xml
