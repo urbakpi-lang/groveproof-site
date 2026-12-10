@@ -541,5 +541,29 @@
   var prevOnLang = GP.onLang;
   GP.onLang = function (l) { if (prevOnLang) prevOnLang(l); labels(); };
   labels(); loadQuota(); isoReady();
+
+  // «Verifica gratis i tuoi appezzamenti» e il pulsante in alto portano qui: su schermi larghi il riquadro è già
+  // accanto al titolo e il semplice salto di ancora non si vedeva. Ora lo portiamo in vista, lo evidenziamo
+  // e mettiamo in primo piano «Scegli file».
+  function showQc(smooth) {
+    var box = $("qc"); if (!box) return;
+    var r = box.getBoundingClientRect(), vh = window.innerHeight || 800;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (r.top < 70 || r.bottom > vh) box.scrollIntoView({ behavior: smooth && !reduce ? "smooth" : "auto", block: r.height < vh - 90 ? "center" : "start" });
+    box.classList.remove("qflash"); void box.offsetWidth; box.classList.add("qflash");
+    setTimeout(function () { box.classList.remove("qflash"); }, 1700);
+    var idle = $("qcIdle"), pick = $("qcPick");
+    if (pick && idle && !idle.classList.contains("hide")) setTimeout(function () { try { pick.focus({ preventScroll: true }); } catch (e) { pick.focus(); } }, smooth ? 350 : 0);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute("href") || "";
+    var same = h === "#qc" || (/#qc$/.test(h) && a.pathname === location.pathname);
+    if (!same || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (location.hash !== "#qc") history.replaceState(null, "", "#qc");
+    showQc(true);
+  });
+  if (location.hash === "#qc") setTimeout(function () { showQc(false); }, 300);
   window.GPQuick = { start: start, pasteToCsv: pasteToCsv, state: st };
 })();
