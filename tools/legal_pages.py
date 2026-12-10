@@ -3,11 +3,13 @@ Riscrive le sezioni <section data-lang="xx"> di impressum.html, privacy.html e t
 Uso: python3 tools/legal_pages.py
 Basi: § 5 DDG, § 18(2) MStV, § 36 VSBG; GDPR art. 6, 7, 13, 14, 21, 22, 28, 44-46; § 25 TDDDG; §§ 14, 521, 599 BGB; § 38 ZPO.
 """
-import os, re
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import legal_dsa as X   # aggiunte del 10/12/2026 (DSA, responsabilità, LinkedIn, servizi di dati)
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-PRIV_VERSION = {"en": "9 December 2026", "de": "9. Dezember 2026", "it": "9 dicembre 2026", "fr": "9 décembre 2026", "es": "9 de diciembre de 2026", "pl": "9 grudnia 2026"}
-VERSION = {"en": "2 December 2026", "de": "2. Dezember 2026", "it": "2 dicembre 2026", "fr": "2 décembre 2026", "es": "2 de diciembre de 2026", "pl": "2 grudnia 2026"}
+PRIV_VERSION = {"en": "10 December 2026", "de": "10. Dezember 2026", "it": "10 dicembre 2026", "fr": "10 décembre 2026", "es": "10 de diciembre de 2026", "pl": "10 grudnia 2026"}
+VERSION = {"en": "10 December 2026", "de": "10. Dezember 2026", "it": "10 dicembre 2026", "fr": "10 décembre 2026", "es": "10 de diciembre de 2026", "pl": "10 grudnia 2026"}
 ADDR = "Pietro Bigi<br>Bergmannstraße 68, 10961 Berlin"
 MAIL = '<a href="mailto:info@eudrzy.com">info@eudrzy.com</a>'
 
@@ -44,6 +46,7 @@ def impressum(l):
     return (f'<h1>{h1}</h1>\n<p>{sub}</p>\n<p><b>{prov}</b><br>{ADDR}, {country}</p>\n'
             f'<p><b>{ct}</b><br>Email: {MAIL}<br><a href="/pricing.html#contact">{form}</a></p>\n'
             f'<p><b>{vat}</b><br>{vatv}</p>\n<p><b>{resp}</b><br>Pietro Bigi, {"Anschrift wie oben" if l=="de" else {"en":"address as above","it":"indirizzo come sopra","fr":"adresse ci-dessus","es":"dirección indicada arriba","pl":"adres jak wyżej"}[l]}</p>\n'
+            f'<h2>{X.DSA_IMP[l][0]}</h2><p>{X.DSA_IMP[l][1]}</p>\n'
             f'<h2>{odr_h}</h2><p>{odr}</p>\n<h2>{nat_h}</h2><p>{nat}</p>')
 
 # ------------------------------------------------------------------ privacy
@@ -235,13 +238,37 @@ P["pl"] = dict(
  rights=f"Masz prawo dostępu, sprostowania, usunięcia, ograniczenia, przenoszenia danych i sprzeciwu (art. 15–18, 20, 21 RODO). Możesz w każdej chwili sprzeciwić się przetwarzaniu na podstawie art. 6 ust. 1 lit. f, a marketingowi bezpośredniemu zawsze. Zgodę możesz w każdej chwili wycofać ze skutkiem na przyszłość. Napisz na {MAIL}. Możesz złożyć skargę do organu nadzorczego, np. Prezesa UODO; właściwym dla nas jest Berliński Pełnomocnik ds. Ochrony Danych i Wolności Informacji.",
  ver="Wersja")
 
-def privacy(l):
+def _privacy_fix(l):
+    """Applica le correzioni del 10/12/2026 al testo di base (una volta sola)."""
     d = P[l]
+    if d.get("_fixed"):
+        return d
+    rows = []
+    for r in d["rows"]:
+        r = list(r)
+        if r[3] == X.ACCOUNT_KEEP[l][0]:
+            r[3] = X.ACCOUNT_KEEP[l][1]
+        if r[3] == X.LOGS_KEEP[l][0]:
+            r[3] = X.LOGS_KEEP[l][1]
+        if "(Art. 28" in r[2] or "(art. 28" in r[2]:
+            r[1] += X.PREVIEW_ADD[l]
+        rows.append(tuple(r))
+    rows.append(X.ABUSE_ROW[l])
+    d["rows"] = rows
+    assert X.GEO_OLD[l] in d["rec"], l
+    d["rec"] = d["rec"].replace(X.GEO_OLD[l], X.GEO_NEW[l])
+    d["ck"] += X.SW_ADD[l]
+    d["h_li"], d["li"] = X.LINKEDIN[l]
+    d["_fixed"] = True
+    return d
+
+def privacy(l):
+    d = _privacy_fix(l)
     th = "".join("<th>%s</th>" % x for x in d["th"])
     rows = "".join("<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td></tr>" % r for r in d["rows"])
     return (f'<h1>{d["h1"]}</h1>\n<p>{d["ctrl"]}</p>\n<p>{d["ver"]}: {PRIV_VERSION[l]}</p>\n'
             f'<h2>{d["h_tab"]}</h2><div class="scroll"><table class="t"><tr>{th}</tr>{rows}</table></div>\n'
-            + "\n".join(f'<h2>{d["h_"+k]}</h2><p>{d[k]}</p>' for k in ("prod", "rec", "tr", "ck", "misc", "rights")))
+            + "\n".join(f'<h2>{d["h_"+k]}</h2><p>{d[k]}</p>' for k in ("prod", "rec", "tr", "li", "ck", "misc", "rights")))
 
 # ------------------------------------------------------------------ termini
 T = {}
@@ -326,6 +353,15 @@ T["pl"] = ("Regulamin", "Usługodawca: Pietro Bigi (EUDRzy), Bergmannstraße 68,
 
 def terms(l):
     h1, prov, secs = T[l]
+    out = []
+    for h, p in secs:
+        if h.startswith("7."):
+            p = X.LIAB[l]
+        if h.startswith("8."):
+            assert X.DELETE_8[l][0] in p, l
+            p = p.replace(X.DELETE_8[l][0], X.DELETE_8[l][1])
+        out.append((h, p))
+    secs = out + [X.DSA_TERMS[l]]
     return f'<h1>{h1}</h1>\n<p>{prov} {VERSION[l]}.</p>\n' + "\n".join(f"<h2>{h}</h2><p>{p}</p>" for h, p in secs)
 
 def rewrite(fname, fn):
