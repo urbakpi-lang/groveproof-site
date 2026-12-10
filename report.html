@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report content — EUDRzy</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Report content on EUDRzy that you consider illegal (Digital Services Act, Art. 16).">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#2E7D52">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EUDRzy — Easy EUDR check: coffee, cocoa, wood">
+<meta property="og:title" content="Report content — EUDRzy">
+<meta property="og:description" content="Report content on EUDRzy that you consider illegal (Digital Services Act, Art. 16).">
+<meta property="og:url" content="https://eudrzy.com/report.html">
+<meta property="og:image" content="https://eudrzy.com/assets/og-eudrzy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EUDRzy — Easy EUDR check: coffee, cocoa, wood">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/gp.css?v=20261209">
+<script src="assets/gp.js?v=20261210"></script>
+</head>
+<body>
+<nav class="top" id="gpnav"></nav>
+<main class="wrap legal" style="padding-top:2rem">
+<h1 data-t="h1"></h1>
+<p data-t="intro"></p>
+<form id="rf" novalidate>
+  <p><label for="rf-url"><b data-t="url"></b></label><br><input class="i" id="rf-url" name="url" type="url" required placeholder="https://eudrzy.com/o.html?s=…"></p>
+  <p><label for="rf-reason"><b data-t="reason"></b></label><br><select class="i" id="rf-reason" name="reason"></select></p>
+  <p><label for="rf-expl"><b data-t="expl"></b></label><br><textarea class="i" id="rf-expl" name="explanation" rows="6" required minlength="10" maxlength="5000"></textarea></p>
+  <p><label for="rf-name"><b data-t="name"></b></label><br><input class="i" id="rf-name" name="name" autocomplete="name"></p>
+  <p><label for="rf-email"><b data-t="email"></b></label><br><input class="i" id="rf-email" name="email" type="email" autocomplete="email"></p>
+  <p><label><input type="checkbox" id="rf-gf" name="good_faith" required> <span data-t="gf"></span></label></p>
+  <p><button class="btn" type="submit" data-t="send"></button></p>
+  <p id="rf-msg" role="status" aria-live="polite"></p>
+</form>
+<p class="muted" data-t="after"></p>
+</main>
+<footer class="ft" id="gpfoot"></footer>
+<script>
+(function(){
+  var S = {
+    en:{h1:"Report content",intro:"Have you found something on EUDRzy that you think is illegal, for example a public origin page or a shared report that misuses your brand, contains false claims or someone's private data? Tell us here (Art. 16 Digital Services Act). We review every report and tell you our decision.",url:"Address of the page",reason:"What is wrong?",expl:"Why is it illegal? Please be as precise as you can.",name:"Your name (optional)",email:"Your email (optional, for our answer)",gf:"I confirm that the information in this report is accurate and complete to the best of my knowledge and that I am making it in good faith.",send:"Send report",ok:"Thank you. Your report has been received (number {id}). We will review it",okmail:" and write to you with our decision.",err:"The report could not be sent: ",needurl:"Please give the address of a page on eudrzy.com.",needtxt:"Please explain in at least a few words why the content is illegal.",needgf:"Please confirm that the report is accurate and made in good faith.",after:"You can also write to info@eudrzy.com. Reports from authorities: same address, in German, English or Italian.",r:{illegal:"Illegal content",ip:"Trade mark or copyright infringement",privacy:"Someone's personal data",fraud:"Misleading or false claims",other:"Other"}},
+    de:{h1:"Inhalt melden",intro:"Haben Sie auf EUDRzy etwas gefunden, das Sie für rechtswidrig halten, zum Beispiel eine öffentliche Herkunftsseite oder einen geteilten Bericht, der Ihre Marke missbraucht, falsche Angaben oder private Daten einer Person enthält? Melden Sie es hier (Art. 16 Digital Services Act). Wir prüfen jede Meldung und teilen Ihnen unsere Entscheidung mit.",url:"Adresse der Seite",reason:"Was ist das Problem?",expl:"Warum ist der Inhalt rechtswidrig? Bitte so genau wie möglich.",name:"Ihr Name (freiwillig)",email:"Ihre E-Mail (freiwillig, für unsere Antwort)",gf:"Ich bestätige, dass die Angaben in dieser Meldung nach bestem Wissen richtig und vollständig sind und dass ich sie in gutem Glauben mache.",send:"Meldung senden",ok:"Danke. Ihre Meldung ist eingegangen (Nummer {id}). Wir prüfen sie",okmail:" und schreiben Ihnen unsere Entscheidung.",err:"Die Meldung konnte nicht gesendet werden: ",needurl:"Bitte geben Sie die Adresse einer Seite auf eudrzy.com an.",needtxt:"Bitte erklären Sie in einigen Worten, warum der Inhalt rechtswidrig ist.",needgf:"Bitte bestätigen Sie, dass die Meldung zutreffend ist und in gutem Glauben erfolgt.",after:"Sie können auch an info@eudrzy.com schreiben. Meldungen von Behörden: gleiche Adresse, auf Deutsch, Englisch oder Italienisch.",r:{illegal:"Rechtswidriger Inhalt",ip:"Marken- oder Urheberrechtsverletzung",privacy:"Personenbezogene Daten einer Person",fraud:"Irreführende oder falsche Angaben",other:"Sonstiges"}},
+    it:{h1:"Segnala un contenuto",intro:"Hai trovato su EUDRzy qualcosa che ritieni illecito, per esempio una pagina d'origine pubblica o un report condiviso che usa il tuo marchio senza permesso, contiene affermazioni false o dati privati di una persona? Segnalalo qui (art. 16 del regolamento sui servizi digitali). Esaminiamo ogni segnalazione e ti comunichiamo la decisione.",url:"Indirizzo della pagina",reason:"Qual è il problema?",expl:"Perché è illecito? Sii più preciso possibile.",name:"Il tuo nome (facoltativo)",email:"La tua email (facoltativa, per la risposta)",gf:"Confermo che le informazioni di questa segnalazione sono esatte e complete per quanto ne so e che la faccio in buona fede.",send:"Invia la segnalazione",ok:"Grazie. La segnalazione è arrivata (numero {id}). La esamineremo",okmail:" e ti scriveremo la decisione.",err:"Non è stato possibile inviare la segnalazione: ",needurl:"Indica l'indirizzo di una pagina su eudrzy.com.",needtxt:"Spiega in qualche parola perché il contenuto è illecito.",needgf:"Conferma che la segnalazione è esatta e fatta in buona fede.",after:"Puoi anche scrivere a info@eudrzy.com. Segnalazioni delle autorità: stesso indirizzo, in tedesco, inglese o italiano.",r:{illegal:"Contenuto illecito",ip:"Violazione di marchio o diritto d'autore",privacy:"Dati personali di una persona",fraud:"Affermazioni ingannevoli o false",other:"Altro"}},
+    fr:{h1:"Signaler un contenu",intro:"Vous avez trouvé sur EUDRzy quelque chose que vous estimez illicite, par exemple une page d'origine publique ou un rapport partagé qui utilise votre marque, contient de fausses allégations ou les données privées d'une personne ? Signalez-le ici (art. 16 du règlement sur les services numériques). Nous examinons chaque signalement et vous informons de notre décision.",url:"Adresse de la page",reason:"Quel est le problème ?",expl:"Pourquoi est-ce illicite ? Soyez aussi précis que possible.",name:"Votre nom (facultatif)",email:"Votre e-mail (facultatif, pour notre réponse)",gf:"Je confirme que les informations de ce signalement sont exactes et complètes à ma connaissance et que je le fais de bonne foi.",send:"Envoyer le signalement",ok:"Merci. Votre signalement a été reçu (numéro {id}). Nous allons l'examiner",okmail:" et vous écrire notre décision.",err:"Le signalement n'a pas pu être envoyé : ",needurl:"Indiquez l'adresse d'une page sur eudrzy.com.",needtxt:"Expliquez en quelques mots pourquoi le contenu est illicite.",needgf:"Confirmez que le signalement est exact et fait de bonne foi.",after:"Vous pouvez aussi écrire à info@eudrzy.com. Signalements des autorités : même adresse, en allemand, anglais ou italien.",r:{illegal:"Contenu illicite",ip:"Atteinte à une marque ou au droit d'auteur",privacy:"Données personnelles d'une personne",fraud:"Allégations trompeuses ou fausses",other:"Autre"}},
+    es:{h1:"Denunciar contenido",intro:"¿Has encontrado en EUDRzy algo que consideras ilícito, por ejemplo una página de origen pública o un informe compartido que usa tu marca, contiene afirmaciones falsas o datos privados de una persona? Denúncialo aquí (art. 16 del Reglamento de Servicios Digitales). Revisamos cada denuncia y te comunicamos nuestra decisión.",url:"Dirección de la página",reason:"¿Cuál es el problema?",expl:"¿Por qué es ilícito? Sé lo más preciso posible.",name:"Tu nombre (opcional)",email:"Tu email (opcional, para nuestra respuesta)",gf:"Confirmo que la información de esta denuncia es exacta y completa según mi leal saber y entender y que la presento de buena fe.",send:"Enviar denuncia",ok:"Gracias. Hemos recibido tu denuncia (número {id}). La revisaremos",okmail:" y te escribiremos nuestra decisión.",err:"No se pudo enviar la denuncia: ",needurl:"Indica la dirección de una página de eudrzy.com.",needtxt:"Explica en pocas palabras por qué el contenido es ilícito.",needgf:"Confirma que la denuncia es exacta y de buena fe.",after:"También puedes escribir a info@eudrzy.com. Denuncias de autoridades: misma dirección, en alemán, inglés o italiano.",r:{illegal:"Contenido ilícito",ip:"Infracción de marca o derechos de autor",privacy:"Datos personales de una persona",fraud:"Afirmaciones engañosas o falsas",other:"Otro"}},
+    pl:{h1:"Zgłoś treść",intro:"Znalazłeś w EUDRzy coś, co uważasz za nielegalne, np. publiczną stronę pochodzenia lub udostępniony raport, który wykorzystuje Twoją markę, zawiera fałszywe twierdzenia lub prywatne dane osoby? Zgłoś to tutaj (art. 16 aktu o usługach cyfrowych). Rozpatrujemy każde zgłoszenie i informujemy o decyzji.",url:"Adres strony",reason:"Na czym polega problem?",expl:"Dlaczego treść jest nielegalna? Opisz jak najdokładniej.",name:"Twoje imię i nazwisko (opcjonalnie)",email:"Twój e-mail (opcjonalnie, do odpowiedzi)",gf:"Potwierdzam, że informacje w zgłoszeniu są zgodne z moją najlepszą wiedzą prawdziwe i kompletne i że składam je w dobrej wierze.",send:"Wyślij zgłoszenie",ok:"Dziękujemy. Zgłoszenie dotarło (numer {id}). Rozpatrzymy je",okmail:" i napiszemy do Ciebie z decyzją.",err:"Nie udało się wysłać zgłoszenia: ",needurl:"Podaj adres strony w eudrzy.com.",needtxt:"Wyjaśnij w kilku słowach, dlaczego treść jest nielegalna.",needgf:"Potwierdź, że zgłoszenie jest prawdziwe i składane w dobrej wierze.",after:"Możesz też napisać na info@eudrzy.com. Zgłoszenia organów: ten sam adres, po niemiecku, angielsku lub włosku.",r:{illegal:"Treść nielegalna",ip:"Naruszenie znaku towarowego lub praw autorskich",privacy:"Dane osobowe osoby",fraud:"Wprowadzające w błąd lub fałszywe twierdzenia",other:"Inne"}}
+  };
+  function d(){ return S[GP.lang] || S.en; }
+  var f = document.getElementById("rf"), msg = document.getElementById("rf-msg"), sel = document.getElementById("rf-reason");
+  function paint(){
+    var t = d();
+    document.querySelectorAll("[data-t]").forEach(function(e){ e.textContent = t[e.getAttribute("data-t")]; });
+    var v = sel.value || "illegal";
+    sel.innerHTML = Object.keys(t.r).map(function(k){ return '<option value="'+k+'">'+GP.esc(t.r[k])+'</option>'; }).join("");
+    sel.value = v; document.title = t.h1 + " — EUDRzy"; document.documentElement.lang = GP.lang;
+  }
+  var u = new URLSearchParams(location.search).get("u");
+  if (u && /^https:\/\/(www\.)?eudrzy\.com\//.test(u) && !/\/report\.html/.test(u)) document.getElementById("rf-url").value = u;
+  GP.onLang = function(){ GP.nav(); paint(); };
+  GP.nav(); paint();
+  f.addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var t = d(), url = f.url.value.trim(), ex = f.explanation.value.trim();
+    msg.className = "";
+    if (!/^https?:\/\/(www\.)?eudrzy\.com(\/|$)/i.test(url)) { msg.textContent = t.needurl; msg.className = "notice err"; f.url.focus(); return; }
+    if (ex.length < 10) { msg.textContent = t.needtxt; msg.className = "notice err"; f.explanation.focus(); return; }
+    if (!f.good_faith.checked) { msg.textContent = t.needgf; msg.className = "notice err"; return; }
+    var b = f.querySelector("button"); b.disabled = true;
+    try {
+      var r = await GP.api("/public/abuse-report", { method: "POST", body: { url: url, reason: sel.value, explanation: ex, name: f.name.value.trim(), email: f.email.value.trim(), good_faith: true, lang: GP.lang } });
+      msg.className = "notice ok"; msg.textContent = t.ok.replace("{id}", r.id) + (f.email.value.trim() ? t.okmail : ".");
+      f.reset(); f.querySelectorAll("input,select,textarea,button").forEach(function(e){ e.disabled = true; });
+    } catch (e) { msg.textContent = t.err + e.message; msg.className = "notice err"; b.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
