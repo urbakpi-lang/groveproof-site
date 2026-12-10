@@ -49,7 +49,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/gp.css?v=20261209">
-<script src="assets/gp.js?v=20261209"></script>
+<script src="assets/gp.js?v=20261210"></script>
 <link rel="stylesheet" href="/assets/quick.css?v=20261210">
 <style>
 :root{{--canopy:#10382A;--leaf:#1E6A48;--contour:#CBD7CA;--signal:#A8322A;
