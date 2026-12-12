@@ -3,7 +3,7 @@ per categoria e i servizi EUDRzy per ciascuna (testi in roles_texts.py). Idempot
 se c'è già. Le home sono state ritoccate a mano dopo l'ultima generazione, quindi non si rigenerano."""
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from roles_texts import ROLES, OUT, OLD_KEYS
+from roles_texts import ROLES, OUT, OLD_KEYS, GUIDE
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
@@ -65,29 +65,34 @@ def block(l):
                 % (kind, k, tg, E(s[tg]), k, E(s[k + "_t"]), k, lis, E(s["lbl_when"]), k, E(s[k + "_when"]),
                    LINK[link], k, E(s[k + "_cta"]), E(s["restart"])))
     return ('<!-- roles:start -->\n    <div class="roles" id="roles"><h3 class="rh" data-t="roles_h">%s</h3>%s%s%s'
-            '<p class="fine" data-t="roles_note">%s</p></div>%s\n    <!-- roles:end -->\n'
-            % (E(s["roles_h"]), q1, q2, res, E(s["roles_note"]), JS))
+            '<p class="fine"><a href="%s" data-t="guide_link">%s</a></p><p class="fine" data-t="roles_note">%s</p></div>%s\n    <!-- roles:end -->\n'
+            % (E(s["roles_h"]), q1, q2, res, GUIDE[l], E(s["guide_link"]), E(s["roles_note"]), JS))
 
 
-for l, f in FILES.items():
-    p = os.path.join(SITE, f)
-    t = open(p, encoding="utf-8").read()
-    # 1) blocco HTML: prima delle tre condizioni; la colonna «chi deve fare cosa» lascia il posto alle categorie
-    t = re.sub(r"<!-- roles:start -->.*?<!-- roles:end -->\n    ", "", t, flags=re.S)
-    t, n = re.subn(r'\n      <div><h3 data-t="who_h">.*?</ul></div>', "", t, count=1, flags=re.S)
-    t = t.replace('<div class="eu">', '<div class="eu one">', 1)
-    i = t.index('<div class="eu one">')
-    t = t[:i] + block(l) + "    " + t[i:]
-    # 2) CSS
-    t = re.sub(r"\n/\* categorie EUDR \(10/12/2026\) \*/.*?\.eu\.one\{grid-template-columns:1fr\}\n", "\n", t, flags=re.S)
-    t = t.replace("</style>", CSS + "</style>", 1)
-    # 3) testi in tutte le lingue dentro GP.strings
-    m = re.search(r"GP\.strings = (\{.*?\});\n", t, re.S)
-    d = json.loads(m.group(1))
-    for ll in d:
-        for old in OLD_KEYS:  # chiavi delle versioni precedenti
-            d[ll].pop(old, None)
-        d[ll].update(ROLES.get(ll, ROLES["en"]))
-    t = t[:m.start(1)] + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + t[m.end(1):]
-    open(p, "w", encoding="utf-8").write(t)
-    print("ok", f, "who removed" if n else "who già tolto")
+def main():
+    for l, f in FILES.items():
+        p = os.path.join(SITE, f)
+        t = open(p, encoding="utf-8").read()
+        # 1) blocco HTML: prima delle tre condizioni; la colonna «chi deve fare cosa» lascia il posto alle categorie
+        t = re.sub(r"<!-- roles:start -->.*?<!-- roles:end -->\n    ", "", t, flags=re.S)
+        t, n = re.subn(r'\n      <div><h3 data-t="who_h">.*?</ul></div>', "", t, count=1, flags=re.S)
+        t = t.replace('<div class="eu">', '<div class="eu one">', 1)
+        i = t.index('<div class="eu one">')
+        t = t[:i] + block(l) + "    " + t[i:]
+        # 2) CSS
+        t = re.sub(r"\n/\* categorie EUDR \(10/12/2026\) \*/.*?\.eu\.one\{grid-template-columns:1fr\}\n", "", t, flags=re.S)
+        t = t.replace("</style>", CSS + "</style>", 1)
+        # 3) testi in tutte le lingue dentro GP.strings
+        m = re.search(r"GP\.strings = (\{.*?\});\n", t, re.S)
+        d = json.loads(m.group(1))
+        for ll in d:
+            for old in OLD_KEYS:  # chiavi delle versioni precedenti
+                d[ll].pop(old, None)
+            d[ll].update(ROLES.get(ll, ROLES["en"]))
+        t = t[:m.start(1)] + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + t[m.end(1):]
+        open(p, "w", encoding="utf-8").write(t)
+        print("ok", f, "who removed" if n else "who già tolto")
+
+
+if __name__ == "__main__":
+    main()
