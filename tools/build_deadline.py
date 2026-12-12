@@ -208,7 +208,7 @@ def page(l):
 <link rel="stylesheet" href="{a}fonts/fonts.css">
 <link rel="stylesheet" href="{a}gp.css?v=20261209">
 <script>window.GP_LANG_URLS={json.dumps(GUIDE)};</script>
-<script src="{a}gp.js?v=20261210"></script>
+<script src="{a}gp.js?v=20261212"></script>
 {STYLE}
 <script type="application/ld+json">{json.dumps(art_ld, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
