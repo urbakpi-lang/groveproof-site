@@ -206,7 +206,7 @@ def page(l):
 <meta property="og:locale" content="{LOC[l]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{a}fonts/fonts.css">
-<link rel="stylesheet" href="{a}gp.css?v=20261209">
+<link rel="stylesheet" href="{a}gp.css?v=20261213">
 <script>window.GP_LANG_URLS={json.dumps(GUIDE)};</script>
 <script src="{a}gp.js?v=20261212"></script>
 {STYLE}
