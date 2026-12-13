@@ -27,12 +27,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Unijne rozporządzenie w sprawie wylesiania wyjaśnione prosto oraz bezpłatna weryfikacja satelitarna Twoich działek dla kawy, kakao i drewna. Dowody legalności od dostawców, rejestr i dokumenty DDS.">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/gp.css?v=20261209">
+<link rel="stylesheet" href="/assets/gp.css?v=20261213">
 <script src="/assets/gp.js?v=20261212"></script>
 <link rel="stylesheet" href="/assets/quick.css?v=20261210">
 <style>
 :root{--canopy:#10382A;--leaf:#1E6A48;--contour:#CBD7CA;--signal:#A8322A;
-  --coffee:#9E2F24;--coffee-d:#3B2418;--cocoa:#C07A1C;--cocoa-d:#3A2113;--wood:#9A6B3A;--wood-d:#2E2A20}
+  --coffee:#9E2F24;--coffee-d:#3B2418;--cocoa:#A05F10;--cocoa-d:#3A2113;--wood:#9A6B3A;--wood-d:#2E2A20}
 @media (prefers-color-scheme: dark){:root{--contour:#24332A;--canopy:#0B271D}}
 .D{font-family:"Bricolage Grotesque",system-ui,sans-serif}
 main.home{max-width:none;padding:0}
@@ -134,23 +134,24 @@ main.home{max-width:none;padding:0}
 .band p{margin:0 0 1.6rem;max-width:56ch;opacity:.9}
 .band .btn{background:#fff;color:var(--canopy)}
 @media (max-width:900px){.hero .in{grid-template-columns:1fr;padding-top:3rem;padding-bottom:3rem}.cms,.eu,.dts,.faq{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr;gap:1rem}.tl::before{display:none}.tl div::before{display:none}.tl{padding-top:0}.faq dd{border-top:0;padding-top:0}}
-@media (prefers-reduced-motion: reduce){.cm{transition:none}.cm:hover{transform:none}}
+@media (prefers-reduced-motion: reduce){.cm{transition:none}.cm:hover{transform:none}}.trust{font-size:.9rem;color:var(--ink-soft,#4a5a50);margin:.8rem 0 0;line-height:1.5}
+
 /* categorie EUDR (10/12/2026) */
-.roles{margin:0 0 3rem;background:#fff;border:1px solid var(--line, #DDE3DA);border-radius:16px;padding:1.6rem}
+.roles{margin:0 0 3rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:1.6rem}
 .roles .rh{font-size:1.45rem;margin:0 0 1.2rem}
 .roles .q{margin:0 0 1.3rem}
 .roles .q[hidden],.roles .res[hidden]{display:none}
 .roles .ql{font-weight:600;margin:0 0 .6rem}
 .roles .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.7rem}
-.roles .opt{font:inherit;text-align:left;cursor:pointer;background:#F6F8F4;border:2px solid transparent;border-radius:12px;padding:.85rem 1rem;color:inherit}
+.roles .opt{font:inherit;text-align:left;cursor:pointer;background:var(--surface-2);border:2px solid transparent;border-radius:12px;padding:.85rem 1rem;color:inherit}
 .roles .opt b{display:block;font-size:1.08rem;margin-bottom:.2rem}
 .roles .opt span{color:var(--ink-soft);font-size:.92rem;line-height:1.4}
-.roles .opt:hover{border-color:var(--leaf)}
-.roles .opt:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
-.roles .opt[aria-pressed=true]{border-color:var(--canopy);background:#E8F0E4}
-.roles .res{border-left:6px solid var(--leaf);background:#F1F5EF;border-radius:10px;padding:1.1rem 1.3rem}
-.roles .res.f{border-left-color:var(--canopy)}
-.roles .tag{display:inline-block;font-size:.85rem;font-weight:600;background:#fff;border-radius:99px;padding:.15rem .7rem;margin-bottom:.5rem}
+.roles .opt:hover{border-color:var(--accent)}
+.roles .opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.roles .opt[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.roles .res{border-left:6px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:1.1rem 1.3rem}
+.roles .res.f{border-left-color:var(--warn);background:var(--warn-soft)}
+.roles .tag{display:inline-block;font-size:.85rem;font-weight:600;background:var(--surface);color:var(--ink);border-radius:99px;padding:.15rem .7rem;margin-bottom:.5rem}
 .roles .res h4{font-size:1.25rem;margin:0 0 .6rem;line-height:1.3}
 .roles .res ul{margin:0 0 .7rem;padding-left:1.1rem;display:grid;gap:.3rem;line-height:1.5}
 .roles .res li{list-style:disc;border:0;padding:0;margin:0}
@@ -159,7 +160,6 @@ main.home{max-width:none;padding:0}
 .roles .again{font:inherit;background:none;border:0;color:var(--ink-soft);text-decoration:underline;cursor:pointer;margin-left:1rem}
 .roles .fine{margin:1rem 0 0;font-size:.85rem;color:var(--ink-soft)}
 .eu.one{grid-template-columns:1fr}
-.trust{font-size:.9rem;color:var(--ink-soft,#4a5a50);margin:.8rem 0 0;line-height:1.5}
 </style>
 <script type="application/ld+json" id="ld-faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy EUDRzy certyfikuje moje produkty?","acceptedAnswer":{"@type":"Answer","text":"Nie. Nie istnieje oficjalny certyfikat EUDR. EUDRzy zbiera i porządkuje dowody oraz sygnalizuje ryzyka; odpowiedzialność za oświadczenie o należytej staranności pozostaje po stronie Twojej firmy."}},{"@type":"Question","name":"Jakie surowce mogę sprawdzić?","acceptedAnswer":{"@type":"Answer","text":"Kawę, kakao i drewno. Weryfikacja satelitarna działa tak samo dla każdej działki; dla drewna weryfikacja degradacji lasów jest jeszcze w przygotowaniu."}},{"@type":"Question","name":"Kupuję tylko od importera w UE. Czy to mnie dotyczy?","acceptedAnswer":{"@type":"Answer","text":"Tak, z lżejszymi obowiązkami: przechowywać co najmniej 5 lat dane dostawców i klientów, a jeśli kupujesz bezpośrednio od importera — numery referencyjne jego DDS. Jeśli Twoja firma nie jest MŚP, musisz też zarejestrować się w unijnym systemie informacyjnym. Bezpłatny rejestr EUDRzy przechowuje te dane za Ciebie."}},{"@type":"Question","name":"Ile to kosztuje?","acceptedAnswer":{"@type":"Answer","text":"Weryfikacja satelitarna, rejestr i moduł legalności są bezpłatne. Bez abonamentu i bez danych płatniczych."}}]}</script>
 <meta content="pl_PL" property="og:locale"></head>

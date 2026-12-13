@@ -13,21 +13,21 @@ LINK = {"#qc": "#qc", "app.html": "/app.html"}
 
 CSS = """
 /* categorie EUDR (10/12/2026) */
-.roles{margin:0 0 3rem;background:#fff;border:1px solid var(--line, #DDE3DA);border-radius:16px;padding:1.6rem}
+.roles{margin:0 0 3rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:1.6rem}
 .roles .rh{font-size:1.45rem;margin:0 0 1.2rem}
 .roles .q{margin:0 0 1.3rem}
 .roles .q[hidden],.roles .res[hidden]{display:none}
 .roles .ql{font-weight:600;margin:0 0 .6rem}
 .roles .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.7rem}
-.roles .opt{font:inherit;text-align:left;cursor:pointer;background:#F6F8F4;border:2px solid transparent;border-radius:12px;padding:.85rem 1rem;color:inherit}
+.roles .opt{font:inherit;text-align:left;cursor:pointer;background:var(--surface-2);border:2px solid transparent;border-radius:12px;padding:.85rem 1rem;color:inherit}
 .roles .opt b{display:block;font-size:1.08rem;margin-bottom:.2rem}
 .roles .opt span{color:var(--ink-soft);font-size:.92rem;line-height:1.4}
-.roles .opt:hover{border-color:var(--leaf)}
-.roles .opt:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
-.roles .opt[aria-pressed=true]{border-color:var(--canopy);background:#E8F0E4}
-.roles .res{border-left:6px solid var(--leaf);background:#F1F5EF;border-radius:10px;padding:1.1rem 1.3rem}
-.roles .res.f{border-left-color:var(--canopy)}
-.roles .tag{display:inline-block;font-size:.85rem;font-weight:600;background:#fff;border-radius:99px;padding:.15rem .7rem;margin-bottom:.5rem}
+.roles .opt:hover{border-color:var(--accent)}
+.roles .opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.roles .opt[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.roles .res{border-left:6px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:1.1rem 1.3rem}
+.roles .res.f{border-left-color:var(--warn);background:var(--warn-soft)}
+.roles .tag{display:inline-block;font-size:.85rem;font-weight:600;background:var(--surface);color:var(--ink);border-radius:99px;padding:.15rem .7rem;margin-bottom:.5rem}
 .roles .res h4{font-size:1.25rem;margin:0 0 .6rem;line-height:1.3}
 .roles .res ul{margin:0 0 .7rem;padding-left:1.1rem;display:grid;gap:.3rem;line-height:1.5}
 .roles .res li{list-style:disc;border:0;padding:0;margin:0}

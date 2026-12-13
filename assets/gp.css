@@ -1,8 +1,8 @@
 /* EUDRzy — stile comune delle pagine (area utente, origini, report, prezzi, legali) */
 :root{
-  --ground:#F6F7F4;--surface:#FFFFFF;--surface-2:#EDF0EA;--ink:#15211B;--ink-soft:#4A574F;--ink-faint:#7D887F;
+  --ground:#F6F7F4;--surface:#FFFFFF;--surface-2:#EDF0EA;--ink:#15211B;--ink-soft:#4A574F;--ink-faint:#5E6A62;
   --line:#DFE4DD;--line-strong:#C6CEC4;--accent:#1E6A48;--accent-soft:#E2EFE7;--accent-ink:#17583B;
-  --good:#1E7A4F;--good-soft:#E0F0E6;--warn:#A8700E;--warn-soft:#F6EDD9;--bad:#A8322A;--bad-soft:#F6E1DE;
+  --good:#1A6B45;--good-soft:#E0F0E6;--warn:#8A5C0B;--warn-soft:#F6EDD9;--bad:#A8322A;--bad-soft:#F6E1DE;
   --shadow:0 1px 2px rgba(21,33,27,.05),0 8px 24px -16px rgba(21,33,27,.18);
 }
 @media (prefers-color-scheme: dark){:root{
@@ -106,3 +106,7 @@ nav.top .btn{white-space:nowrap;line-height:1.25}
 @media (max-width:480px){.langsel{max-width:5.4rem}}
 /* telefono: il motto va a capo invece di spingere il selettore della lingua fuori dallo schermo */
 @media(max-width:560px){nav .logo{min-width:0;flex:1 1 auto}nav .logo .nm{min-width:0}nav .logo .tg{white-space:normal;font-size:.68rem;line-height:1.2}nav .langsel{flex:none}}
+
+/* testo scuro sui pulsanti chiari del tema scuro (12/2026) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmsel button[aria-pressed="true"]{color:#0E1411}}
+:root[data-theme="dark"] .cmsel button[aria-pressed="true"]{color:#0E1411}
