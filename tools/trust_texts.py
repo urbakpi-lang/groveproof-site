@@ -110,13 +110,13 @@ def trust():
                 t = t.replace("</style>", CSS + "\n</style>", 1)
             wr(f, t)
 
-ACR = {
- "en": "<b>EUDR</b> = EU Deforestation Regulation, Regulation (EU) 2023/1115",
- "de": "<b>EUDR</b> = EU-Entwaldungsverordnung, Verordnung (EU) 2023/1115",
- "it": "<b>EUDR</b> = Regolamento UE sulla deforestazione, Reg. (UE) 2023/1115",
- "fr": "<b>EUDR</b> = règlement européen sur la déforestation, règlement (UE) 2023/1115",
- "es": "<b>EUDR</b> = Reglamento de la UE sobre deforestación, Reglamento (UE) 2023/1115",
- "pl": "<b>EUDR</b> = unijne rozporządzenie w sprawie wylesiania, rozporządzenie (UE) 2023/1115",
+ACR = {  # nomi brevi ufficiali (EUR-Lex / Commissione), verificati il 17/12/2026
+ "en": "<b>EUDR</b> = Regulation (EU) 2023/1115 on deforestation-free products",
+ "de": "<b>EUDR</b> = EU-Entwaldungsverordnung, Verordnung (EU) 2023/1115 über entwaldungsfreie Erzeugnisse",
+ "it": "<b>EUDR</b> = regolamento (UE) 2023/1115 relativo ai prodotti a deforestazione zero",
+ "fr": "<b>RDUE</b> (EUDR en anglais) = règlement (UE) 2023/1115 relatif aux produits « zéro déforestation »",
+ "es": "<b>EUDR</b> = Reglamento (UE) 2023/1115 sobre productos libres de deforestación",
+ "pl": "<b>EUDR</b> = rozporządzenie (UE) 2023/1115 w sprawie produktów niepowodujących wylesiania",
 }
 ACR_CSS = ".acr{font-size:.95rem;color:var(--ink-soft);margin:.1rem 0 .7rem;line-height:1.4}.acr b{color:var(--ink)}"
 
