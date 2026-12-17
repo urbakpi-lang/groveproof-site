@@ -110,7 +110,36 @@ def trust():
                 t = t.replace("</style>", CSS + "\n</style>", 1)
             wr(f, t)
 
+ACR = {
+ "en": "<b>EUDR</b> = EU Deforestation Regulation, Regulation (EU) 2023/1115",
+ "de": "<b>EUDR</b> = EU-Entwaldungsverordnung, Verordnung (EU) 2023/1115",
+ "it": "<b>EUDR</b> = Regolamento UE sulla deforestazione, Reg. (UE) 2023/1115",
+ "fr": "<b>EUDR</b> = règlement européen sur la déforestation, règlement (UE) 2023/1115",
+ "es": "<b>EUDR</b> = Reglamento de la UE sobre deforestación, Reglamento (UE) 2023/1115",
+ "pl": "<b>EUDR</b> = unijne rozporządzenie w sprawie wylesiania, rozporządzenie (UE) 2023/1115",
+}
+ACR_CSS = ".acr{font-size:.95rem;color:var(--ink-soft);margin:.1rem 0 .7rem;line-height:1.4}.acr b{color:var(--ink)}"
+
+
+def acronym():
+    """Significato di EUDR in cima alla home, sotto la riga piccola sopra il titolo."""
+    for l in LANGS:
+        f = PRE[l] + "index.html"; t = rd(f)
+        t = re.sub(r'\n        <p class="acr" data-th="acr">.*?</p>', "", t)
+        i = t.index('<p class="kick" data-t="eye">'); j = t.index("</p>", i) + 4
+        t = t[:j] + '\n        <p class="acr" data-th="acr">%s</p>' % ACR[l] + t[j:]
+        m = re.search(r"GP\.strings = (\{.*?\});\n", t)
+        if m:
+            d = json.loads(m.group(1))
+            for x in LANGS:
+                if x in d:
+                    d[x]["acr"] = ACR[x]
+            t = t[:m.start(1)] + json.dumps(d, ensure_ascii=False) + t[m.end(1):]
+        if ".acr{" not in t:
+            t = t.replace("</style>", ACR_CSS + "\n</style>", 1)
+        wr(f, t)
+
 
 if __name__ == "__main__":
-    method(); vat(); footer(); trust()
+    method(); vat(); footer(); trust(); acronym()
     print("ok")
