@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Google Earth zu GeoJSON: Polygone zeichnen und exportieren (EUDR) — EUDRzy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="So zeichnen Sie Kaffeegrundstücke in Google Earth, exportieren sie als KML und wandeln sie in GeoJSON für TRACES um. Mit häufigen Fehlern und Lösungen (Stand Dezember 2026).">
+<link rel="canonical" href="https://eudrzy.com/google-earth-geojson-anleitung.html">
+<link rel="alternate" hreflang="de" href="https://eudrzy.com/google-earth-geojson-anleitung.html">
+<link rel="alternate" hreflang="en" href="https://eudrzy.com/google-earth-to-geojson-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://eudrzy.com/google-earth-to-geojson-guide.html">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#2E7D52">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EUDRzy">
+<meta property="og:title" content="Google Earth zu GeoJSON: Polygone zeichnen und exportieren">
+<meta property="og:description" content="Grundstück zeichnen, als KML exportieren, in GeoJSON für TRACES umwandeln.">
+<meta property="og:url" content="https://eudrzy.com/google-earth-geojson-anleitung.html">
+<meta property="og:image" content="https://eudrzy.com/assets/og-eudrzy.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/gp.css?v=20261213">
+<script src="assets/gp.js?v=20261212"></script>
+<style>
+.guide{max-width:760px}
+.guide h1{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:720;font-size:clamp(1.9rem,4.5vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin:.4rem 0 .6rem}
+.guide h2{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;font-size:1.45rem;margin:2.2rem 0 .6rem}
+.guide p,.guide li{line-height:1.6}
+.guide .meta{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink-faint);text-transform:none;letter-spacing:.05em}
+.guide .box{background:var(--accent-soft);border-radius:14px;padding:1rem 1.2rem;margin:1.2rem 0}
+.guide .box ul{margin:.3rem 0 0;padding-left:1.1rem}
+.guide ol.steps{padding-left:1.2rem}.guide ol.steps li{margin:.45rem 0}
+.guide .cta{border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin:2rem 0}
+.guide details{border-bottom:1px solid var(--line);padding:.7rem 0}.guide summary{cursor:pointer;font-weight:600}
+.guide .src{font-size:.85rem}.guide .src li{margin:.2rem 0}
+.guide .note{font-size:.82rem;color:var(--ink-faint)}
+.guide pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow:auto;font-size:.82rem;line-height:1.5}
+.guide table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}.guide th,.guide td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem .4rem;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Google Earth zu GeoJSON: Polygone zeichnen und exportieren", "inLanguage": "de", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "EUDRzy-Team", "url": "https://eudrzy.com/method.html"}, "publisher": {"@type": "Organization", "name": "EUDRzy"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kann Google Earth direkt GeoJSON exportieren?", "acceptedAnswer": {"@type": "Answer", "text": "Die Google-Hilfe beschreibt den Export als KML. Die Umwandlung in GeoJSON ist ein eigener Schritt, etwa mit der GeoJSON-Prüfung oder mit QGIS."}}, {"@type": "Question", "name": "Wie genau muss das Polygon sein?", "acceptedAnswer": {"@type": "Answer", "text": "Die EUDR verlangt Koordinaten mit mindestens sechs Nachkommastellen und genug Punkte für den Umriss des Grundstücks. Sechs Nachkommastellen machen eine ungenaue Zeichnung aber nicht genauer. Im Zweifel mit GPS nachmessen."}}, {"@type": "Question", "name": "Kann ich auf dem Handy zeichnen?", "acceptedAnswer": {"@type": "Answer", "text": "Messen geht in der App. Für saubere Grenzen und den KML-Export ist ein Computer bequemer."}}, {"@type": "Question", "name": "Darf ich mehrere Grundstücke in eine Datei packen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Jedes Grundstück bekommt ein eigenes Polygon und einen eigenen Namen. Pro Sorgfaltserklärung sind höchstens 25 MB Geodaten möglich."}}, {"@type": "Question", "name": "Muss ich als Rösterei, die beim EU-Importeur kauft, Polygone zeichnen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Geodaten gehören zur Sorgfaltserklärung des Importeurs. Als erster Käufer danach bewahren Sie seine Referenznummer mindestens fünf Jahre auf."}}, {"@type": "Question", "name": "Sehe ich in Google Earth, ob der Kaffee entwaldungsfrei ist?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Ältere Bilder geben einen ersten Eindruck, ersetzen aber keine Prüfung. Stichtag ist der 31. Dezember 2020. Legalität und Risikobewertung sind eigene Schritte."}}]}
+</script>
+</head>
+<body>
+<nav class="top" id="gpnav"></nav>
+<main class="wrap guide" style="padding-top:2rem">
+<div class="meta">Anleitung · Stand: 21. Dezember 2026 · <a href="google-earth-to-geojson-guide.html" hreflang="en">English</a></div>
+<h1>Google Earth zu GeoJSON: Polygone zeichnen und exportieren</h1>
+<p>Für Kaffeegrundstücke über 4 Hektar verlangt die EUDR die Grenze als Polygon. In Google Earth zeichnen Sie sie kostenlos auf dem Satellitenbild. Google Earth exportiert KML, das EU-System TRACES nimmt GeoJSON. Diese Anleitung zeigt beide Schritte: zeichnen und umwandeln.</p>
+<div class="box"><b>Kurz gesagt</b>
+<ul>
+<li>In Google Earth im Browser: <b>„Add path or polygon“</b>, Ecken anklicken, Form schließen, speichern.</li><li>Export als <b>KML</b>, nicht als KMZ.</li><li>KML in der <a href="de/geojson-validator.html">GeoJSON-Prüfung</a> in <b>GeoJSON</b> umwandeln.</li><li>Ein Polygon <b>je Grundstück</b>, ohne Löcher und ohne sich kreuzende Linien.</li>
+</ul></div>
+<h2>Vorher: Punkt oder Polygon?</h2>
+<p>Bis 4 Hektar genügt ein Punkt mit Breiten- und Längengrad. Über 4 Hektar braucht es ein Polygon mit genug Punkten, um den Umriss zu beschreiben. Ein Polygon ist auch für kleinere Grundstücke erlaubt.</p>
+<p>Zeichnen sollte, wer das Grundstück kennt: der Produzent, die Kooperative oder jemand vor Ort. Sie haben noch keine Daten? Dann hilft zuerst die <a href="geojson-traces-anleitung.html">GeoJSON-Anleitung</a>.</p>
+<h2>In 8 Schritten vom Satellitenbild zur Datei</h2>
+<ol class="steps">
+<li><b>Google Earth öffnen.</b> Gehen Sie im Browser auf earth.google.com. Suchen Sie den Ort oder geben Sie die Koordinaten ein, z. B. 4.5295, -75.6836. Wir nennen die Menüs auf Englisch, die deutschen Namen können abweichen.</li><li><b>Datei anlegen.</b> Wählen Sie „File“ &gt; „New local KML file“. Die Datei bleibt dann auf Ihrem Computer. Speichern Sie sie selbst, bevor Sie das Fenster schließen.</li><li><b>Auf 2D stellen.</b> Schauen Sie senkrecht von oben. In der schrägen 3D-Ansicht sitzen die Punkte an Hängen leicht falsch.</li><li><b>Grenze zeichnen.</b> Klicken Sie auf „Add path or polygon“ und dann der Reihe nach auf die Ecken. Klicken Sie am Ende auf den ersten Punkt und wählen Sie „Close shape“, dann „Done“. Ohne diesen Schritt entsteht eine Linie, und TRACES lehnt Linien ab.</li><li><b>Benennen und speichern.</b> Klicken Sie auf „Save to project“ und geben Sie den Namen des Grundstücks ein, z. B. „Lote 7“. Bei der Umwandlung wird er zu ProductionPlace.</li><li><b>Fläche messen.</b> Das Werkzeug „Measure“ zeigt Fläche und Umfang. Die Einheit ändern Sie im Auswahlfeld daneben. 1 Hektar sind 10.000 m². Vergleichen Sie den Wert mit der Angabe des Produzenten.</li><li><b>Als KML exportieren.</b> Wählen Sie „File“ &gt; „Export as KML file“. Mehrere Grundstücke dürfen in einer Datei stehen.</li><li><b>In GeoJSON umwandeln.</b> Laden Sie die KML-Datei in die <a href="de/geojson-validator.html">GeoJSON-Prüfung</a>. Sie wandelt sie um, rundet auf 6 Nachkommastellen, zeigt Fehler und die Grundstücke auf der Karte. Laden Sie dann das korrigierte GeoJSON herunter.</li>
+</ol>
+<h2>Und Google Earth Pro auf dem Computer?</h2>
+<p>Das geht weiterhin: Polygon zeichnen, links unter „Places“ mit der rechten Maustaste anklicken, „Save Place As“ wählen und als Dateityp KML einstellen. Voreingestellt ist oft KMZ, eine gepackte Datei, die unsere Prüfung nicht liest.</p>
+<p>Google bietet die Desktop-Version laut Medienberichten ab dem 25. Juni 2027 nicht mehr zum Herunterladen an. Bereits installierte Versionen sollen weiter laufen. Wer neu anfängt, nimmt besser die Browser-Version.</p>
+<h2>Was nach der Umwandlung noch fehlt</h2>
+<p>KML aus Google Earth enthält die Form und den Namen, aber nicht Produzent und Land. Ergänzen Sie ProducerName und ProducerCountry (zweistelliger ISO-Code) in einem Texteditor oder in QGIS. Area gilt in TRACES nur für Punkte; bei Polygonen ist die Fläche durch die Form gegeben. So sieht ein fertiges Grundstück aus; Name und Koordinaten sind ein Beispiel:</p>
+<pre class="mono">{
+  &quot;type&quot;: &quot;Feature&quot;,
+  &quot;properties&quot;: {
+    &quot;ProducerName&quot;: &quot;Finca El Mirador&quot;,
+    &quot;ProducerCountry&quot;: &quot;CO&quot;,
+    &quot;ProductionPlace&quot;: &quot;Lote 7&quot;
+  },
+  &quot;geometry&quot;: {
+    &quot;type&quot;: &quot;Polygon&quot;,
+    &quot;coordinates&quot;: [[
+      [-75.684512, 4.528341], [-75.682291, 4.528531],
+      [-75.682445, 4.530745], [-75.684693, 4.530571],
+      [-75.684512, 4.528341]
+    ]]
+  }
+}</pre>
+<h2>Häufige Fehler beim Zeichnen</h2>
+<table><thead><tr><th>Fehler</th><th>Lösung</th></tr></thead><tbody>
+<tr><td>Linie statt Polygon</td><td>Auf den ersten Punkt klicken und „Close shape“ wählen</td></tr><tr><td>Linien kreuzen sich</td><td>Ecken der Reihe nach um das Grundstück setzen, keine Acht</td></tr><tr><td>Loch in der Fläche, z. B. um ein Haus oder Waldstück</td><td>TRACES nimmt keine Löcher: Fläche in zwei Polygone ohne Loch teilen</td></tr><tr><td>Ein Polygon um die ganze Farm mit Wald und Weide</td><td>Nur das Grundstück mit Kaffee einzeichnen, jedes Grundstück einzeln</td></tr><tr><td>Schattenkaffee sieht aus wie Wald</td><td>Grenze mit dem Produzenten oder per GPS klären, nicht nach dem Bild raten</td></tr><tr><td>Satellitenbild ist verschoben oder alt</td><td>Einige Ecken mit GPS vor Ort vergleichen</td></tr><tr><td>Datei endet auf .kmz</td><td>Neu als KML speichern</td></tr>
+</tbody></table>
+<div class="cta"><h3 style="margin:0 0 .4rem">KML kostenlos umwandeln</h3><p style="margin:0 0 .8rem">Die GeoJSON-Prüfung macht aus KML GeoJSON für TRACES und zeigt Fehler im Polygon. Sie läuft in Ihrem Browser, ohne Konto.</p><a class="btn" href="de/geojson-validator.html?utm_source=guide&amp;utm_medium=web&amp;utm_campaign=google_earth_geojson">Zur GeoJSON-Prüfung</a></div>
+<h2>Häufige Fragen</h2>
+<details><summary>Kann Google Earth direkt GeoJSON exportieren?</summary><p>Die Google-Hilfe beschreibt den Export als KML. Die Umwandlung in GeoJSON ist ein eigener Schritt, etwa mit der GeoJSON-Prüfung oder mit QGIS.</p></details><details><summary>Wie genau muss das Polygon sein?</summary><p>Die EUDR verlangt Koordinaten mit mindestens sechs Nachkommastellen und genug Punkte für den Umriss des Grundstücks. Sechs Nachkommastellen machen eine ungenaue Zeichnung aber nicht genauer. Im Zweifel mit GPS nachmessen.</p></details><details><summary>Kann ich auf dem Handy zeichnen?</summary><p>Messen geht in der App. Für saubere Grenzen und den KML-Export ist ein Computer bequemer.</p></details><details><summary>Darf ich mehrere Grundstücke in eine Datei packen?</summary><p>Ja. Jedes Grundstück bekommt ein eigenes Polygon und einen eigenen Namen. Pro Sorgfaltserklärung sind höchstens 25 MB Geodaten möglich.</p></details><details><summary>Muss ich als Rösterei, die beim EU-Importeur kauft, Polygone zeichnen?</summary><p>Nein. Die Geodaten gehören zur Sorgfaltserklärung des Importeurs. Als erster Käufer danach bewahren Sie seine Referenznummer mindestens fünf Jahre auf.</p></details><details><summary>Sehe ich in Google Earth, ob der Kaffee entwaldungsfrei ist?</summary><p>Nein. Ältere Bilder geben einen ersten Eindruck, ersetzen aber keine Prüfung. Stichtag ist der 31. Dezember 2020. Legalität und Risikobewertung sind eigene Schritte.</p></details>
+<h2>Quellen</h2>
+<ul class="src">
+<li><a href="https://eur-lex.europa.eu/eli/reg/2023/1115/oj" rel="noopener">Verordnung (EU) 2023/1115 (EUDR), Art. 2 Nr. 28 (Geolokalisierung)</a></li><li><a href="https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html" rel="noopener">Europäische Kommission: EUDR GeoJSON File Description (TRACES)</a></li><li><a href="https://support.google.com/mapcontentpartners/answer/15179231?hl=en" rel="noopener">Google: Create a Google Earth KML file (Zeichnen und Exportieren)</a></li><li><a href="https://developers.google.com/maps/documentation/earth/measure-distances" rel="noopener">Google: Measure distances and areas (Fläche messen)</a></li><li><a href="https://developers.google.com/maps/documentation/earth/migrate-from-desktop" rel="noopener">Google: Migrate from the desktop app to Google Earth web</a></li><li><a href="https://www.techradar.com/computing/the-impact-to-thousands-of-companies-across-industries-will-be-huge-google-earth-pro-for-desktop-is-being-discontinued-and-some-users-are-furious" rel="noopener">TechRadar: Ende der Downloads von Google Earth Pro</a></li>
+</ul>
+<p class="note">Stand: 21. Dezember 2026. Keine Rechtsberatung. EUDRzy ist nicht mit Google verbunden. Fragen oder Korrekturen: <a href="mailto:info@eudrzy.com">info@eudrzy.com</a></p>
+</main>
+<footer class="ft" id="gpfoot"></footer>
+<script>GP.lang="de";GP.nav();</script>
+</body>
+</html>

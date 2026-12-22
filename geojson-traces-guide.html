@@ -41,7 +41,7 @@
 .guide table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}.guide th,.guide td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem .4rem;vertical-align:top}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "How to create a GeoJSON file for TRACES, step by step", "inLanguage": "en", "dateModified": "2026-12-01", "author": {"@type": "Organization", "name": "EUDRzy-Team", "url": "https://eudrzy.com/method.html"}, "publisher": {"@type": "Organization", "name": "EUDRzy"}}
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to create a GeoJSON file for TRACES, step by step", "inLanguage": "en", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "EUDRzy-Team", "url": "https://eudrzy.com/method.html"}, "publisher": {"@type": "Organization", "name": "EUDRzy"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a point enough for a plot under 4 hectares?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For plots up to 4 hectares a single point is enough. Without Area, TRACES assumes 4 hectares."}}, {"@type": "Question", "name": "Can I upload an Excel sheet?", "acceptedAnswer": {"@type": "Answer", "text": "No, TRACES takes GeoJSON. Save a sheet of points as CSV and convert it in the GeoJSON validator."}}, {"@type": "Question", "name": "Does a valid file mean the coffee is EUDR-compliant?", "acceptedAnswer": {"@type": "Answer", "text": "No. The format is only one part. Deforestation after 31 December 2020, legality and the risk assessment are separate steps of due diligence."}}]}
@@ -50,7 +50,7 @@
 <body>
 <nav class="top" id="gpnav"></nav>
 <main class="wrap guide" style="padding-top:2rem">
-<div class="meta">Guide · Updated 1 December 2026 · <a href="geojson-traces-anleitung.html" hreflang="de">Deutsch</a></div>
+<div class="meta">Guide · Updated 22 December 2026 · <a href="geojson-traces-anleitung.html" hreflang="de">Deutsch</a></div>
 <h1>How to create a GeoJSON file for TRACES, step by step</h1>
 <p>Whoever first places coffee on the EU market uploads the geolocation of every plot to the EUDR information system (TRACES) with the due diligence statement. The format is GeoJSON. This guide shows how to turn your producers' data into a file TRACES accepts.</p>
 <div class="box"><b>In short</b>
@@ -61,7 +61,7 @@
 <p>The file is needed by whoever files the due diligence statement: usually the importer, or your roastery if you buy directly at origin and import yourself. If you buy from an EU importer you don't file your own statement. Many roasters still ask for the file to trace where their coffee comes from (<a href="eudr-coffee-roasters.html">guide to the roles</a>).</p>
 <h2>Six steps to the file</h2>
 <ol class="steps">
-<li><b>Ask the producer for the data.</b> For every plot: name or number, area in hectares and the location. Under 4 ha a point is enough, for example from a phone GPS in the middle of the plot. Above 4 ha you need the boundary: walk around the plot with GPS or mark the corners on a satellite image.</li><li><b>Pick a tool.</b> In <b>Google Earth Pro</b> (free) you draw a point or polygon and save it as KML. In <b>QGIS</b> (free) you create a layer and export it as GeoJSON, with CRS EPSG:4326 and coordinate precision 6. For points a <b>spreadsheet</b> saved as CSV, with latitude and longitude columns, is enough.</li><li><b>Fill in the properties.</b> ProducerName, ProducerCountry as a two-letter ISO code, ProductionPlace and Area as a number in hectares, without quotes. Names are case-sensitive: “area” instead of “Area” is ignored.</li><li><b>Check the geometry.</b> Polygons must be closed (first point = last point), without holes and without crossing edges. LineString and GeometryCollection are not accepted.</li><li><b>Check and fix the file.</b> Load the file into the <a href="geojson-validator.html">free GeoJSON validator</a>. It shows blocking errors, fixes safe cases automatically and converts KML and CSV to GeoJSON. The file never leaves your browser.</li><li><b>Upload or pass it on.</b> As an operator, upload the file to TRACES with the due diligence statement. As a producer or exporter, pass it on to the importer.</li>
+<li><b>Ask the producer for the data.</b> For every plot: name or number, area in hectares and the location. Under 4 ha a point is enough, for example from a phone GPS in the middle of the plot. Above 4 ha you need the boundary: walk around the plot with GPS or mark the corners on a satellite image. Template for the request: <a href="request-geolocation-from-producers.html">email and table in English, Spanish and Portuguese</a>.</li><li><b>Pick a tool.</b> In <b>Google Earth</b> in the browser (free) you draw a point or polygon and export it as KML. How to: <a href="google-earth-to-geojson-guide.html">Google Earth to GeoJSON</a>. In <b>QGIS</b> (free) you create a layer and export it as GeoJSON, with CRS EPSG:4326 and coordinate precision 6. For points a <b>spreadsheet</b> saved as CSV, with latitude and longitude columns, is enough.</li><li><b>Fill in the properties.</b> ProducerName, ProducerCountry as a two-letter ISO code, ProductionPlace and Area as a number in hectares, without quotes. Names are case-sensitive: “area” instead of “Area” is ignored.</li><li><b>Check the geometry.</b> Polygons must be closed (first point = last point), without holes and without crossing edges. LineString is not accepted. Avoid GeometryCollection and make each plot its own feature.</li><li><b>Check and fix the file.</b> Load the file into the <a href="geojson-validator.html">free GeoJSON validator</a>. It shows blocking errors, fixes safe cases automatically and converts KML and CSV to GeoJSON. The file never leaves your browser.</li><li><b>Upload or pass it on.</b> As an operator, upload the file to TRACES with the due diligence statement. As a producer or exporter, pass it on to the importer.</li>
 </ol>
 <h2>What a valid file looks like</h2>
 <p>Two plots from the same producer: one under 4 ha as a point, one above 4 ha as a polygon. Name and coordinates are an example.</p>
@@ -108,7 +108,7 @@
 <ul class="src">
 <li><a href="https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html" rel="noopener">European Commission: EUDR GeoJSON File Description (TRACES)</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2023/1115/oj" rel="noopener">Regulation (EU) 2023/1115, Art. 2(28) (geolocation)</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2025/2650/oj" rel="noopener">Regulation (EU) 2025/2650 (amendment)</a></li>
 </ul>
-<p class="note">Updated 1 December 2026. Not legal advice. Questions or corrections: <a href="mailto:info@eudrzy.com">info@eudrzy.com</a></p>
+<p class="note">Updated 22 December 2026. Not legal advice. Questions or corrections: <a href="mailto:info@eudrzy.com">info@eudrzy.com</a></p>
 </main>
 <footer class="ft" id="gpfoot"></footer>
 <script>GP.lang="en";GP.nav();</script>
