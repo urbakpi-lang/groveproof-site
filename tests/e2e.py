@@ -192,6 +192,19 @@ def main():
             ok("validatore: mappa disegnata")
         except Exception:
             fail("validatore: la mappa non disegna gli appezzamenti")
+        # tabella CSV con intestazioni in spagnolo e portoghese
+        csv_res = pg.evaluate("""() => {
+          const es = GPV.read("a.csv", "nombre;país;productor;superficie;latitud;longitud\\nLote 3;CO;Finca El Mirador;2.4;4.531187;-75.681204");
+          const pt = GPV.read("b.csv", "talhão;país;produtor;área;latitude;longitude\\nTalhão 1;BR;Fazenda Boa Vista;1.5;-21.552000;-45.433000");
+          const p = r => r.fc ? [r.fc.features[0].properties, r.fc.features[0].geometry.coordinates] : r.fatal;
+          return JSON.stringify([p(es), p(pt)]);
+        }""")
+        exp = json.dumps([[{"ProductionPlace": "Lote 3", "ProducerName": "Finca El Mirador", "ProducerCountry": "CO", "Area": 2.4}, [-75.681204, 4.531187]],
+                          [{"ProductionPlace": "Talhão 1", "ProducerName": "Fazenda Boa Vista", "ProducerCountry": "BR", "Area": 1.5}, [-45.433, -21.552]]], ensure_ascii=False, separators=(",", ":"))
+        if csv_res == exp:
+            ok("validatore: CSV con intestazioni spagnole e portoghesi convertito")
+        else:
+            fail("validatore: CSV ES/PT non convertito: %s" % csv_res[:300])
         if pg.errors:
             fail("validatore: errore JavaScript: %s" % pg.errors[0][:200])
         pg.context.close()

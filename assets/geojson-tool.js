@@ -72,10 +72,10 @@
     var sep = (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length ? ";" : (lines[0].indexOf("\t") >= 0 ? "\t" : ",");
     var h = lines[0].split(sep).map(function (x) { return x.trim().replace(/^"|"$/g, "").toLowerCase(); });
     var ix = function (n) { for (var i = 0; i < n.length; i++) { var k = h.indexOf(n[i]); if (k >= 0) return k; } return -1; };
-    var iLat = ix(["lat", "latitude", "latitudine", "breite", "y"]), iLng = ix(["lng", "lon", "long", "longitude", "longitudine", "länge", "x"]);
+    var iLat = ix(["lat", "latitude", "latitudine", "breite", "latitud", "y"]), iLng = ix(["lng", "lon", "long", "longitude", "longitudine", "länge", "longitud", "x"]);
     if (iLat < 0 || iLng < 0) return { fatal: { code: "csv_cols" } };
-    var iName = ix(["productionplace", "plot_id", "plot", "name", "id", "ref", "nome", "nombre", "nom", "appezzamento", "parcela", "parcelle", "grundstück", "farm", "finca", "fazenda"]), iC = ix(["producercountry", "country", "paese", "land", "pays", "pais", "iso2"]),
-      iA = ix(["area", "area_ha", "ha", "hectares"]), iP = ix(["producername", "producer", "farmer", "produttore"]);
+    var iName = ix(["productionplace", "plot_id", "plot", "name", "id", "ref", "nome", "nombre", "nom", "appezzamento", "parcela", "parcelle", "grundstück", "farm", "finca", "fazenda", "lote", "talhão", "talhao"]), iC = ix(["producercountry", "country", "paese", "land", "pays", "pais", "país", "iso2"]),
+      iA = ix(["area", "area_ha", "ha", "hectares", "hectáreas", "hectareas", "superficie", "área"]), iP = ix(["producername", "producer", "farmer", "produttore", "productor", "produtor"]);
     var num = function (s) { s = (s || "").trim().replace(/^"|"$/g, ""); if (sep !== "," ) s = s.replace(",", "."); return s === "" ? NaN : Number(s); };
     var feats = lines.slice(1).map(function (l) {
       var v = l.split(sep), g = function (i) { return i >= 0 ? (v[i] || "").trim().replace(/^"|"$/g, "") : ""; };
