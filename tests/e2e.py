@@ -23,7 +23,7 @@ LABEL = {"ok": "No forest loss detected", "risk": "At risk", "nofor": "No forest
 PAGES = ["/", "/de/", "/it/", "/fr/", "/es/", "/pl/", "/coffee.html", "/de/coffee.html", "/it/coffee.html", "/fr/wood.html", "/es/cocoa.html", "/pl/wood.html", "/geojson-validator.html", "/de/geojson-validator.html",
          "/method.html", "/de/method.html", "/importers.html", "/eudr-kaffee-roesterei.html",
          "/eudr-coffee-roasters.html", "/eudr-checkliste.html", "/eudr-checklist.html",
-         "/geojson-traces-anleitung.html", "/geojson-traces-guide.html", "/app.html", "/privacy.html", "/impressum.html", "/legality.html",
+         "/geojson-traces-anleitung.html", "/geojson-traces-guide.html", "/referenznummer-sorgfaltserklaerung.html", "/dds-reference-number.html", "/geodaten-produzenten-anfordern.html", "/request-geolocation-from-producers.html", "/google-earth-geojson-anleitung.html", "/google-earth-to-geojson-guide.html", "/app.html", "/privacy.html", "/impressum.html", "/legality.html",
          "/legal.html?t=x", "/cocoa.html", "/wood.html", "/it/cocoa.html", "/de/wood.html"]
 
 fails = []

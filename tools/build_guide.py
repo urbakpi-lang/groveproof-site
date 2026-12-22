@@ -40,7 +40,7 @@ L={
  title="GeoJSON für TRACES erstellen: Anleitung für Kaffee (EUDR) — EUDRzy",
  desc="Schritt für Schritt zur gültigen GeoJSON-Datei für das EUDR-Informationssystem (TRACES): Punkte oder Polygone, Google Earth, QGIS oder CSV, Pflichtfelder, häufige Fehler und kostenlose Prüfung.",
  ogt="GeoJSON für TRACES erstellen: Anleitung für Kaffee",ogd="Punkte oder Polygone, Pflichtfelder, häufige Fehler – und eine kostenlose Prüfung vor dem Upload.",
- meta='Anleitung · Stand: 1. Dezember 2026 · <a href="geojson-traces-guide.html" hreflang="en">English</a>',
+ meta='Anleitung · Stand: 22. Dezember 2026 · <a href="geojson-traces-guide.html" hreflang="en">English</a>',
  h1="GeoJSON für TRACES erstellen: Schritt für Schritt",
  lead="Wer Kaffee als Erster in die EU bringt, lädt mit der Sorgfaltserklärung die Geolokalisierung jedes Grundstücks in das EUDR-Informationssystem (TRACES) hoch. Das Format dafür ist GeoJSON. Diese Anleitung zeigt, wie Sie aus den Angaben Ihrer Produzenten eine Datei machen, die TRACES akzeptiert.",
  box=["Grundstücke <b>bis 4 Hektar</b>: ein Punkt genügt. <b>Über 4 Hektar</b>: ein Polygon.",
@@ -50,10 +50,10 @@ L={
  who_h="Wer braucht diese Datei?",
  who="Die Datei braucht, wer die Sorgfaltserklärung abgibt: in der Regel der Importeur, oder Ihre Rösterei, wenn Sie selbst direkt im Ursprungsland kaufen und importieren. Kaufen Sie bei einem EU-Importeur, geben Sie keine eigene Erklärung ab. Viele Röstereien lassen sich die Datei trotzdem geben, um selbst nachzuvollziehen, woher ihr Kaffee kommt (<a href=\"eudr-kaffee-roesterei.html\">Leitfaden zu den Rollen</a>).",
  steps_h="In 6 Schritten zur Datei",
- steps=[("Daten beim Produzenten anfordern","Für jedes Grundstück: Name oder Nummer, Fläche in Hektar und die Lage. Unter 4 ha reicht ein Punkt, etwa aus dem Handy-GPS in der Mitte des Grundstücks. Über 4 ha braucht es die Grenze: einmal mit GPS um das Grundstück gehen oder die Ecken auf einem Satellitenbild markieren."),
-        ("Ein Werkzeug wählen","Mit <b>Google Earth Pro</b> (kostenlos) zeichnen Sie Punkt oder Polygon und speichern sie als KML. In <b>QGIS</b> (kostenlos) legen Sie einen Layer an und exportieren ihn als GeoJSON, mit KBS EPSG:4326 und Koordinatengenauigkeit 6. Für Punkte genügt auch eine <b>Tabelle</b>, gespeichert als CSV mit Spalten für Breiten- und Längengrad."),
+ steps=[("Daten beim Produzenten anfordern","Für jedes Grundstück: Name oder Nummer, Fläche in Hektar und die Lage. Unter 4 ha reicht ein Punkt, etwa aus dem Handy-GPS in der Mitte des Grundstücks. Über 4 ha braucht es die Grenze: einmal mit GPS um das Grundstück gehen oder die Ecken auf einem Satellitenbild markieren. Vorlage für die Anfrage: <a href="geodaten-produzenten-anfordern.html">E-Mail und Tabelle auf Deutsch, Spanisch und Portugiesisch</a>."),
+        ("Ein Werkzeug wählen","Mit <b>Google Earth</b> im Browser (kostenlos) zeichnen Sie Punkt oder Polygon und exportieren sie als KML. So geht es: <a href="google-earth-geojson-anleitung.html">Google Earth zu GeoJSON</a>. In <b>QGIS</b> (kostenlos) legen Sie einen Layer an und exportieren ihn als GeoJSON, mit KBS EPSG:4326 und Koordinatengenauigkeit 6. Für Punkte genügt auch eine <b>Tabelle</b>, gespeichert als CSV mit Spalten für Breiten- und Längengrad."),
         ("Eigenschaften eintragen","ProducerName, ProducerCountry als zweistelliger ISO-Code, ProductionPlace und Area als Zahl in Hektar, ohne Anführungszeichen. Groß- und Kleinschreibung der Namen zählt: „area“ statt „Area“ wird ignoriert."),
-        ("Geometrie prüfen","Polygone müssen geschlossen sein (erster Punkt = letzter Punkt), ohne Löcher und ohne sich kreuzende Kanten. LineString und GeometryCollection werden nicht akzeptiert."),
+        ("Geometrie prüfen","Polygone müssen geschlossen sein (erster Punkt = letzter Punkt), ohne Löcher und ohne sich kreuzende Kanten. LineString wird nicht akzeptiert. Vermeiden Sie GeometryCollection und legen Sie jedes Grundstück als eigenes Feature an."),
         ("Datei prüfen und korrigieren","Laden Sie die Datei in die <a href=\"de/geojson-validator.html\">kostenlose GeoJSON-Prüfung</a>. Sie zeigt blockierende Fehler, korrigiert sichere Fälle automatisch und wandelt KML und CSV in GeoJSON um. Die Datei verlässt Ihren Browser nicht."),
         ("Hochladen oder weitergeben","Als Marktteilnehmer laden Sie die Datei mit der Sorgfaltserklärung in TRACES hoch. Als Produzent oder Exporteur geben Sie sie an den Importeur weiter.")],
  ex_h="So sieht eine gültige Datei aus",
@@ -77,12 +77,12 @@ L={
  srcs=[("Europäische Kommission: EUDR GeoJSON File Description (TRACES)","https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html"),
        ("Verordnung (EU) 2023/1115, Art. 2 Nr. 28 (Geolokalisierung)","https://eur-lex.europa.eu/eli/reg/2023/1115/oj"),
        ("Verordnung (EU) 2025/2650 (Änderung)","https://eur-lex.europa.eu/eli/reg/2025/2650/oj")],
- note="Stand: 1. Dezember 2026. Keine Rechtsberatung. Fragen oder Korrekturen: <a href=\"mailto:info@eudrzy.com\">info@eudrzy.com</a>"),
+ note="Stand: 22. Dezember 2026. Keine Rechtsberatung. Fragen oder Korrekturen: <a href=\"mailto:info@eudrzy.com\">info@eudrzy.com</a>"),
 "en":dict(file="geojson-traces-guide.html",alt="geojson-traces-anleitung.html",lang="en",loc="en_GB",
  title="How to create a GeoJSON file for TRACES: guide for coffee (EUDR) — EUDRzy",
  desc="Step by step to a valid GeoJSON file for the EUDR information system (TRACES): points or polygons, Google Earth, QGIS or CSV, required properties, common errors and a free check.",
  ogt="How to create a GeoJSON file for TRACES: guide for coffee",ogd="Points or polygons, required properties, common errors – and a free check before upload.",
- meta='Guide · Updated 1 December 2026 · <a href="geojson-traces-anleitung.html" hreflang="de">Deutsch</a>',
+ meta='Guide · Updated 22 December 2026 · <a href="geojson-traces-anleitung.html" hreflang="de">Deutsch</a>',
  h1="How to create a GeoJSON file for TRACES, step by step",
  lead="Whoever first places coffee on the EU market uploads the geolocation of every plot to the EUDR information system (TRACES) with the due diligence statement. The format is GeoJSON. This guide shows how to turn your producers' data into a file TRACES accepts.",
  box=["Plots <b>up to 4 hectares</b>: one point is enough. <b>Above 4 hectares</b>: a polygon.",
@@ -92,10 +92,10 @@ L={
  who_h="Who needs this file?",
  who="The file is needed by whoever files the due diligence statement: usually the importer, or your roastery if you buy directly at origin and import yourself. If you buy from an EU importer you don't file your own statement. Many roasters still ask for the file to trace where their coffee comes from (<a href=\"eudr-coffee-roasters.html\">guide to the roles</a>).",
  steps_h="Six steps to the file",
- steps=[("Ask the producer for the data","For every plot: name or number, area in hectares and the location. Under 4 ha a point is enough, for example from a phone GPS in the middle of the plot. Above 4 ha you need the boundary: walk around the plot with GPS or mark the corners on a satellite image."),
-        ("Pick a tool","In <b>Google Earth Pro</b> (free) you draw a point or polygon and save it as KML. In <b>QGIS</b> (free) you create a layer and export it as GeoJSON, with CRS EPSG:4326 and coordinate precision 6. For points a <b>spreadsheet</b> saved as CSV, with latitude and longitude columns, is enough."),
+ steps=[("Ask the producer for the data","For every plot: name or number, area in hectares and the location. Under 4 ha a point is enough, for example from a phone GPS in the middle of the plot. Above 4 ha you need the boundary: walk around the plot with GPS or mark the corners on a satellite image. Template for the request: <a href="request-geolocation-from-producers.html">email and table in English, Spanish and Portuguese</a>."),
+        ("Pick a tool","In <b>Google Earth</b> in the browser (free) you draw a point or polygon and export it as KML. How to: <a href="google-earth-to-geojson-guide.html">Google Earth to GeoJSON</a>. In <b>QGIS</b> (free) you create a layer and export it as GeoJSON, with CRS EPSG:4326 and coordinate precision 6. For points a <b>spreadsheet</b> saved as CSV, with latitude and longitude columns, is enough."),
         ("Fill in the properties","ProducerName, ProducerCountry as a two-letter ISO code, ProductionPlace and Area as a number in hectares, without quotes. Names are case-sensitive: “area” instead of “Area” is ignored."),
-        ("Check the geometry","Polygons must be closed (first point = last point), without holes and without crossing edges. LineString and GeometryCollection are not accepted."),
+        ("Check the geometry","Polygons must be closed (first point = last point), without holes and without crossing edges. LineString is not accepted. Avoid GeometryCollection and make each plot its own feature."),
         ("Check and fix the file","Load the file into the <a href=\"geojson-validator.html\">free GeoJSON validator</a>. It shows blocking errors, fixes safe cases automatically and converts KML and CSV to GeoJSON. The file never leaves your browser."),
         ("Upload or pass it on","As an operator, upload the file to TRACES with the due diligence statement. As a producer or exporter, pass it on to the importer.")],
  ex_h="What a valid file looks like",
@@ -119,12 +119,12 @@ L={
  srcs=[("European Commission: EUDR GeoJSON File Description (TRACES)","https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html"),
        ("Regulation (EU) 2023/1115, Art. 2(28) (geolocation)","https://eur-lex.europa.eu/eli/reg/2023/1115/oj"),
        ("Regulation (EU) 2025/2650 (amendment)","https://eur-lex.europa.eu/eli/reg/2025/2650/oj")],
- note="Updated 1 December 2026. Not legal advice. Questions or corrections: <a href=\"mailto:info@eudrzy.com\">info@eudrzy.com</a>"),
+ note="Updated 22 December 2026. Not legal advice. Questions or corrections: <a href=\"mailto:info@eudrzy.com\">info@eudrzy.com</a>"),
 }
 import html as H
 for k,d in L.items():
     faqld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in d["faq"]]}
-    art={"@context":"https://schema.org","@type":"Article","headline":d["h1"],"inLanguage":d["lang"],"dateModified":"2026-12-01","author":{"@type":"Organization","name":"EUDRzy-Team","url":"https://eudrzy.com/method.html"},"publisher":{"@type":"Organization","name":"EUDRzy"}}
+    art={"@context":"https://schema.org","@type":"Article","headline":d["h1"],"inLanguage":d["lang"],"dateModified":"2026-12-22","author":{"@type":"Organization","name":"EUDRzy-Team","url":"https://eudrzy.com/method.html"},"publisher":{"@type":"Organization","name":"EUDRzy"}}
     de=d["lang"]=="de"; dfile=L["de"]["file"]; efile=L["en"]["file"]
     page=f'''<!DOCTYPE html>
 <html lang="{d['lang']}">
