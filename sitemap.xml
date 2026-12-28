@@ -16,6 +16,12 @@
   <url><loc>https://eudrzy.com/legality.html</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://eudrzy.com/contact.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://eudrzy.com/importers.html</loc><lastmod>2026-11-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://eudrzy.com/eudr-kleinunternehmen-30-juni-2027.html</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eudrzy.com/eudr-kleinunternehmen-30-juni-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eudrzy.com/eudr-micro-small-companies-june-2027.html"/></url>
+  <url><loc>https://eudrzy.com/eudr-micro-small-companies-june-2027.html</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eudrzy.com/eudr-micro-small-companies-june-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eudrzy.com/eudr-kleinunternehmen-30-juni-2027.html"/></url>
   <url><loc>https://eudrzy.com/impressum.html</loc><lastmod>2026-11-24</lastmod><priority>0.2</priority></url>
   <url><loc>https://eudrzy.com/privacy.html</loc><lastmod>2026-11-24</lastmod><priority>0.2</priority></url>
   <url><loc>https://eudrzy.com/terms.html</loc><lastmod>2026-11-24</lastmod><priority>0.2</priority></url>
