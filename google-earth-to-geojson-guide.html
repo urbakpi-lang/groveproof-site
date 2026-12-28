@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Google Earth to GeoJSON: draw and export polygons (EUDR) — EUDRzy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to draw coffee plots in Google Earth, export them as KML and convert them to GeoJSON for TRACES. With common errors and fixes (updated December 2026).">
+<link rel="canonical" href="https://eudrzy.com/google-earth-to-geojson-guide.html">
+<link rel="alternate" hreflang="de" href="https://eudrzy.com/google-earth-geojson-anleitung.html">
+<link rel="alternate" hreflang="en" href="https://eudrzy.com/google-earth-to-geojson-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://eudrzy.com/google-earth-to-geojson-guide.html">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#2E7D52">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EUDRzy">
+<meta property="og:title" content="Google Earth to GeoJSON: draw and export polygons">
+<meta property="og:description" content="Draw the plot, export it as KML, convert it to GeoJSON for TRACES.">
+<meta property="og:url" content="https://eudrzy.com/google-earth-to-geojson-guide.html">
+<meta property="og:image" content="https://eudrzy.com/assets/og-eudrzy.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/gp.css?v=20261213">
+<script src="assets/gp.js?v=20261212"></script>
+<style>
+.guide{max-width:760px}
+.guide h1{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:720;font-size:clamp(1.9rem,4.5vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin:.4rem 0 .6rem}
+.guide h2{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;font-size:1.45rem;margin:2.2rem 0 .6rem}
+.guide p,.guide li{line-height:1.6}
+.guide .meta{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink-faint);text-transform:none;letter-spacing:.05em}
+.guide .box{background:var(--accent-soft);border-radius:14px;padding:1rem 1.2rem;margin:1.2rem 0}
+.guide .box ul{margin:.3rem 0 0;padding-left:1.1rem}
+.guide ol.steps{padding-left:1.2rem}.guide ol.steps li{margin:.45rem 0}
+.guide .cta{border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin:2rem 0}
+.guide details{border-bottom:1px solid var(--line);padding:.7rem 0}.guide summary{cursor:pointer;font-weight:600}
+.guide .src{font-size:.85rem}.guide .src li{margin:.2rem 0}
+.guide .note{font-size:.82rem;color:var(--ink-faint)}
+.guide pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow:auto;font-size:.82rem;line-height:1.5}
+.guide table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}.guide th,.guide td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem .4rem;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Google Earth to GeoJSON: draw and export polygons", "inLanguage": "en", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "EUDRzy-Team", "url": "https://eudrzy.com/method.html"}, "publisher": {"@type": "Organization", "name": "EUDRzy"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Google Earth export GeoJSON directly?", "acceptedAnswer": {"@type": "Answer", "text": "Google's help pages describe export as KML. Converting to GeoJSON is a separate step, for example with the GeoJSON validator or QGIS."}}, {"@type": "Question", "name": "How accurate does the polygon have to be?", "acceptedAnswer": {"@type": "Answer", "text": "The EUDR asks for coordinates with at least six decimals and enough points to describe the outline of the plot. Six decimals do not make a rough drawing more accurate, though. If in doubt, measure with GPS."}}, {"@type": "Question", "name": "Can I draw on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "You can measure in the app. For clean boundaries and the KML export, a computer is easier."}}, {"@type": "Question", "name": "Can I put several plots in one file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each plot gets its own polygon and its own name. The limit is 25 MB of geolocation data per due diligence statement."}}, {"@type": "Question", "name": "As a roaster buying from an EU importer, do I have to draw polygons?", "acceptedAnswer": {"@type": "Answer", "text": "No. The geolocation is part of the importer's due diligence statement. As the first buyer after them, you keep their reference number for at least five years."}}, {"@type": "Question", "name": "Can I see in Google Earth whether coffee is deforestation-free?", "acceptedAnswer": {"@type": "Answer", "text": "No. Older images give a first impression but do not replace a check. The cut-off date is 31 December 2020. Legality and the risk assessment are separate steps."}}]}
+</script>
+</head>
+<body>
+<nav class="top" id="gpnav"></nav>
+<main class="wrap guide" style="padding-top:2rem">
+<div class="meta">Guide · Updated 21 December 2026 · <a href="google-earth-geojson-anleitung.html" hreflang="de">Deutsch</a></div>
+<h1>Google Earth to GeoJSON: draw and export polygons</h1>
+<p>For coffee plots above 4 hectares, the EUDR asks for the boundary as a polygon. In Google Earth you can draw it on the satellite image for free. Google Earth exports KML, while the EU system TRACES takes GeoJSON. This guide covers both steps: drawing and converting.</p>
+<div class="box"><b>In short</b>
+<ul>
+<li>In Google Earth in the browser: <b>“Add path or polygon”</b>, click the corners, close the shape, save.</li><li>Export as <b>KML</b>, not KMZ.</li><li>Convert the KML to <b>GeoJSON</b> in the <a href="geojson-validator.html">GeoJSON validator</a>.</li><li>One polygon <b>per plot</b>, with no holes and no crossing lines.</li>
+</ul></div>
+<h2>First: point or polygon?</h2>
+<p>Up to 4 hectares, one point with latitude and longitude is enough. Above 4 hectares you need a polygon with enough points to describe the outline. A polygon is also allowed for smaller plots.</p>
+<p>The person drawing should know the plot: the producer, the cooperative or someone on site. No data yet? Start with the <a href="geojson-traces-guide.html">GeoJSON guide</a>.</p>
+<h2>Eight steps from satellite image to file</h2>
+<ol class="steps">
+<li><b>Open Google Earth.</b> Go to earth.google.com in your browser. Search for the place or enter the coordinates, e.g. 4.5295, -75.6836.</li><li><b>Create a file.</b> Choose “File” &gt; “New local KML file”. The file then stays on your computer. Save it yourself before you close the window.</li><li><b>Switch to 2D.</b> Look straight down. In the tilted 3D view, points on slopes can end up slightly off.</li><li><b>Draw the boundary.</b> Click “Add path or polygon”, then click the corners in order. At the end, click the first point and choose “Close shape”, then “Done”. Without this step you get a line, and TRACES rejects lines.</li><li><b>Name and save.</b> Click “Save to project” and enter the name of the plot, e.g. “Lote 7”. It becomes ProductionPlace when you convert the file.</li><li><b>Measure the area.</b> The “Measure” tool shows area and perimeter. Change the unit in the drop-down next to it. 1 hectare is 10,000 m². Compare the value with what the producer told you.</li><li><b>Export as KML.</b> Choose “File” &gt; “Export as KML file”. One file can hold several plots.</li><li><b>Convert to GeoJSON.</b> Load the KML file into the <a href="geojson-validator.html">GeoJSON validator</a>. It converts the file, rounds coordinates to 6 decimals, shows errors and puts the plots on a map. Then download the corrected GeoJSON.</li>
+</ol>
+<h2>What about Google Earth Pro on the desktop?</h2>
+<p>It still works: draw the polygon, right-click it under “Places” on the left, choose “Save Place As” and set the file type to KML. The default is often KMZ, a compressed file our validator does not read.</p>
+<p>According to press reports, Google will stop offering new downloads of the desktop version on 25 June 2027. Existing installations are expected to keep working. If you are starting now, the browser version is the better choice.</p>
+<h2>What is still missing after the conversion</h2>
+<p>KML from Google Earth holds the shape and the name, but not the producer or the country. Add ProducerName and ProducerCountry (two-letter ISO code) in a text editor or in QGIS. In TRACES, Area applies to points only; for polygons the shape gives the area. A finished plot looks like this; name and coordinates are an example:</p>
+<pre class="mono">{
+  &quot;type&quot;: &quot;Feature&quot;,
+  &quot;properties&quot;: {
+    &quot;ProducerName&quot;: &quot;Finca El Mirador&quot;,
+    &quot;ProducerCountry&quot;: &quot;CO&quot;,
+    &quot;ProductionPlace&quot;: &quot;Lote 7&quot;
+  },
+  &quot;geometry&quot;: {
+    &quot;type&quot;: &quot;Polygon&quot;,
+    &quot;coordinates&quot;: [[
+      [-75.684512, 4.528341], [-75.682291, 4.528531],
+      [-75.682445, 4.530745], [-75.684693, 4.530571],
+      [-75.684512, 4.528341]
+    ]]
+  }
+}</pre>
+<h2>Common drawing errors</h2>
+<table><thead><tr><th>Error</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Line instead of polygon</td><td>Click the first point and choose “Close shape”</td></tr><tr><td>Lines cross each other</td><td>Place the corners in order around the plot, no figure eight</td></tr><tr><td>Hole in the area, e.g. around a house or a patch of forest</td><td>TRACES takes no holes: split the area into two polygons without a hole</td></tr><tr><td>One polygon around the whole farm, with forest and pasture</td><td>Draw only the plot with coffee, each plot on its own</td></tr><tr><td>Shade-grown coffee looks like forest</td><td>Settle the boundary with the producer or by GPS, don&#x27;t guess from the image</td></tr><tr><td>Satellite image is shifted or old</td><td>Compare a few corners with GPS on site</td></tr><tr><td>File ends in .kmz</td><td>Save it again as KML</td></tr>
+</tbody></table>
+<div class="cta"><h3 style="margin:0 0 .4rem">Convert your KML for free</h3><p style="margin:0 0 .8rem">The GeoJSON validator turns KML into GeoJSON for TRACES and shows errors in the polygon. It runs in your browser, no account needed.</p><a class="btn" href="geojson-validator.html?utm_source=guide&amp;utm_medium=web&amp;utm_campaign=google_earth_geojson">Open the GeoJSON validator</a></div>
+<h2>Frequently asked questions</h2>
+<details><summary>Can Google Earth export GeoJSON directly?</summary><p>Google's help pages describe export as KML. Converting to GeoJSON is a separate step, for example with the GeoJSON validator or QGIS.</p></details><details><summary>How accurate does the polygon have to be?</summary><p>The EUDR asks for coordinates with at least six decimals and enough points to describe the outline of the plot. Six decimals do not make a rough drawing more accurate, though. If in doubt, measure with GPS.</p></details><details><summary>Can I draw on my phone?</summary><p>You can measure in the app. For clean boundaries and the KML export, a computer is easier.</p></details><details><summary>Can I put several plots in one file?</summary><p>Yes. Each plot gets its own polygon and its own name. The limit is 25 MB of geolocation data per due diligence statement.</p></details><details><summary>As a roaster buying from an EU importer, do I have to draw polygons?</summary><p>No. The geolocation is part of the importer's due diligence statement. As the first buyer after them, you keep their reference number for at least five years.</p></details><details><summary>Can I see in Google Earth whether coffee is deforestation-free?</summary><p>No. Older images give a first impression but do not replace a check. The cut-off date is 31 December 2020. Legality and the risk assessment are separate steps.</p></details>
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://eur-lex.europa.eu/eli/reg/2023/1115/oj" rel="noopener">Regulation (EU) 2023/1115 (EUDR), Art. 2(28) (geolocation)</a></li><li><a href="https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html" rel="noopener">European Commission: EUDR GeoJSON File Description (TRACES)</a></li><li><a href="https://support.google.com/mapcontentpartners/answer/15179231?hl=en" rel="noopener">Google: Create a Google Earth KML file (drawing and exporting)</a></li><li><a href="https://developers.google.com/maps/documentation/earth/measure-distances" rel="noopener">Google: Measure distances and areas</a></li><li><a href="https://developers.google.com/maps/documentation/earth/migrate-from-desktop" rel="noopener">Google: Migrate from the desktop app to Google Earth web</a></li><li><a href="https://www.techradar.com/computing/the-impact-to-thousands-of-companies-across-industries-will-be-huge-google-earth-pro-for-desktop-is-being-discontinued-and-some-users-are-furious" rel="noopener">TechRadar: end of Google Earth Pro downloads</a></li>
+</ul>
+<p class="note">Updated 21 December 2026. Not legal advice. EUDRzy is not affiliated with Google. Questions or corrections: <a href="mailto:info@eudrzy.com">info@eudrzy.com</a></p>
+</main>
+<footer class="ft" id="gpfoot"></footer>
+<script>GP.lang="en";GP.nav();</script>
+</body>
+</html>
